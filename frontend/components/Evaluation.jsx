@@ -12,6 +12,7 @@ import {
   scopeRows, paired, metrics, improvement, runningMae, seriesKey, BASE_KEY, EXPERIMENTS,
 } from '../lib/compare';
 import { BandAccuracy } from './Forecast';
+import { team } from '../lib/teams';
 import AccuracyPct from './AccuracyPct';
 
 const HEADLINE = seriesKey('expanding', 'random_forest');
@@ -62,13 +63,21 @@ export default function Evaluation() {
   const L = useLabels();
   const [evals, setEvals] = useState([]);
   const [order, setOrder] = useState([]);
+  const [matchInfo, setMatchInfo] = useState({});
   const [scope, setScope] = useState('genuine');
   const [lineExp, setLineExp] = useState('expanding');
 
   useEffect(() => {
     api('/evaluations?limit=20000&include_backtest=true').then(r => setEvals(r.evaluations || [])).catch(() => {});
-    api('/matches?limit=200').then(r => setOrder((r.matches || [])
-      .slice().sort((a, b) => new Date(a.date) - new Date(b.date)).map(m => String(m.source_match_id)))).catch(() => {});
+    api('/matches?limit=200').then(r => {
+      const ms = (r.matches || []).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+      setOrder(ms.map(m => String(m.source_match_id)));
+      setMatchInfo(Object.fromEntries(ms.map((m, i) => {
+        const a = team(m.team_a).abbr, b = team(m.team_b).abbr;
+        return [String(m.source_match_id), { no: m.match_no || i + 1, label: `${a} v ${b}`, short: `${a}·${b}`,
+          date: m.date ? new Date(m.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '' }];
+      })));
+    }).catch(() => {});
   }, []);
 
   const hasBacktest = useMemo(() => evals.some(e => e.is_backtest), [evals]);
@@ -250,7 +259,7 @@ export default function Evaluation() {
         </div>
       </Panel>
 
-      <AccuracyPct pair={pair} L={L} scope={scope} />
+      <AccuracyPct pair={pair} L={L} scope={scope} matches={{ order, info: matchInfo }} />
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
         <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Histogram" png>

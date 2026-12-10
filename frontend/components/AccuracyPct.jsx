@@ -8,9 +8,10 @@ import {
   LineChart, Line, ReferenceLine, Cell, LabelList,
 } from 'recharts';
 import { Panel, ExpBadge } from './ui';
+import MatchHeatmap from './MatchHeatmap';
 import { C, axis, grid, tooltip, legend, MODEL_COLOR, BASELINE_COLOR, MODEL_ORDER } from '../lib/theme';
 import {
-  seriesKey, BASE_KEY, EXPERIMENTS, withinPct, perMatchWithin, recCurve, bandAccuracy, majorityBandPct,
+  seriesKey, BASE_KEY, EXPERIMENTS, withinPct, perMatchWithin, metrics, recCurve, bandAccuracy, majorityBandPct,
   biasByActual, BANDS,
 } from '../lib/compare';
 
@@ -72,7 +73,7 @@ function BarKey() {
   );
 }
 
-export default function AccuracyPct({ pair, L, scope }) {
+export default function AccuracyPct({ pair, L, scope, matches = { order: [], info: {} } }) {
   const [tol, setTol] = useState(10);
   const [exp, setExp] = useState('expanding');
   const [cmKey, setCmKey] = useState(seriesKey('expanding', 'random_forest'));
@@ -121,6 +122,8 @@ export default function AccuracyPct({ pair, L, scope }) {
     approach: x.baseline ? 'Baseline' : L.experiment(x.exp), predictions: x.keys.length, tolerance_runs: tol,
     average_accuracy_pct: x.acc?.toFixed(1), lowest_match_pct: x.lo?.toFixed(1), highest_match_pct: x.hi?.toFixed(1),
     matches: x.matches, performance: x.perf[1] }));
+
+  const heatRows = table.map(x => ({ ...x, acc: x.w[tol], mae: metrics(x.s, x.keys)?.mae }));
 
   const cm = table.find(x => x.key === cmKey) || table[0];
   const csv = () => table.map(x => ({ model: x.baseline ? L.model('player_avg') : L.model(x.model),
@@ -175,6 +178,8 @@ export default function AccuracyPct({ pair, L, scope }) {
           </table>
         </div>
       </Panel>
+
+      <MatchHeatmap rows={heatRows} pair={pair} matches={matches} tol={tol} L={L} scope={scope} />
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
         <Panel title={`Correct within ±${tol} runs`} kind="Horizontal bar chart" png csv={csv} csvName={`accuracy_pct_${scope}`}>

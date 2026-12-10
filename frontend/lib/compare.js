@@ -154,6 +154,23 @@ export function perMatchWithin(s, keys, n) {
   return [...by.entries()].map(([match_id, [hit, tot]]) => ({ match_id, pct: hit / tot * 100, n: tot }));
 }
 
+// per-match accuracy (% within ±n) or MAE for one series -> Map(match_id -> {v, hit, n})
+export function perMatch(s, keys, metric, n = 10) {
+  const by = new Map();
+  for (const k of keys) {
+    const r = s?.get(k);
+    if (!r) continue;
+    const m = k.split('|')[0];
+    const c = by.get(m) || { hit: 0, ae: 0, n: 0 };
+    const e = Math.abs(r.predicted_runs - r.actual_runs);
+    if (e <= n) c.hit++;
+    c.ae += e; c.n++;
+    by.set(m, c);
+  }
+  for (const c of by.values()) c.v = metric === 'mae' ? c.ae / c.n : c.hit / c.n * 100;
+  return by;
+}
+
 // Regression Error Characteristic curve: % within ±t runs for t = 0..max
 export function recCurve(pair, keysOf, max = 40) {
   return Array.from({ length: max + 1 }, (_, t) => {
