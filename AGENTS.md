@@ -1,0 +1,100 @@
+# ILT20 Individual Batting Score Prediction & Wagon Wheel Analysis
+
+Academic thesis project. Predicts individual batter runs in ILT20 Season 5
+(2026/27) using models trained on Seasons 1-4 ball-by-ball data, with a
+historical shot-direction (wagon wheel) analysis and automatic
+actual-vs-predicted evaluation.
+
+## Stack
+
+- **ML/data**: Python 3.8, pandas, scikit-learn, XGBoost, joblib, pymongo
+- **API service**: FastAPI + uvicorn (`ilt20/service.py`), APScheduler jobs
+- **DB**: MongoDB at `mongodb://localhost:27017`, database `ilt20`
+- **Data sources** (verified 2026-12-02):
+  - Kaggle CSVs (repo root): Seasons 1-4 ball-by-ball + matches (wagon
+    wheel coords, win probability, tracking).
+  - ILT20 official feeds (CloudFront, **IPv4 required** — IPv6 resets TLS):
+    - `ILT20/feeds/CompetitionOverall.json` - season -> compId
+    - `ILT20/feeds/Comp/{compId}/fixtures.json` - fixtures/live/results
+    - `ILT20/feeds/Comp/{compId}/CompSquad.json` - squads
+    - `mi-emirates/feeds/scorecard/{matchId}/{file}.json` - legacy feeds
+    - `c21-match-data/limited/{compId}/{matchId}.json.gz` - unified match
+      data (innings cards + ball-by-ball + wagon coords). Season 5 compId
+      = `3472`.
+  - Cricsheet `ilt_json.zip` - clean ball-by-ball backup (lags days).
+
+## Layout
+
+```
+ilt20/
+  config.py        paths, feed URLs, season ids, scheduler intervals
+  db.py            Mongo connection, indexes, BSON-safe writes
+  names.py         player/team/venue canonicalisation + alias table
+  historical.py    CSV -> clean balls -> batting cards + wagon shots -> Mongo
+  features.py      leakage-safe expanding-window FeatureBuilder
+  train.py         chronological split, LR/RF/XGB, artifacts -> artifacts/models
+  history.py       Mongo batting_cards -> training DataFrame (excl. live)
+  ilt20_api.py     feed client (IPv4 pin, retry, rate limit)
+  ingest.py        fixtures/squads/match-data sync -> Mongo
+  predict.py       pre-match multi-model predictions (static + expanding)
+  evaluate.py      actual-vs-predicted scoring + experiment metrics
+  wagon.py         wagon-wheel aggregation (both coord spaces)
+  service.py       FastAPI app
+  scheduler.py     APScheduler jobs (sync/predict/post-match)
+scripts/
+  run_service.py        uvicorn + scheduler on :8000
+  sync_and_predict.py   one-shot full sync cycle
+  migrate_player_keys.py one-off player_key rename migration
+artifacts/models/  trained model .pkl files
+```
+
+## Run
+
+```bash
+# backend: API + scheduler + initial sync (port 8000)
+python scripts/run_service.py          # or double-click run_all.bat
+
+# frontend: React/Next.js dashboard (port 3000)
+cd frontend && npm install && npm run dev   # dev
+cd frontend && npm run build && npm start   # production
+# or double-click run_ui.bat
+```
+
+The React app lives in `frontend/` (Next.js 14 App Router + Recharts).
+API base URL: `NEXT_PUBLIC_API_URL` env or default `http://127.0.0.1:8000`.
+The FastAPI service also serves a zero-build static dashboard at `/`.
+
+Mongo must be running (`mongod` service already installed on this machine).
+
+## Key invariants (thesis requirements)
+
+- **No leakage**: `FeatureBuilder` processes cards grouped by date;
+  features for a target innings only see strictly earlier dates. Live
+  matches are excluded from feature/training data until completed.
+- **Immutable predictions**: `predictions` docs are insert-once
+  (unique index on match/player/model/experiment/version).
+- **Chronological validation**: `train.train_all()` splits by match date
+  (last ~25% = test), never random.
+- **Experiments**: `static` = `models_s1_4_prod.pkl` (fixed S1-4 model,
+  features still update); `expanding` = `models_s5_exp_NN.pkl` retrained
+  after each completed match on S1-4 + completed S5 cards.
+- **Wagon wheel**: historical shot analysis only (S1-4 Kaggle coords
+  ~363px canvas + S5 feed coords ~600px canvas, normalised per source).
+  Not a future-shot predictor.
+
+## MongoDB collections
+
+`matches`, `players`, `batting_cards`, `historical_innings`,
+`ball_by_ball`, `wagon_shots`, `predictions`, `evaluations`,
+`model_registry`.
+
+## Verified data coverage
+
+- S1-4: 134 matches, 30,171 legal deliveries, 2,101 batter-innings,
+  25,164 tracked shots.
+- S5 (in progress): 34 fixtures; official feeds provide live scores,
+  innings cards, ball-by-ball and wagon coords per match.
+- Player-name standardisation is critical: the Kaggle CSV uses
+  initials-style names ("JM Bairstow", "MDKJ Perera") while live feeds
+  use full names. `ilt20/names.py` ALIASES + `scripts/migrate_player_keys.py`
+  keep identities consistent. Extend ALIASES when new mismatches appear.

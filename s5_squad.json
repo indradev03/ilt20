@@ -1,0 +1,1943 @@
+{
+	"Player": [
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 88,
+			"Playername": "Faf du Plessis",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Batter",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/88.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 2436,
+			"Playername": "Dasun Shanaka",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Sri Lanka",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2436.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 2639,
+			"Playername": "Marcus Stoinis",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Australia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2639.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 3660,
+			"Playername": "Luke Wood",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3660.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 4373,
+			"Playername": "Mustafizur Rahman",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "Bangladesh",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4373.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 4828,
+			"Playername": "Max Holden",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4828.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 4986,
+			"Playername": "Rovman Powell",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Batter",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4986.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 5379,
+			"Playername": "Mark Adair",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "All-Rounder",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5379.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 5553,
+			"Playername": "Phil Salt",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5553.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 5557,
+			"Playername": "Tom Moores",
+			"BattingType": "Left Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5557.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 5808,
+			"Playername": "Karim Janat",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5808.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 6433,
+			"Playername": "Darwish Rasooli",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6433.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 6678,
+			"Playername": "Hassan Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6678.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 6926,
+			"Playername": "Matt Potts",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6926.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 7967,
+			"Playername": "Noor Ahmad",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm Chinaman",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7967.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 8647,
+			"Playername": "Sediqullah Atal",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8647.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 25370,
+			"Playername": "Masood Gurbaz",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Wicket Keeper",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25370.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 27464,
+			"Playername": "Aayan Afzal Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/27464.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 28756,
+			"Playername": "Haider Ali",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/28756.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 29558,
+			"Playername": "Muhammad Arfan",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/29558.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 35925,
+			"Playername": "Usman Najeeb",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/35925.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 39817,
+			"Playername": "Anudeep Chenthamara",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/39817.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 47371,
+			"Playername": "Zuhaib Zubair",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/47371.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 1924,
+			"Playername": "Sam Billings",
+			"BattingType": "Right Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1924.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 492,
+			"Playername": "Andre Fletcher",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Batter",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/492.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 781,
+			"Playername": "Sunil Narine",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/781.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 1596,
+			"Playername": "Moeen Ali",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1596.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 2011,
+			"Playername": "Colin Munro",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Batter",
+			"Country": "New Zealand",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2011.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 2214,
+			"Playername": "Gulbadin Naib",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2214.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 2633,
+			"Playername": "Jason Holder",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2633.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 4814,
+			"Playername": "Lorcan Tucker",
+			"BattingType": "Right Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4814.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 4847,
+			"Playername": "Finn Allen",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "New Zealand",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4847.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 6436,
+			"Playername": "Qais Ahmad",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6436.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 7017,
+			"Playername": "Michael Pepper",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm medium",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7017.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 8387,
+			"Playername": "Amshi de Silva",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8387.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 8726,
+			"Playername": "Alishan Sharafu",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Batter",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8726.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 15274,
+			"Playername": "Ravija Sandaruwan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/15274.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 17918,
+			"Playername": "Abdullah Tarakhil",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/17918.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 28655,
+			"Playername": "Muhammad Rohid",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/28655.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 32107,
+			"Playername": "Matthew Tromp",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/32107.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 39207,
+			"Playername": "Abdul Manan Ali",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Batter",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/39207.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 48405,
+			"Playername": "Arab Gul",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/48405.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 49582,
+			"Playername": "Ibrar Ahmad",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/49582.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 52338,
+			"Playername": "Usman Tariq",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Bowler",
+			"Country": "Pakistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/52338.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 61910,
+			"Playername": "Jakeem Pollard",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/61910.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 66056,
+			"Playername": "Ajay Kumar",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm medium",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/66056.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 786,
+			"Playername": "Chris Jordan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/786.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 1205,
+			"Playername": "Jonny Bairstow",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1205.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 1481,
+			"Playername": "Kusal Perera",
+			"BattingType": "Left Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "Sri Lanka",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1481.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 2483,
+			"Playername": "Lizaad Williams",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2483.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 3125,
+			"Playername": "Nicholas Pooran",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3125.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 4722,
+			"Playername": "Rashid Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4722.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 6503,
+			"Playername": "Zahoor Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6503.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 6725,
+			"Playername": "Sherfane Rutherford",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "Batter",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6725.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 6726,
+			"Playername": "Romario Shepherd",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6726.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 7048,
+			"Playername": "Jordan Thompson",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7048.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 7240,
+			"Playername": "FazalHaq Farooqi",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm medium",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7240.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 17432,
+			"Playername": "Ross Adair",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Batter",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/17432.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 22565,
+			"Playername": "Muhammad Waseem",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Batter",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/22565.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 24346,
+			"Playername": "Mohammad Shafeeq",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/24346.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 24804,
+			"Playername": "Sanjay Krishnamurthi",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/24804.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 24994,
+			"Playername": "Asa Tribe",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Jersey",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/24994.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 25346,
+			"Playername": "Wasim Akram",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm Fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25346.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 25513,
+			"Playername": "Zain Ul Abidin",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25513.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 32705,
+			"Playername": "Faridoon Dawoodzai",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Fast",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/32705.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 32862,
+			"Playername": "Allah Ghazanfar",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/32862.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 40135,
+			"Playername": "Raizal Nadir",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/40135.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 479,
+			"Playername": "Adil Rashid",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/479.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 1101,
+			"Playername": "George Dockrell",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1101.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 1107,
+			"Playername": "Mohammad Nabi",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1107.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 1210,
+			"Playername": "James Vince",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Batter",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1210.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 1487,
+			"Playername": "Adam Milne",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "New Zealand",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1487.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 2381,
+			"Playername": "Craig Overton",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2381.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 2984,
+			"Playername": "Sikandar Raza",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "Zimbabwe",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2984.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 3550,
+			"Playername": "Sharafuddin Ashraf",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3550.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 3772,
+			"Playername": "Logan van Beek",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Netherlands",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3772.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 4201,
+			"Playername": "Fareed Malik",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4201.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 4229,
+			"Playername": "George Linde",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4229.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 5562,
+			"Playername": "Richard Gleeson",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5562.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 5572,
+			"Playername": "Paul Walter",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm medium",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5572.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 6273,
+			"Playername": "Tom Banton",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6273.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 7232,
+			"Playername": "Waqar Salamkheil",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Chinaman",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7232.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 8009,
+			"Playername": "Junaid Siddique",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8009.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 16489,
+			"Playername": "Ali Aamer Naseer",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/16489.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 24471,
+			"Playername": "James Rew",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/24471.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 28788,
+			"Playername": "Tanish Suri",
+			"BattingType": "Right Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Wicket Keeper",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/28788.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 34522,
+			"Playername": "Brandon McMullen",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "Scotland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/34522.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 39818,
+			"Playername": "Arunraj Selvaraj",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/39818.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 42517,
+			"Playername": "Nabeel Aziz",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/42517.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 97497,
+			"Playername": "Mohammad Saqib",
+			"BattingType": "Left Handed",
+			"BowlingType": "Left-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/97497.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 1045,
+			"Playername": "David Wiese",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "Namibia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1045.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 1077,
+			"Playername": "David Miller",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1077.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 3275,
+			"Playername": "Alzarri Joseph",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3275.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 4237,
+			"Playername": "Tabraiz Shamsi",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Chinaman",
+			"Role": "Bowler",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4237.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 4260,
+			"Playername": "Heinrich Klaasen",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "South Africa",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4260.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 4391,
+			"Playername": "Liam Livingstone",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4391.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 5949,
+			"Playername": "Shubham Ranjane",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5949.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 6448,
+			"Playername": "Ibrahim Zadran",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Batter",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6448.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 6523,
+			"Playername": "Blessing Muzarabani",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "Zimbabwe",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6523.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 6574,
+			"Playername": "Alick Athanaze",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6574.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 6674,
+			"Playername": "Rahmanullah Gurbaz",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6674.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 6676,
+			"Playername": "Azmatullah Omarzai",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6676.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 7094,
+			"Playername": "Curtis Campher",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "All-Rounder",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7094.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 7981,
+			"Playername": "Imran Mir",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/7981.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 25501,
+			"Playername": "Meet Bhavsar",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25501.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 26647,
+			"Playername": "Sagar Kalyan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/26647.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 27390,
+			"Playername": "Matiullah Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/27390.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 27466,
+			"Playername": "Dhruv Parashar",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/27466.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 47050,
+			"Playername": "Shamar Joseph",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/47050.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 47283,
+			"Playername": "Haider Razzaq",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/47283.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 47455,
+			"Playername": "Awais Ahmed",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/47455.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 56534,
+			"Playername": "Wahidullah Zadran",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/56534.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 65299,
+			"Playername": "Imtiaz Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/65299.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"PlayerID": 2417,
+			"Playername": "Akeal Hosein",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Bowler",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2417.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 1556,
+			"Playername": "David Payne",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1556.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 2485,
+			"Playername": "Babar Azam",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Pakistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2485.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 2921,
+			"Playername": "Fakhar Zaman",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Batter",
+			"Country": "Pakistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/2921.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 3297,
+			"Playername": "Shimron Hetmyer",
+			"BattingType": "Left Handed",
+			"BowlingType": null,
+			"Role": "Batter",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3297.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 3655,
+			"Playername": "Joe Clarke",
+			"BattingType": "Right Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3655.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 4458,
+			"Playername": "Aneurin Donald",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4458.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 4616,
+			"Playername": "Sanjay Pahal",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4616.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 4812,
+			"Playername": "Harry Tector",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Ireland",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4812.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 4926,
+			"Playername": "Shadab Khan",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "All-Rounder",
+			"Country": "Pakistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/4926.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 5877,
+			"Playername": "Andries Gous",
+			"BattingType": "Right Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "United States",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/5877.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 6450,
+			"Playername": "Mujeeb Ur Rahman",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/6450.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 8049,
+			"Playername": "Naseem Shah",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Pakistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8049.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 8637,
+			"Playername": "Vritiya Aravind",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/8637.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 15303,
+			"Playername": "Bilal Tahir",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Batter",
+			"Country": "Kuwait",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/15303.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 16840,
+			"Playername": "Wali Muhammad",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/16840.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 17911,
+			"Playername": "Nangeyalia Kharote",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/17911.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 17919,
+			"Playername": "Saleem Safi",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/17919.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 25512,
+			"Playername": "Ishtiaq Ahmad",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "Bowler",
+			"Country": "Saudi Arabia",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25512.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 25787,
+			"Playername": "Khuzaima Bin Tanveer",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/25787.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 27465,
+			"Playername": "Nilansh Keswani",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "All-Rounder",
+			"Country": "United Arab Emirates",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/27465.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 56685,
+			"Playername": "Abdullah Ahmadzai",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium-fast",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/56685.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 1318,
+			"Playername": "Andre Russell",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/1318.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 494,
+			"Playername": "Kieron Pollard",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/494.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 3144,
+			"Playername": "Tom Curran",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm fast-medium",
+			"Role": "All-Rounder",
+			"Country": "England",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3144.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"PlayerID": 3700,
+			"Playername": "Tim Seifert",
+			"BattingType": "Right Handed",
+			"BowlingType": null,
+			"Role": "Wicket Keeper",
+			"Country": "New Zealand",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/3700.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 2304,
+			"Playername": "Tymal Mills",
+			"BattingType": "Right Handed",
+			"BowlingType": "Left-arm Fast",
+			"Role": "Bowler",
+			"Country": "England",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 2399,
+			"Playername": "Dushmantha Chameera",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Fast",
+			"Role": "Bowler",
+			"Country": "Sri Lanka",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 2416,
+			"Playername": "Kyle Mayers",
+			"BattingType": "Left Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "West Indies",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 3276,
+			"Playername": "Gudakesh Motie",
+			"BattingType": "Left Handed",
+			"BowlingType": "Slow left-arm orthodox",
+			"Role": "Bowler",
+			"Country": "West Indies",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 3967,
+			"Playername": "Tom Kohler Cadmore",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "Wicket Keeper",
+			"Country": "England",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"PlayerID": 6694,
+			"Playername": "Tajinder Singh",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm offbreak",
+			"Role": "All-Rounder",
+			"Country": "United States",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"PlayerID": 25369,
+			"Playername": "Khalil Gurbaz",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm Leg-Break",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 48748,
+			"Playername": "Umer Abbas",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "All-Rounder",
+			"Country": "Kuwait",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 49001,
+			"Playername": "Hunain Shah",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Bowler",
+			"Country": "Pakistan",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"PlayerID": 49003,
+			"Playername": "Hasan Nawaz",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Batter",
+			"Country": "Pakistan",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"PlayerID": 60522,
+			"Playername": "Nooristani Omarzai Nasratullah",
+			"BattingType": "Right Handed",
+			"BowlingType": "Right-arm medium",
+			"Role": "Bowler",
+			"Country": "Afghanistan",
+			"playerimage": null
+		}
+	],
+	"SupportStaff": [
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Hemang Badani",
+			"Role": "Head Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/hemang-badani.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Ian Bell",
+			"Role": "Assistant + Batting Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Lasith Malinga",
+			"Role": "Fast Bowling Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Ahmed Raza",
+			"Role": "Spin Bowling Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "John Mooney",
+			"Role": "Fielding Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Hrushikesh Deo",
+			"Role": "Performance Analyst",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/hrushikesh-deo.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Sajan Thakur",
+			"Role": "Strength and Conditioning Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/sajan-thakur.png"
+		},
+		{
+			"Teamid": 3985,
+			"TeamName": "Dubai Capitals",
+			"Name": "Prasanth Panchada",
+			"Role": "Head Physiotherapist",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Dwayne Bravo",
+			"Role": "Head Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/dwayne-bravo.png"
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Ryan Ten Doeschate",
+			"Role": "Assistant Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Ottis Gibson",
+			"Role": "Assistant Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Shane Watson",
+			"Role": "Assistant Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Gibran Mohammed",
+			"Role": "Assistant Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Abhishek Sawant",
+			"Role": "Physiotherapist",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Vidhya Sagar",
+			"Role": "Strength and Conditioning Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3986,
+			"TeamName": "Abu Dhabi Knight Riders",
+			"Name": "Lokesh Kumar",
+			"Role": "Performance Analyst",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"Name": "Mark Boucher",
+			"Role": "Head Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/mark-boucher.png"
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"Name": "Colin Ingram",
+			"Role": "Assistant Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"Name": "T Dilip",
+			"Role": "Fielding Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3987,
+			"TeamName": "MI Emirates",
+			"Name": "Paras Mhambrey",
+			"Role": "Bowling Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "Adrian Birrell",
+			"Role": "Head Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/adrian-birrell.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "JP Duminy",
+			"Role": "Assistant + Batting Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/jp-duminy.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "Chris Silverwood",
+			"Role": "Assistant + Bowling Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/chris-silverwood.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "Richard Halsall",
+			"Role": "Fielding Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/richard-halsall.png"
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "Jude Solomons",
+			"Role": "Strength and Conditioning Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3988,
+			"TeamName": "Sharjah Warriorz",
+			"Name": "Harsh Damle",
+			"Role": "Team Analyst",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Simon Helmot",
+			"Role": "Head Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/simon-helmot.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Michael Klinger",
+			"Role": "Batting Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/michael-klinger.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Shane Bond",
+			"Role": "Bowling Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/shane-bond.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Kadeer Ali",
+			"Role": "Fielding Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/kadeer-ali.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Gary Brent",
+			"Role": "Strength and Conditioning Coach",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/gary-brent.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "James Pipe",
+			"Role": "Head Physiotherapist",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/james-pipe.png"
+		},
+		{
+			"Teamid": 3989,
+			"TeamName": "Gulf Giants",
+			"Name": "Saurabh Walkar",
+			"Role": "Performance Analyst",
+			"playerimage": "https://dz8zbd8amw7pd.cloudfront.net/ILT20/feeds/PlayerImage/saurabh-walkar.png"
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Tom Moody",
+			"Role": "Director of Cricket",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "James Foster",
+			"Role": "Head Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Carl Crowe",
+			"Role": "Spin Bowling Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Azhar Mahmood",
+			"Role": "Bowling Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Neil Mckenzie",
+			"Role": "Batting Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Nirmalan Thanabalasingam",
+			"Role": "Physiotherapist",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Darren Veness",
+			"Role": "Strength and Conditioning Coach",
+			"playerimage": null
+		},
+		{
+			"Teamid": 3990,
+			"TeamName": "Desert Vipers",
+			"Name": "Freddie Wilde",
+			"Role": "Performance Analyst",
+			"playerimage": null
+		}
+	]
+}
