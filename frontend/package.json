@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "cd .. && python -u scripts/run_service.py",
+    "dev:web": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000"
   },
@@ -12,5 +14,8 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "recharts": "2.12.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }
