@@ -40,3 +40,20 @@ def get_all_cards(source=None, exclude_live=True):
 
 def get_completed_season5_cards():
     return get_all_cards().query("source == 'ilt20_feed'")
+
+
+_DISPLAY = None
+
+
+def display_name(player_key, current=None):
+    """Readable name: Season-5 feed name if known, else the S1-4 CSV
+    spelling (e.g. "AD Hales", not "Ad Hales")."""
+    global _DISPLAY
+    if isinstance(current, str) and current and current.upper() != current:
+        return current
+    if _DISPLAY is None:
+        from . import config, names
+        raw = pd.read_csv(config.HIST_BALLS_CSV, usecols=["striker"],
+                          low_memory=False)["striker"].dropna().unique()
+        _DISPLAY = {names.canon_key(n): n for n in raw}
+    return _DISPLAY.get(player_key) or (current if current else player_key.title())

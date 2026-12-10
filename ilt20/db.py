@@ -58,8 +58,14 @@ def _ensure_indexes(db):
         unique=True,
     )
     db.predictions.create_index([("match_id", 1), ("created_at", 1)])
+    # one evaluation per stored prediction (model_version included so v1 and
+    # v2 predictions of the same match are both scored)
+    old = "match_id_1_player_key_1_model_name_1_experiment_1"
+    if old in db.evaluations.index_information():
+        db.evaluations.drop_index(old)
     db.evaluations.create_index(
-        [("match_id", 1), ("player_key", 1), ("model_name", 1), ("experiment", 1)], unique=True
+        [("match_id", 1), ("player_key", 1), ("model_name", 1),
+         ("experiment", 1), ("model_version", 1)], unique=True
     )
     db.wagon_shots.create_index([("player_key", 1), ("season", 1)])
     db.wagon_shots.create_index(

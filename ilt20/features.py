@@ -88,6 +88,7 @@ class FeatureBuilder:
         # global scoring context: team -> list of innings totals scored
         self.team_scores = defaultdict(list)
         self.venue_scores = defaultdict(list)
+        self._seen_innings = set()  # innings totals are counted once each
         self.min_date = None
         self.max_date = None
 
@@ -120,13 +121,16 @@ class FeatureBuilder:
         rows, targets, metas = [], [], []
         for date, grp in df.groupby("date", sort=True):
             self._update_range(date)
-            for rec in grp.to_dict("records"):
+            recs = grp.to_dict("records")
+            # Pass 1: features for EVERY card in this date group, before any
+            # of the group's cards enter the state. Otherwise second-innings
+            # batters would see this same match's first-innings total in the
+            # team/opposition/venue averages (within-match leakage).
+            for rec in recs:
                 pkey = rec["player_key"]
                 st = self.p_hist.get(pkey)
                 if st is None or st["innings"] == 0:
-                    # no prior history -> skip (nothing to base a prediction on)
-                    self._add_card(rec)
-                    continue
+                    continue  # no prior history -> nothing to base it on
                 feats = self._numeric_features(rec, pkey, st)
                 cat = {
                     "batting_team": rec.get("batting_team"),
@@ -142,6 +146,8 @@ class FeatureBuilder:
                     "date": date,
                     "innings_no": rec.get("innings_no", rec.get("innings")),
                 })
+            # Pass 2: only now does the date group become history.
+            for rec in recs:
                 self._add_card(rec)
 
         X = pd.DataFrame(rows)
@@ -165,6 +171,7 @@ class FeatureBuilder:
             "venue": context.get("venue"),
             "innings_no": context.get("innings_no", 1),
             "innings": context.get("innings_no", 1),
+            "date": context.get("date"),
         }
         feats = self._numeric_features(pseudo, player_key, st)
         cat = {c: context.get(c) for c in CATEGORICAL_FEATURES}
@@ -248,16 +255,20 @@ class FeatureBuilder:
         venue = rec.get("venue")
         opp = rec.get("bowling_team")
         inn_total = rec.get("innings_total_runs")
+        inn_id = rec.get("innings_id") or (rec.get("match_id"), rec.get("innings"))
+        first_card_of_innings = inn_id not in self._seen_innings
+        self._seen_innings.add(inn_id)
         if venue:
             st["venue"][venue][0] += runs
             st["venue"][venue][1] += 1
-            if inn_total is not None and not (isinstance(inn_total, float) and math.isnan(inn_total)):
+            if first_card_of_innings and inn_total is not None and not (
+                    isinstance(inn_total, float) and math.isnan(inn_total)):
                 self.venue_scores[venue].append(inn_total)
         if opp:
             st["opp"][opp][0] += runs
             st["opp"][opp][1] += 1
         bt = rec.get("batting_team")
-        if bt and inn_total is not None and not (
+        if bt and first_card_of_innings and inn_total is not None and not (
             isinstance(inn_total, float) and math.isnan(inn_total)
         ):
             self.team_scores[bt].append(inn_total)

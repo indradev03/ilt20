@@ -179,7 +179,11 @@ def _card_from_battingcard(entry, inn, match_ctx):
     balls = float(balls) if pd.notna(balls) else 0.0
     fours = pd.to_numeric(entry.get("4s"), errors="coerce") or 0
     sixes = pd.to_numeric(entry.get("6s"), errors="coerce") or 0
-    # dot balls are derived from ball-by-ball aggregation below.
+    dots = pd.to_numeric(entry.get("0s"), errors="coerce")  # official dot balls
+    how_out = str(entry.get("Dismissal") or "").strip().lower()
+    dismissed = 0 if (not how_out or how_out.startswith("not out")
+                      or how_out.startswith("retired hurt")
+                      or how_out.startswith("retired not out")) else 1
     return {
         "match_id": match_ctx["match_id"],
         "innings_id": f"{match_ctx['match_id']}_{inn.get('inningsno')}",
@@ -195,11 +199,11 @@ def _card_from_battingcard(entry, inn, match_ctx):
         "date": match_ctx["date"],
         "runs": runs,
         "balls_faced": balls,
-        "dot_balls": 0,   # filled from ball-by-ball aggregation
+        "dot_balls": int(dots) if pd.notna(dots) else None,  # else from balls
         "fours": int(fours or 0),
         "sixes": int(sixes or 0),
         "boundaries": int((fours or 0) + (sixes or 0)),
-        "dismissals": 1 if str(entry.get("Dismissal") or "").strip() else 0,
+        "dismissals": dismissed,
         "batting_pos": pd.to_numeric(entry.get("Bat_Pos"), errors="coerce"),
         "innings_total_runs": pd.to_numeric(inn.get("totalruns"), errors="coerce"),
         "sr": pd.to_numeric(entry.get("SR"), errors="coerce"),
@@ -216,6 +220,8 @@ def _aggregate_balls(ltball, match_ctx):
             continue
         st = stats.setdefault(key, {"dots": 0, "balls": 0, "runs": 0.0})
         bat_runs = pd.to_numeric(b.get("BatRuns"), errors="coerce") or 0
+        if "wide" in str(b.get("ExtrasTypeName") or "").lower():
+            continue  # a wide is not a ball faced by the striker
         st["balls"] += 1
         st["runs"] += bat_runs
         if bat_runs == 0:
@@ -260,8 +266,9 @@ def ingest_match(match_id, comp_id=config.SEASON5_COMP_ID, match_ctx=None):
             card = _card_from_battingcard(entry, inn, match_ctx)
             if card is None:
                 continue
-            st = ball_stats.get(card["player_key"], {})
-            card["dot_balls"] = st.get("dots", 0)
+            if card["dot_balls"] is None:
+                st = ball_stats.get(card["player_key"], {})
+                card["dot_balls"] = st.get("dots", 0)
             cards.append(card)
         for b in ltball:
             balls_docs.append(_ball_doc(b, match_id, inn_no))

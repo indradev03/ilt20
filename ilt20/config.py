@@ -45,6 +45,22 @@ SCHEDULER_ENABLED = os.environ.get("SCHEDULER_ENABLED", "1") == "1"
 FIXTURES_POLL_MINUTES = int(os.environ.get("FIXTURES_POLL_MINUTES", "15"))
 MATCH_SYNC_MINUTES = int(os.environ.get("MATCH_SYNC_MINUTES", "10"))
 
+# --- Pre-match prediction timing ---
+# Fixture times in the matches collection are UAE local time.
+MATCH_TZ = "Asia/Dubai"
+# A match is predicted on match day: once it starts within this window AND
+# every earlier Season-5 match is completed + ingested (so the latest form
+# and expanding model are used). Inside the final PREDICT_FORCE_MINUTES it
+# is predicted regardless, so a late feed never costs a prediction.
+PREDICT_WINDOW_HOURS = float(os.environ.get("PREDICT_WINDOW_HOURS", "12"))
+PREDICT_FORCE_MINUTES = float(os.environ.get("PREDICT_FORCE_MINUTES", "60"))
+
 # --- Models ---
+# Feature/data pipeline version. v1 = original (2026-12-02); v2 = audit
+# fixes of 2026-12-10 (player identity aliases, scorecard-exact S1-4 cards,
+# no within-match leakage, prediction-time days_since). Model artifacts and
+# predictions carry it in their version so v1 and v2 never mix.
+FEATURE_VERSION = "v2"
+STATIC_MODEL_VERSION = f"s1_4_prod_{FEATURE_VERSION}"
 RANDOM_STATE = 42
 TARGET_CLIP = (0, 200)  # sanity bounds for predicted/actual runs
