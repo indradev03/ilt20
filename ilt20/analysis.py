@@ -1,0 +1,549 @@
+"""Dashboard analytics: back-test, match preview, explanations, player
+profiles, season leaderboard and thesis exports.
+
+Back-test
+    Season-5 matches that had no genuine pre-match prediction are replayed
+    as if it were the morning of each match: features use only innings
+    dated before the match, the Retrained Model is retrained on Seasons 1-4
+    plus the Season-5 matches before it, and the squad only includes
+    replacement players already seen. Every back-test document carries
+    `is_backtest: True` and a `backtest_` version prefix, so it can never be
+    confused with a genuine pre-match prediction.
+"""
+import io
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from . import config, db, evaluate, features as feat, history, labels as lbl, \
+    predict, train
+
+BT_PREFIX = "backtest_"
+
+
+# ----------------------------------------------------------------------
+# helpers
+# ----------------------------------------------------------------------
+def _season_matches():
+    return list(db.get_db().matches.find(
+        {"season": config.SEASON5_LABEL}).sort("date", 1))
+
+
+def _cards_before(cards, when):
+    return cards[pd.to_datetime(cards["date"]) < pd.Timestamp(when)]
+
+
+def _fb(cards):
+    return feat.FeatureBuilder().ingest(cards)
+
+
+def _validation_reg():
+    d = db.get_db()
+    return d.model_registry.find_one(
+        {"version": f"s1_4_{config.FEATURE_VERSION}"}) or {}
+
+
+def likely_range(pred, model="random_forest"):
+    """Observed spread of actual runs for this predicted value."""
+    cal = (_validation_reg().get("calibration") or {}).get(model) or []
+    for b in cal:
+        if b["lo"] <= pred < b["hi"]:
+            return {"low": b["q25"], "typical": b["q50"], "high": b["q75"],
+                    "chance_30": b["p30"], "based_on": b["n"]}
+    return None
+
+
+# ----------------------------------------------------------------------
+# Back-test
+# ----------------------------------------------------------------------
+def backtest_season(rebuild=False, log=print):
+    """Replay every completed Season-5 match with the current pipeline.
+
+    Idempotent: matches already back-tested for this pipeline are skipped
+    unless rebuild=True.
+    """
+    d = db.get_db()
+    fv = config.FEATURE_VERSION
+    cards = history.get_all_cards()
+    cards["date"] = pd.to_datetime(cards["date"])
+    s5_cards = cards[cards["source"] == "ilt20_feed"]
+    static_art = predict._static_artifact()
+    season = _season_matches()
+    done = [m for m in season if m["status"] == "completed" and m.get("data_ingested")]
+    exp_cache = {}
+    out = []
+    for m in done:
+        mid, start = m["source_match_id"], pd.Timestamp(m["date"])
+        q = {"match_id": mid, "is_backtest": True,
+             "model_version": {"$regex": f"^{BT_PREFIX}.*{fv}"}}
+        if d.predictions.find_one(q) and not rebuild:
+            continue
+        if rebuild:
+            d.predictions.delete_many(q)
+            d.evaluations.delete_many(q)
+        hist = _cards_before(cards, start)
+        prior_s5 = s5_cards[s5_cards["date"] < start]["match_id"].nunique()
+        if prior_s5 not in exp_cache:
+            log(f"  training Retrained Model on S1-4 + {prior_s5} S5 matches")
+            exp_cache[prior_s5] = train.train_production(
+                cards=hist, version=f"s5_exp_{fv}_{prior_s5:02d}", save=False)
+        fb = _fb(hist)
+        squad = lambda team: predict._batter_squad(team, before=start)
+        extra = {"status": "backtest", "is_backtest": True,
+                 "backtest_note": "Replayed with data available before the match; "
+                                  "not a genuine pre-match prediction."}
+        docs = predict.build_match_predictions(
+            m, static_art, fb, "static", with_baseline=True, squad_fn=squad,
+            version_prefix=BT_PREFIX, extra=extra)
+        docs += predict.build_match_predictions(
+            m, exp_cache[prior_s5], fb, "expanding", squad_fn=squad,
+            version_prefix=BT_PREFIX, extra=extra)
+        for doc in docs:
+            db.insert_one(d.predictions, doc)
+        ev = evaluate.evaluate_match(mid)
+        log(f"  {mid} {m['team_a']} v {m['team_b']}: {len(docs)} predictions, "
+            f"{ev['evaluated']} scored")
+        out.append({"match_id": mid, "predictions": len(docs),
+                    "evaluated": ev["evaluated"]})
+    return out
+
+
+# ----------------------------------------------------------------------
+# Explanations (Random Forest, Saabas decomposition)
+# ----------------------------------------------------------------------
+def _rf_contributions(pipe, X):
+    """prediction = bias + sum(contributions), averaged over the trees."""
+    imp, rf = pipe.named_steps["imputer"], pipe.named_steps["model"]
+    Xi = imp.transform(X)
+    kept = [c for c, st in zip(X.columns, imp.statistics_) if not np.isnan(st)]
+    contrib = np.zeros((Xi.shape[0], Xi.shape[1]))
+    bias = np.zeros(Xi.shape[0])
+    for est in rf.estimators_:
+        t = est.tree_
+        paths = est.decision_path(Xi)
+        for r in range(Xi.shape[0]):
+            nodes = paths.indices[paths.indptr[r]:paths.indptr[r + 1]]
+            vals = t.value[nodes, 0, 0]
+            bias[r] += vals[0]
+            for i in range(len(nodes) - 1):
+                contrib[r, t.feature[nodes[i]]] += vals[i + 1] - vals[i]
+    n = len(rf.estimators_)
+    return bias / n, contrib / n, kept
+
+
+def _base_feature(col):
+    return col.split("__", 1)[0]
+
+
+def _readable_value(name, f):
+    v = f.get(name)
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return "no data"
+    if isinstance(v, float):
+        return f"{v:.1f}"
+    return str(v)
+
+
+def explain(match_id, player_key, experiment="expanding"):
+    """Main factors behind a Random Forest prediction for one batter."""
+    d = db.get_db()
+    m = d.matches.find_one({"source_match_id": str(match_id)})
+    if not m:
+        return {"error": "match not found"}
+    pred = d.predictions.find_one(
+        {"match_id": str(match_id), "player_key": player_key,
+         "experiment": experiment, "model_name": "random_forest"},
+        sort=[("is_backtest", 1), ("created_at", -1)])
+    version = (pred or {}).get("model_version", "")
+    path = config.MODEL_DIR / f"models_{version}.pkl"
+    if pred and path.exists():
+        art = joblib.load(path)
+    else:   # back-test models are not saved; explain with the current one
+        art = (predict._expanding_artifact() if experiment == "expanding"
+               else predict._static_artifact())
+    cards = history.get_all_cards()
+    fb = _fb(_cards_before(cards, m["date"]))
+    team = (pred or {}).get("team")
+    if not team:
+        row = cards[cards["player_key"] == player_key].sort_values("date").tail(1)
+        team = row["batting_team"].iloc[0] if len(row) else m["team_a"]
+    opp = m["team_b"] if team == m["team_a"] else m["team_a"]
+    feats = []
+    for inn in (1, 2):
+        f = fb.features_for(player_key, {"batting_team": team, "opposition": opp,
+                                         "venue": m.get("venue"), "innings_no": inn,
+                                         "date": m["date"]})
+        if f is None:
+            return {"error": "player has no ILT20 innings before this match"}
+        feats.append(f)
+    X = pd.concat([predict.encode_features(f, art) for f in feats])
+    bias, contrib, kept = _rf_contributions(art["models"]["random_forest"], X)
+    grouped = {}
+    for j, col in enumerate(kept):
+        grouped[_base_feature(col)] = grouped.get(_base_feature(col), 0.0) + contrib[:, j].mean()
+    f0 = feats[0]
+    factors = [{"feature": k, "label": lbl.feature_label(k),
+                "value": _readable_value(k, f0), "runs": round(v, 2)}
+               for k, v in grouped.items() if abs(v) >= 0.05]
+    factors.sort(key=lambda x: -abs(x["runs"]))
+    predicted = float(bias.mean() + contrib.sum(axis=1).mean())
+    return {
+        "match_id": str(match_id), "player_key": player_key,
+        "experiment": experiment, "model_version": art["version"],
+        "version_label": lbl.version_label(art["version"]),
+        "starting_point": round(float(bias.mean()), 2),
+        "starting_point_label": "Average innings in the training data",
+        "predicted": round(predicted, 2),
+        "factors": factors[:8],
+        "other_factors_runs": round(sum(x["runs"] for x in factors[8:]), 2),
+    }
+
+
+# ----------------------------------------------------------------------
+# Match preview
+# ----------------------------------------------------------------------
+def _latest_docs(docs):
+    """Newest version per experiment, genuine predictions before back-test."""
+    best = {}
+    for x in docs:
+        key = x["experiment"]
+        rank = (not x.get("is_backtest"), x.get("created_at"))
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, x["model_version"])
+    keep = {k: v[1] for k, v in best.items()}
+    return [x for x in docs if keep.get(x["experiment"]) == x["model_version"]]
+
+
+def preview(match_id):
+    d = db.get_db()
+    m = d.matches.find_one({"source_match_id": str(match_id)})
+    if not m:
+        return {"error": "match not found"}
+    season = _season_matches()
+    due, reason = predict.due_for_prediction(m, season)
+    all_docs = list(d.predictions.find({"match_id": str(match_id)}))
+    docs = _latest_docs(all_docs)
+    source = "saved"
+    older = []
+    if m.get("status") == "scheduled":
+        # upcoming: only predictions from the current pipeline count; older
+        # (e.g. Original v1 made days early) are listed but not headlined
+        cur = [x for x in docs if lbl.version_info(x["model_version"]).get("pipeline")
+               == config.FEATURE_VERSION]
+        older = sorted({lbl.version_label(x["model_version"]) for x in all_docs
+                        if x not in cur and x["experiment"] != "baseline"})
+        docs = cur
+    if not docs and m.get("status") == "scheduled" and "TBC" not in (m["team_a"], m["team_b"]):
+        # provisional: what the models say today; NOT stored
+        art = predict._expanding_artifact()
+        docs = predict.build_match_predictions(
+            m, art, predict._feature_builder(), "expanding", with_baseline=True)
+        source = "provisional"
+    if not docs:
+        source = "none"
+
+    actual = {}
+    if m.get("status") in ("completed", "live"):
+        for c in d.batting_cards.find({"match_id": str(match_id)}):
+            actual[c["player_key"]] = {"runs": c.get("runs"), "balls": c.get("balls_faced"),
+                                       "out": bool(c.get("dismissals")),
+                                       "pos": c.get("batting_pos")}
+    players = {}
+    for x in docs:
+        p = players.setdefault(x["player_key"], {
+            "player_key": x["player_key"], "display_name": x.get("display_name"),
+            "team": x["team"], "predictions": {}, "actual": actual.get(x["player_key"])})
+        p["predictions"][f"{x['experiment']}|{x['model_name']}"] = x["predicted_runs"]
+        if x.get("is_backtest"):
+            p["is_backtest"] = True
+    teams = {}
+    for p in players.values():
+        main = (p["predictions"].get("expanding|random_forest")
+                or p["predictions"].get("static|random_forest"))
+        p["headline"] = main
+        p["range"] = likely_range(main) if main is not None else None
+        teams.setdefault(p["team"], []).append(p)
+    for t in teams:
+        teams[t].sort(key=lambda p: -(p["headline"] or 0))
+
+    start = pd.Timestamp(m["date"]) if m.get("date") is not None else None
+    versions = sorted({(x["experiment"], x["model_version"]) for x in docs})
+    return {
+        "match": {k: m.get(k) for k in ("source_match_id", "team_a", "team_b", "venue",
+                                        "date", "status", "match_no", "match_number")},
+        "source": source,
+        "is_backtest": any(x.get("is_backtest") for x in docs),
+        "prediction_window_opens": (start - pd.Timedelta(hours=config.PREDICT_WINDOW_HOURS))
+        if start is not None else None,
+        "due_now": due, "due_reason": reason,
+        "older_saved_versions": older,
+        "versions": [{"experiment": e, "code": v, "label": lbl.version_label(v)}
+                     for e, v in versions],
+        "teams": [{"team": t, "players": teams.get(t, [])}
+                  for t in (m["team_a"], m["team_b"])],
+        "headline_model": "Random Forest (Retrained Model)",
+        "forecast": band_forecast(m, {p["player_key"]: p for t in teams.values() for p in t}),
+    }
+
+
+def band_forecast(m, runs_by_player=None):
+    """Score-band probabilities for the match preview.
+
+    Saved forecasts (genuine before back-test, newest version) if any;
+    otherwise provisional ones from today's band model, not stored.
+    """
+    from . import bands
+    d = db.get_db()
+    if "TBC" in (m["team_a"], m["team_b"]):
+        return None
+    saved = list(d.band_predictions.find({"match_id": str(m["source_match_id"])}, {"_id": 0}))
+    excluded = []
+    if saved:
+        best = max(saved, key=lambda x: (not x.get("is_backtest"), x.get("created_at")))
+        docs = [x for x in saved if x["model_version"] == best["model_version"]]
+        source = "backtest" if best.get("is_backtest") else "saved"
+    elif m.get("status") == "scheduled":
+        art = bands.current_artifact()
+        cards = history.get_all_cards()
+        cards["date"] = pd.to_datetime(cards["date"])
+        before = cards[cards["date"] < pd.Timestamp(m["date"])]
+        docs, excluded = bands.forecast_match(m, art, predict._feature_builder(), before)
+        source = "provisional"
+    else:
+        return None
+    if not excluded:   # who in the squads could not be forecast
+        have = {x["player_key"] for x in docs}
+        for team in (m["team_a"], m["team_b"]):
+            for p in predict._batter_squad(team):
+                if p["player_key"] not in have:
+                    excluded.append({"player_key": p["player_key"], "team": team,
+                                     "display_name": history.display_name(
+                                         p["player_key"], p.get("display_name"))})
+    base = docs[0]["baseline_overall"] if docs else {"quiet": .65, "solid": .26, "big": .09}
+    bands.mark_big_calls(docs, base["big"])
+    actual = {}
+    if m.get("status") in ("completed", "live"):
+        actual = {c["player_key"]: c.get("runs") for c in
+                  d.batting_cards.find({"match_id": str(m["source_match_id"])})}
+    rows = []
+    for x in docs:
+        rp = (runs_by_player or {}).get(x["player_key"]) or {}
+        rows.append({
+            "player_key": x["player_key"], "display_name": x["display_name"], "team": x["team"],
+            "probs": x["probs"], "chance_50": x["probs"]["big"],
+            "chance_20": round(x["probs"]["solid"] + x["probs"]["big"], 4),
+            "baseline_player": x["baseline_player"], "insights": x["insights"],
+            "big_call": x.get("big_call", False), "expected_runs": rp.get("headline"),
+            "actual_runs": actual.get(x["player_key"]),
+            "actual_band": (bands.BANDS[bands.band_of(actual[x["player_key"]])]
+                            if x["player_key"] in actual else None),
+        })
+    rows.sort(key=lambda r: -r["chance_50"])
+    return {
+        "source": source,
+        "model_version": docs[0]["model_version"] if docs else None,
+        "version_label": lbl.version_label(docs[0]["model_version"]) if docs else None,
+        "model_label": bands.MODEL_LABELS.get(docs[0]["model_name"]) if docs else None,
+        "league_rates": base,
+        "teams": [{"team": t, "players": [r for r in rows if r["team"] == t]}
+                  for t in (m["team_a"], m["team_b"])],
+        "top_50": rows[:6],
+        "excluded": excluded,
+    }
+
+
+# ----------------------------------------------------------------------
+# Player profile
+# ----------------------------------------------------------------------
+def profile(player_key):
+    d = db.get_db()
+    cards = history.get_all_cards()
+    c = cards[cards["player_key"] == player_key].copy()
+    if c.empty:
+        return {"error": "no ILT20 innings for this player"}
+    c["date"] = pd.to_datetime(c["date"])
+    c = c.sort_values(["date", "innings"])
+    inns = []
+    for r in c.itertuples():
+        inns.append({"date": r.date, "season": r.season, "match_id": str(r.match_id),
+                     "team": r.batting_team, "opposition": r.bowling_team,
+                     "venue": r.venue, "runs": int(r.runs), "balls": int(r.balls_faced or 0),
+                     "fours": int(r.fours or 0), "sixes": int(r.sixes or 0),
+                     "out": bool(r.dismissals), "pos": None if pd.isna(r.batting_pos) else int(r.batting_pos)})
+    seasons = []
+    for s, g in c.groupby("season"):
+        outs = int(g["dismissals"].fillna(0).sum())
+        balls = float(g["balls_faced"].sum())
+        seasons.append({"season": s, "team": g["batting_team"].iloc[-1],
+                        "innings": int(len(g)), "runs": int(g["runs"].sum()),
+                        "average": round(g["runs"].sum() / outs, 2) if outs else None,
+                        "strike_rate": round(g["runs"].sum() / balls * 100, 1) if balls else None,
+                        "high": int(g["runs"].max()),
+                        "fifties": int((g["runs"] >= 50).sum()),
+                        "fours": int(g["fours"].sum()), "sixes": int(g["sixes"].sum())})
+    outs = int(c["dismissals"].fillna(0).sum())
+    balls = float(c["balls_faced"].sum())
+    career = {"innings": int(len(c)), "runs": int(c["runs"].sum()),
+              "average": round(c["runs"].sum() / outs, 2) if outs else None,
+              "runs_per_innings": round(c["runs"].mean(), 2),
+              "strike_rate": round(c["runs"].sum() / balls * 100, 1) if balls else None,
+              "high": int(c["runs"].max()), "fifties": int((c["runs"] >= 50).sum()),
+              "last5": [int(x) for x in c["runs"].tail(5)]}
+    ev = list(d.evaluations.find({"player_key": player_key,
+                                  "model_name": {"$in": ["random_forest", "player_avg"]}}))
+    pva = [{"match_id": e["match_id"], "experiment": e["experiment"],
+            "experiment_label": lbl.experiment_label(e["experiment"]),
+            "model": lbl.model_label(e["model_name"]), "version": e.get("model_version"),
+            "version_label": lbl.version_label(e.get("model_version")),
+            "is_backtest": bool(e.get("is_backtest")),
+            "predicted": e["predicted_runs"], "actual": e["actual_runs"]} for e in ev]
+    upcoming = None
+    team = c["batting_team"].iloc[-1]
+    sq = d.players.find_one({"player_key": player_key, "season": config.SEASON5_LABEL})
+    if sq:
+        team = sq.get("team") or team
+    for m in _season_matches():
+        if m["status"] == "scheduled" and team in (m["team_a"], m["team_b"]):
+            pv = preview(m["source_match_id"])
+            for t in pv.get("teams", []):
+                for p in t["players"]:
+                    if p["player_key"] == player_key:
+                        upcoming = {"match": pv["match"], "source": pv["source"],
+                                    "predicted": p["headline"], "range": p["range"]}
+            break
+    return {"player_key": player_key,
+            "display_name": history.display_name(player_key, (sq or {}).get("display_name")),
+            "team": team, "role": (sq or {}).get("role"),
+            "batting_style": (sq or {}).get("batting_style"),
+            "country": (sq or {}).get("country"),
+            "career": career, "seasons": seasons, "innings": inns,
+            "predicted_vs_actual": pva, "upcoming": upcoming}
+
+
+# ----------------------------------------------------------------------
+# Season leaderboard
+# ----------------------------------------------------------------------
+def leaderboard(include_backtest=True, pipeline=None):
+    d = db.get_db()
+    q = {} if include_backtest else {"is_backtest": {"$ne": True}}
+    ev = pd.DataFrame(list(d.evaluations.find(q, {"_id": 0})))
+    if ev.empty:
+        return {"approaches": [], "matches": []}
+    ev["is_backtest"] = ev.get("is_backtest", False).fillna(False).astype(bool)
+    ev["pipeline"] = ev["model_version"].map(lambda v: lbl.version_info(
+        v[len(BT_PREFIX):] if str(v).startswith(BT_PREFIX) else v).get("pipeline"))
+    if pipeline:
+        ev = ev[ev["pipeline"] == pipeline]
+    ev["approach"] = (ev["experiment"] + "|" + ev["model_name"] + "|" + ev["pipeline"].fillna("?")
+                      + "|" + np.where(ev["is_backtest"], "backtest", "live"))
+    order = {m["source_match_id"]: i for i, m in enumerate(_season_matches())}
+    mlabel = {m["source_match_id"]: f"{m['team_a']} v {m['team_b']}" for m in _season_matches()}
+    approaches = []
+    for key, g in ev.groupby("approach"):
+        exp, model, pipe, kind = key.split("|")
+        per = g.groupby("match_id")["abs_error"].agg(["mean", "count"]).reset_index()
+        per["order"] = per["match_id"].map(order)
+        per = per.sort_values("order")
+        cum, n_cum, series = 0.0, 0, []
+        for r in per.itertuples():
+            cum += r.mean * r.count
+            n_cum += r.count
+            series.append({"match_id": r.match_id, "match_no": int(r.order) + 1,
+                           "mae": round(r.mean, 2), "n": int(r.count),
+                           "cumulative_mae": round(cum / n_cum, 2)})
+        name = f"{lbl.experiment_label(exp)} · {lbl.model_label(model)}"
+        if exp == "baseline":
+            name = lbl.model_label(model)
+        approaches.append({
+            "key": key, "experiment": exp, "model_name": model, "pipeline": pipe,
+            "kind": kind, "name": name,
+            "detail": f"{lbl.PIPELINES.get(pipe, {}).get('name', pipe)} ({pipe}) · "
+                      + ("back-test" if kind == "backtest" else "genuine pre-match"),
+            "mae": round(float(g["abs_error"].mean()), 2),
+            "rmse": round(float(np.sqrt((g["signed_error"] ** 2).mean())), 2),
+            "bias": round(float(g["signed_error"].mean()), 2),
+            "n": int(len(g)), "matches": int(g["match_id"].nunique()),
+            "series": series})
+    # match winners among approaches that predicted that match
+    per_match = ev.groupby(["match_id", "approach"])["abs_error"].mean().reset_index()
+    wins = per_match.loc[per_match.groupby("match_id")["abs_error"].idxmin()]
+    wc = wins["approach"].value_counts().to_dict()
+    for a in approaches:
+        a["match_wins"] = int(wc.get(a["key"], 0))
+    approaches.sort(key=lambda a: a["mae"])
+    matches = [{"match_id": mid, "match_no": order.get(mid, 0) + 1, "label": mlabel.get(mid, mid)}
+               for mid in sorted(ev["match_id"].unique(), key=lambda x: order.get(x, 0))]
+    return {"approaches": approaches, "matches": matches}
+
+
+# ----------------------------------------------------------------------
+# Exports (CSV for the thesis)
+# ----------------------------------------------------------------------
+EXPORTS = {
+    "predictions": "Every saved prediction (genuine and back-test)",
+    "evaluations": "Every prediction scored against actual runs",
+    "leaderboard": "Accuracy per approach (model x experiment x version)",
+    "validation": "Held-out test metrics for every saved model version",
+    "batting_cards": "All ILT20 batting innings used by the models",
+    "calibration": "Observed spread of actual runs per predicted band",
+    "band_forecasts": "Every 50+ / 20+ probability forecast (genuine and back-test)",
+    "band_evaluations": "Every probability forecast scored: log loss and Brier score",
+}
+
+
+def export_csv(name):
+    d = db.get_db()
+    if name == "predictions":
+        df = pd.DataFrame(list(d.predictions.find({}, {"_id": 0})))
+        for col, fn in (("model_name", lbl.model_label), ("experiment", lbl.experiment_label),
+                        ("model_version", lbl.version_label)):
+            if col in df:
+                df[col + "_label"] = df[col].map(fn)
+        if "by_innings" in df:
+            df["pred_batting_first"] = df["by_innings"].map(lambda x: (x or {}).get("1"))
+            df["pred_batting_second"] = df["by_innings"].map(lambda x: (x or {}).get("2"))
+            df = df.drop(columns=["by_innings"])
+    elif name == "evaluations":
+        df = pd.DataFrame(list(d.evaluations.find({}, {"_id": 0})))
+        for col, fn in (("model_name", lbl.model_label), ("experiment", lbl.experiment_label),
+                        ("model_version", lbl.version_label)):
+            if col in df:
+                df[col + "_label"] = df[col].map(fn)
+    elif name == "leaderboard":
+        df = pd.DataFrame([{k: v for k, v in a.items() if k != "series"}
+                           for a in leaderboard()["approaches"]])
+    elif name == "validation":
+        rows = []
+        for r in d.model_registry.find():
+            for kind in ("metrics", "baselines"):
+                for model, mt in (r.get(kind) or {}).items():
+                    rows.append({"version": r["version"], "version_label": lbl.version_label(r["version"]),
+                                 "metrics_kind": r.get("metrics_kind"), "model": lbl.model_label(model),
+                                 **mt})
+        df = pd.DataFrame(rows)
+    elif name == "batting_cards":
+        df = history.get_all_cards()
+    elif name == "calibration":
+        rows = []
+        for model, bands in (_validation_reg().get("calibration") or {}).items():
+            for b in bands:
+                rows.append({"model": lbl.model_label(model), **b})
+        df = pd.DataFrame(rows)
+    elif name == "band_forecasts":
+        rows = []
+        for x in d.band_predictions.find({}, {"_id": 0}):
+            ins = x.pop("insights", {}) or {}
+            for grp in ("probs", "baseline_player", "baseline_overall"):
+                for b, v in (x.pop(grp, {}) or {}).items():
+                    x[f"{grp}_{b}"] = v
+            x.update({f"insight_{k}": v for k, v in ins.items() if k != "tags"})
+            rows.append(x)
+        df = pd.DataFrame(rows)
+    elif name == "band_evaluations":
+        df = pd.DataFrame(list(d.band_evaluations.find({}, {"_id": 0})))
+    else:
+        raise KeyError(name)
+    buf = io.StringIO()
+    df.to_csv(buf, index=False)
+    return buf.getvalue()

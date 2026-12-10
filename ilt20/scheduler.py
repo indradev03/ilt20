@@ -2,7 +2,9 @@
 
 Jobs (all idempotent, all safe to run repeatedly):
   * sync_all        - fixtures + squads + match data for live/completed
-  * predict_all     - pre-match predictions for newly scheduled matches
+  * predict_all     - match-day predictions (see predict.due_for_prediction):
+                      within PREDICT_WINDOW_HOURS of start, after earlier
+                      matches are ingested and the expanding model retrained
   * post_match      - for each newly completed match: ingest -> evaluate
                       -> expanding-window retrain
 """
@@ -33,6 +35,10 @@ def _job_predict():
 def _job_post_match():
     try:
         res = evaluate.evaluate_all_completed()
+        from . import bands
+        nb = bands.evaluate_all()
+        if nb:
+            log.info("band forecasts scored: %s", nb)
         if res:
             log.info("evaluate_all_completed: %s", res)
         retrain = predict.retrain_expanding()
