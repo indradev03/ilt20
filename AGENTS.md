@@ -39,6 +39,18 @@ ilt20/
   predict.py       pre-match multi-model predictions (static + expanding)
   evaluate.py      actual-vs-predicted scoring + experiment metrics
   wagon.py         wagon-wheel aggregation (both coord spaces)
+  analysis.py      back-test, match preview (+ likely range), Random Forest
+                   explanations, player profiles, season leaderboard, CSV
+                   exports (endpoints: /preview, /explain, /players/{k}/profile,
+                   /leaderboard, /export/{name}.csv, /methodology)
+  bands.py         score-band probabilities (under 20 / 20-49 / 50+) per
+                   batter: Random Forest classifier vs league-average and
+                   player-history baselines (log loss, Brier, calibration);
+                   collections band_predictions / band_evaluations; saved
+                   on match day, scored post-match, back-tested
+  labels.py        display names for stored codes (models, experiments,
+                   versions, features); served at GET /labels. Stored codes
+                   never change - add/rename display names here only.
   service.py       FastAPI app
   scheduler.py     APScheduler jobs (sync/predict/post-match)
 scripts/
@@ -51,6 +63,12 @@ artifacts/models/  trained model .pkl files
 ## Run
 
 ```bash
+# everything at once (backend :8000 + dashboard :3000), from repo root
+# or from frontend/ — uses `concurrently`; Ctrl+C stops both
+npm run dev
+npm run dev:api    # backend only
+npm run dev:web    # dashboard only
+
 # backend: API + scheduler + initial sync (port 8000)
 python scripts/run_service.py          # or double-click run_all.bat
 
@@ -78,6 +96,27 @@ Mongo must be running (`mongod` service already installed on this machine).
 - **Experiments**: `static` = `models_s1_4_prod.pkl` (fixed S1-4 model,
   features still update); `expanding` = `models_s5_exp_NN.pkl` retrained
   after each completed match on S1-4 + completed S5 cards.
+- **Feature version** (`config.FEATURE_VERSION`, currently `v2`, audit of
+  2026-12-10): scorecard-exact S1-4 cards, extended name aliases, no
+  within-match leakage, prediction-time `days_since`. Artifacts are
+  `models_s1_4_prod_v2.pkl` / `models_s5_exp_v2_NN.pkl`; v1 artifacts and
+  predictions are kept untouched. `scripts/rebuild_v2.py` reproduces the
+  data migration (backups in `data/backups/`, git-ignored).
+- **Match-day predictions**: `predict.due_for_prediction` predicts a
+  fixture within `PREDICT_WINDOW_HOURS` (12h, UAE time) once all earlier
+  S5 matches are ingested, or regardless in the final 60 min. Each
+  (match, experiment, model_version) is predicted once. A `player_avg`
+  baseline (experiment `baseline`) is stored alongside for comparison.
+- **Back-test**: `analysis.backtest_season()` replays completed S5 matches
+  that had no genuine pre-match prediction (features/models/squads only
+  from before each match). Docs carry `is_backtest: True` and a
+  `backtest_` version prefix; evaluation summaries exclude them unless
+  `include_backtest=true`.
+- **Dashboard** (`frontend/`): broadcast-style theme in `app/globals.css`
+  (tokens on `:root`), team colours in `components/teams.js`, chart styling
+  in `components/theme.js`. Hash routes: `#match/<id>`, `#player/<KEY>`,
+  `#wagon/<KEY>`. Recharts animations are off so "Save image" never
+  captures a half-drawn chart.
 - **Wagon wheel**: historical shot analysis only (S1-4 Kaggle coords
   ~363px canvas + S5 feed coords ~600px canvas, normalised per source).
   Not a future-shot predictor.
