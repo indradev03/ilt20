@@ -1,9 +1,11 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { api } from './api';
-import { Panel, ExpBadge } from './ui';
+import { Panel, ExpBadge, BacktestBadge } from './ui';
+import { useLabels } from './labels';
 
 export default function History() {
+  const L = useLabels();
   const [matches, setMatches] = useState([]);
   const [rows, setRows] = useState([]);
   const [f, setF] = useState({ match_id: '', experiment: '', model_name: '', player_key: '' });
@@ -18,38 +20,39 @@ export default function History() {
   }, [f]);
 
   return (
-    <div className="view">
-      <h1>Prediction History</h1>
-      <div className="sub">Every stored pre-match prediction with model version and training cutoff.</div>
-      <div className="row-flex" style={{ marginBottom: 16 }}>
+    <div>
+      <h1>Prediction history</h1>
+      <p className="sub">Every saved prediction, newest first. Predictions are never edited after they are saved.</p>
+      <div className="controls">
         <select value={f.match_id} onChange={e => setF({ ...f, match_id: e.target.value })}>
           <option value="">All matches</option>
           {matches.map(m => <option key={m.source_match_id} value={m.source_match_id}>{m.match_number} — {m.team_a} vs {m.team_b}</option>)}
         </select>
         <select value={f.experiment} onChange={e => setF({ ...f, experiment: e.target.value })}>
-          <option value="">All experiments</option><option value="static">Static</option><option value="expanding">Expanding</option>
+          <option value="">All approaches</option>
+          {['static', 'expanding', 'baseline'].map(e => <option key={e} value={e}>{L.experiment(e)}</option>)}
         </select>
         <select value={f.model_name} onChange={e => setF({ ...f, model_name: e.target.value })}>
-          <option value="">All models</option><option value="linear_regression">Linear Regression</option>
-          <option value="random_forest">Random Forest</option><option value="xgboost">XGBoost</option>
+          <option value="">All models</option>
+          {['linear_regression', 'random_forest', 'xgboost', 'player_avg'].map(m => <option key={m} value={m}>{L.model(m)}</option>)}
         </select>
-        <input type="text" placeholder="Player key…" value={f.player_key} onChange={e => setF({ ...f, player_key: e.target.value })} />
+        <input type="text" placeholder="Player name (e.g. ANDRE RUSSELL)…" value={f.player_key} onChange={e => setF({ ...f, player_key: e.target.value })} />
       </div>
-      <Panel>
+      <Panel csv={() => rows} csvName="prediction_history">
         <div style={{ overflowX: 'auto' }}>
           <table className="data">
-            <thead><tr><th>Match</th><th>Player</th><th>Team</th><th>Exp</th><th>Model</th><th>Pred. Runs</th><th>By Innings</th><th>Version</th><th>Predicted At</th></tr></thead>
+            <thead><tr><th>Match</th><th>Player</th><th>Team</th><th>Approach</th><th>Model</th><th>Predicted runs</th><th>Batting 1st / 2nd</th><th>Model version</th><th>Predicted At</th></tr></thead>
             <tbody>
               {rows.slice(0, 400).map((p, i) => (
                 <tr key={i}>
                   <td className="muted">{p.match_id}</td>
                   <td style={{ fontWeight: 600 }}>{p.display_name || p.player_key}</td>
                   <td className="muted">{p.team}</td>
-                  <td><ExpBadge exp={p.experiment} /></td>
-                  <td className="muted">{p.model_name}</td>
+                  <td><ExpBadge exp={p.experiment} label={p.experiment_label} /> {p.is_backtest && <BacktestBadge />}</td>
+                  <td className="muted" title={p.model_name}>{p.model_label || L.model(p.model_name)}</td>
                   <td className="best">{p.predicted_runs?.toFixed(1)}</td>
-                  <td className="muted" style={{ fontSize: 11 }}>{p.by_innings ? Object.entries(p.by_innings).map(([k, v]) => `inn${k}:${v}`).join(' ') : '—'}</td>
-                  <td className="muted" style={{ fontSize: 11 }}>{p.model_version}</td>
+                  <td className="muted" style={{ fontSize: 11 }}>{p.by_innings ? [p.by_innings['1'], p.by_innings['2']].map(v => v != null ? v : '—').join(' / ') : '—'}</td>
+                  <td className="muted" style={{ fontSize: 11 }} title={p.model_version}>{p.version_label || p.model_version}</td>
                   <td className="muted" style={{ fontSize: 11 }}>{(p.created_at || '').slice(0, 16).replace('T', ' ')}</td>
                 </tr>
               ))}
