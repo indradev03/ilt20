@@ -4,7 +4,7 @@ import { api } from '../lib/api';
 import { Panel, Pill, ExpBadge, BacktestBadge, Spinner, fmtDate, n1, pct } from './ui';
 import { team, TeamChip } from '../lib/teams';
 import { useLabels } from '../lib/labels';
-import { until } from './Ticker';
+import { Countdown } from './Ticker';
 import Forecast from './Forecast';
 
 const SCALE = 60; // runs shown on the range bar
@@ -193,7 +193,7 @@ export default function MatchCentre({ arg, go }) {
           </div>
           <div className="bug-meta">
             <span>Venue <b>{m.venue || 'TBC'}</b></span>
-            {m.status === 'scheduled' && <span>Starts <b>{until(m.date)}</b></span>}
+            {m.status === 'scheduled' && <span>Starts <b><Countdown date={m.date} /></b></span>}
             <span>Status <Pill status={m.status} /></span>
           </div>
 

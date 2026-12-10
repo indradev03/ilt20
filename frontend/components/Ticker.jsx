@@ -10,12 +10,28 @@ export function uaeTime(d) {
   return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(d) ? d : `${d}+04:00`);
 }
 
-export function until(d) {
-  const ms = uaeTime(d) - Date.now();
+export function until(d, now = Date.now()) {
+  const ms = uaeTime(d) - now;
   if (isNaN(ms)) return '';
-  if (ms <= 0) return 'starting';
-  const h = Math.floor(ms / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4);
-  return h >= 24 ? `in ${Math.floor(h / 24)}d ${h % 24}h` : `in ${h}h ${m}m`;
+  if (ms <= 0) return 'starting now';
+  const s = Math.floor(ms / 1000);
+  const days = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60), sec = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return days > 0 ? `in ${days}d ${h}h ${pad(m)}m`
+    : `in ${h}h ${pad(m)}m ${pad(sec)}s`;
+}
+
+// Live countdown to a fixture: re-renders every second.
+export function Countdown({ date }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="countdown" suppressHydrationWarning>{until(date, now)}</span>
+  );
 }
 
 // One line under the top bar: live match, or the next fixture and whether
@@ -44,7 +60,7 @@ export default function Ticker({ go }) {
         <b>{m.status === 'live' ? 'Live' : 'Next match'}</b>
         <TeamChip name={m.team_a} abbr /> <span>v</span> <TeamChip name={m.team_b} abbr />
         <span>{m.venue}</span>
-        <span>{fmtDate(m.date)} UAE {m.status !== 'live' && `(${until(m.date)})`}</span>
+        <span>{fmtDate(m.date)} UAE {m.status !== 'live' && <>(<Countdown date={m.date} />)</>}</span>
         {status && <span>{status}</span>}
         <button className="btn small" onClick={() => go('match', m.source_match_id)}>Open match preview</button>
       </div>

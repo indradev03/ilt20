@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { Panel, Stat, Pill, Spinner, fmtDate, n1 } from './ui';
 import { team, TeamChip } from '../lib/teams';
-import { until } from './Ticker';
+import { Countdown } from './Ticker';
 
 function TopScorers({ pv, go }) {
   return (
@@ -59,7 +59,7 @@ export default function Overview({ go }) {
     <div>
       {nm ? (
         <section style={{ marginBottom: 22 }}>
-          <h1 style={{ marginBottom: 12 }}>{nm.status === 'live' ? 'Live now' : `Next up, ${until(nm.date)}`}</h1>
+          <h1 style={{ marginBottom: 12 }}>{nm.status === 'live' ? 'Live now' : <>Next up, <Countdown date={nm.date} /></>}</h1>
           <div className="scorebug">
             <div className="side a" style={{ background: A.color }}><span className="abbr">{A.abbr}</span><span className="name">{A.name}</span></div>
             <div className="mid"><b>{fmtDate(nm.date, false)}</b><span>{new Date(nm.date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} UAE</span></div>
