@@ -12,6 +12,7 @@ import {
   scopeRows, paired, metrics, improvement, runningMae, seriesKey, BASE_KEY, EXPERIMENTS,
 } from '../lib/compare';
 import { BandAccuracy } from './Forecast';
+import AccuracyPct from './AccuracyPct';
 
 const HEADLINE = seriesKey('expanding', 'random_forest');
 const f1 = v => (v == null ? '—' : v.toFixed(1));
@@ -248,6 +249,8 @@ export default function Evaluation() {
           </table>
         </div>
       </Panel>
+
+      <AccuracyPct pair={pair} L={L} scope={scope} />
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
         <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} png>
