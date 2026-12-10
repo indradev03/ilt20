@@ -24,3 +24,7 @@ build/
 
 # Logs
 *.log
+
+# local Mongo backups
+data/backups/
+.next-check/
