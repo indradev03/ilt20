@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api } from './api';
-import { TeamChip } from './teams';
+import { api } from '../lib/api';
+import { TeamChip } from '../lib/teams';
 import { fmtDate } from './ui';
 
 // fixture times are UAE local (UTC+4) without a zone marker

@@ -1,10 +1,10 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel } from './ui';
-import { useLabels } from './labels';
-import { validationRows, currentValidation } from './validation';
+import { useLabels } from '../lib/labels';
+import { validationRows, currentValidation } from '../lib/validation';
 
 export default function Models() {
   const L = useLabels();

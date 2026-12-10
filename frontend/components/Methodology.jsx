@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api, API } from './api';
+import { api, API } from '../lib/api';
 import { Panel, Stat, Spinner, n2 } from './ui';
-import { useLabels } from './labels';
+import { useLabels } from '../lib/labels';
 
 export default function Methodology() {
   const L = useLabels();

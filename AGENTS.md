@@ -11,7 +11,7 @@ actual-vs-predicted evaluation.
 - **API service**: FastAPI + uvicorn (`ilt20/service.py`), APScheduler jobs
 - **DB**: MongoDB at `mongodb://localhost:27017`, database `ilt20`
 - **Data sources** (verified 2026-12-02):
-  - Kaggle CSVs (repo root): Seasons 1-4 ball-by-ball + matches (wagon
+  - Kaggle CSVs (`data/raw/`): Seasons 1-4 ball-by-ball + matches (wagon
     wheel coords, win probability, tracking).
   - ILT20 official feeds (CloudFront, **IPv4 required** — IPv6 resets TLS):
     - `ILT20/feeds/CompetitionOverall.json` - season -> compId
@@ -53,10 +53,25 @@ ilt20/
                    never change - add/rename display names here only.
   service.py       FastAPI app
   scheduler.py     APScheduler jobs (sync/predict/post-match)
+  web/             zero-build static dashboard served at /
+frontend/          Next.js dashboard
+  app/             page shell, layout, globals.css theme
+  components/      views (Overview, MatchCentre, Players, ...) + ui.jsx
+  lib/             non-UI helpers: api client, labels, teams, chart theme,
+                   validation
 scripts/
   run_service.py        uvicorn + scheduler on :8000
+  run_all.py            backend + frontend together
   sync_and_predict.py   one-shot full sync cycle
   migrate_player_keys.py one-off player_key rename migration
+  rebuild_v2.py         v2 data migration
+  windows/              double-click launchers (run_all.bat, run_ui.bat)
+data/
+  raw/             Kaggle S1-4 CSVs (ball-by-ball + matches)
+  cricsheet/       Cricsheet ilt_json.zip backup
+  reference/       feed snapshots kept for reference (fixtures, squads,
+                   scraped pages, s5_samples/); not read by code
+  backups/         local Mongo backups (git-ignored)
 artifacts/models/  trained model .pkl files
 ```
 
@@ -70,12 +85,12 @@ npm run dev:api    # backend only
 npm run dev:web    # dashboard only
 
 # backend: API + scheduler + initial sync (port 8000)
-python scripts/run_service.py          # or double-click run_all.bat
+python scripts/run_service.py          # or double-click scripts/windows/run_all.bat
 
 # frontend: React/Next.js dashboard (port 3000)
 cd frontend && npm install && npm run dev   # dev
 cd frontend && npm run build && npm start   # production
-# or double-click run_ui.bat
+# or double-click scripts/windows/run_ui.bat
 ```
 
 The React app lives in `frontend/` (Next.js 14 App Router + Recharts).

@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, ExpBadge, BacktestBadge } from './ui';
-import { useLabels } from './labels';
+import { useLabels } from '../lib/labels';
 
 export default function History() {
   const L = useLabels();

@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, Stat, Pill, Spinner, fmtDate, n1 } from './ui';
-import { team, TeamChip } from './teams';
+import { team, TeamChip } from '../lib/teams';
 import { until } from './Ticker';
 
 function TopScorers({ pv, go }) {

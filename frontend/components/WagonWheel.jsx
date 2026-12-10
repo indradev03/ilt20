@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, StatCard } from './ui';
 
 const SECTORS = ['fine_leg', 'square_leg', 'midwicket', 'mid_off', 'extra_cover', 'cover', 'point', 'third_man'];

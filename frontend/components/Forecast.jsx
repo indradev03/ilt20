@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { Panel } from './ui';
-import { team } from './teams';
+import { team } from '../lib/teams';
 
 const BAND = {
   quiet: { label: 'Under 20', color: 'rgba(196,208,255,0.28)' },
@@ -146,7 +146,7 @@ export function BandAccuracy() {
   const [s, setS] = React.useState(null);
   const [withBt, setWithBt] = React.useState(true);
   React.useEffect(() => {
-    import('./api').then(({ api }) => api(`/bands/summary?include_backtest=${withBt}`).then(setS).catch(() => setS({ n: 0 })));
+    import('../lib/api').then(({ api }) => api(`/bands/summary?include_backtest=${withBt}`).then(setS).catch(() => setS({ n: 0 })));
   }, [withBt]);
   if (!s) return null;
   const val = s.validation;

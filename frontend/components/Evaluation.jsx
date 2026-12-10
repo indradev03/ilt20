@@ -1,9 +1,9 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid, ScatterChart, Scatter, LineChart, Line } from 'recharts';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, StatCard, ExpBadge, BacktestBadge } from './ui';
-import { useLabels } from './labels';
+import { useLabels } from '../lib/labels';
 import { BandAccuracy } from './Forecast';
 
 function bins(counts) {

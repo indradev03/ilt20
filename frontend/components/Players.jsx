@@ -1,10 +1,10 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ComposedChart, Bar, Scatter, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, Cell } from 'recharts';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, Stat, Spinner, BacktestBadge, ExpBadge, fmtDate, n1, pct } from './ui';
-import { team, TEAMS, TeamChip } from './teams';
-import { C, axis, grid, tooltip, legend } from './theme';
+import { team, TEAMS, TeamChip } from '../lib/teams';
+import { C, axis, grid, tooltip, legend } from '../lib/theme';
 
 function Profile({ k, go }) {
   const [p, setP] = useState(null);

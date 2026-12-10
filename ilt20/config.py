@@ -6,8 +6,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # --- Data files ---
 DATA_DIR = BASE_DIR / "data"
-HIST_BALLS_CSV = BASE_DIR / "ilt20_season1-4_ball_by_ball_clean (1).csv"
-HIST_MATCHES_CSV = BASE_DIR / "ilt20_season1-4_matches.csv"
+HIST_BALLS_CSV = DATA_DIR / "raw" / "ilt20_season1-4_ball_by_ball.csv"
+HIST_MATCHES_CSV = DATA_DIR / "raw" / "ilt20_season1-4_matches.csv"
 CRICSHEET_DIR = DATA_DIR / "cricsheet"
 ARTIFACT_DIR = BASE_DIR / "artifacts"
 MODEL_DIR = ARTIFACT_DIR / "models"

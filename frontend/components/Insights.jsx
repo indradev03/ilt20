@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel } from './ui';
 
 function Heatmap({ matrix, rowLabels, colLabels, diverging }) {

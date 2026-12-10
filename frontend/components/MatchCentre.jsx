@@ -1,9 +1,9 @@
 'use client';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { api } from './api';
+import { api } from '../lib/api';
 import { Panel, Pill, ExpBadge, BacktestBadge, Spinner, fmtDate, n1, pct } from './ui';
-import { team, TeamChip } from './teams';
-import { useLabels } from './labels';
+import { team, TeamChip } from '../lib/teams';
+import { useLabels } from '../lib/labels';
 import { until } from './Ticker';
 import Forecast from './Forecast';
 
