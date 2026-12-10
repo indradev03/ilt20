@@ -57,10 +57,10 @@ export default function Insights() {
       <h1>Data Analysis &amp; Insights</h1>
       <div className="sub">Computed from real data — correlations, player×season scoring matrix, team trends.</div>
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title="Feature Correlation Heatmap">
+        <Panel title="Feature Correlation Heatmap" kind="Heatmap · correlation matrix">
           {d.corr_matrix ? <Heatmap matrix={d.corr_matrix.values} rowLabels={d.corr_matrix.labels || d.corr_matrix.features} colLabels={d.corr_matrix.labels || d.corr_matrix.features} diverging /> : <div className="muted">No data</div>}
         </Panel>
-        <Panel title="Correlation with Runs">
+        <Panel title="Correlation with Runs" kind="Horizontal bar chart">
           <div className="chart-box"><ResponsiveContainer>
             <BarChart data={corrChart} layout="vertical" margin={{ left: 20 }}>
               <CartesianGrid stroke="rgba(196,208,255,0.10)" /><XAxis type="number" domain={[-1, 1]} tick={{ fill: '#A3AEDB', fontSize: 11 }} />
@@ -70,14 +70,14 @@ export default function Insights() {
             </BarChart>
           </ResponsiveContainer></div>
         </Panel>
-        <Panel title="Player × Season Runs Heatmap">
+        <Panel title="Player × Season Runs Heatmap" kind="Heatmap">
           {d.player_season ? (
             <Heatmap
               matrix={(d.player_season.matrix || []).map(r => d.player_season.seasons.map(s => r.values[s] || 0))}
               rowLabels={d.player_season.players} colLabels={d.player_season.seasons} />
           ) : <div className="muted">No data</div>}
         </Panel>
-        <Panel title="Team Avg Innings Score by Season">
+        <Panel title="Team Avg Innings Score by Season" kind="Grouped bar chart">
           <div className="chart-box"><ResponsiveContainer>
             <BarChart data={teamChart}>
               <CartesianGrid stroke="rgba(196,208,255,0.10)" />
@@ -90,7 +90,7 @@ export default function Insights() {
           </ResponsiveContainer></div>
         </Panel>
       </div>
-      <Panel title="Top Performers (min 5 innings)">
+      <Panel title="Top Performers (min 5 innings)" kind="Table">
         <div style={{ overflowX: 'auto' }}>
           <table className="data">
             <thead><tr><th>Player</th><th>Inn</th><th>Runs</th><th>Avg</th><th>SR</th></tr></thead>

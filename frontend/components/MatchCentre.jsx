@@ -241,7 +241,7 @@ export default function MatchCentre({ arg, go }) {
                 {pv.teams.map(t => {
                   const tt = team(t.team);
                   return (
-                    <Panel key={t.team} title={t.team} csv={() => t.players.map(p => ({
+                    <Panel key={t.team} title={t.team} kind="Range plot · predicted runs" csv={() => t.players.map(p => ({
                       player: p.display_name, team: p.team, predicted: p.headline,
                       likely_low: p.range?.low, likely_high: p.range?.high, chance_30: p.range?.chance_30,
                       actual: p.actual?.runs, ...p.predictions,

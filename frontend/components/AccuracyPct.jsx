@@ -137,7 +137,7 @@ export default function AccuracyPct({ pair, L, scope }) {
         </div>
       </div>
 
-      <Panel title="Average accuracy by model" png csv={avgCsv} csvName={`average_accuracy_${scope}`} style={{ marginBottom: 16 }}
+      <Panel title="Average accuracy by model" kind="Table · in-cell bars" png csv={avgCsv} csvName={`average_accuracy_${scope}`} style={{ marginBottom: 16 }}
         actions={<Seg label="Tolerance" value={tol} onChange={setTol} options={TOLS.map(t => [t, `±${t}`])} />}>
         <p className="note" style={{ marginTop: 0 }}>
           A prediction counts as <b>accurate</b> when it is within <b>±{tol} runs</b> of what the batter really scored.
@@ -177,13 +177,13 @@ export default function AccuracyPct({ pair, L, scope }) {
       </Panel>
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title={`Correct within ±${tol} runs`} png csv={csv} csvName={`accuracy_pct_${scope}`}>
+        <Panel title={`Correct within ±${tol} runs`} kind="Horizontal bar chart" png csv={csv} csvName={`accuracy_pct_${scope}`}>
           <p className="note" style={{ marginTop: 0 }}>% of innings where the prediction was within {tol} runs of what the batter really scored.</p>
           <PctBars data={tolBars} />
           <BarKey />
         </Panel>
 
-        <Panel title="Accuracy at every tolerance" png
+        <Panel title="Accuracy at every tolerance" kind="REC curve (line chart)" png
           actions={<Seg label="Approach" value={exp} onChange={setExp} options={EXPERIMENTS.map(e => [e, short(e)])} />}>
           <p className="note" style={{ marginTop: 0 }}>Regression Error Characteristic (REC) curve: higher and further left is better. The dashed line marks ±{tol}. Lines lying on top of each other mean the models are about equally accurate.</p>
           <div className="chart-box"><ResponsiveContainer>
@@ -206,14 +206,14 @@ export default function AccuracyPct({ pair, L, scope }) {
       </div>
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title="Right score band?" png>
+        <Panel title="Right score band?" kind="Horizontal bar chart" png>
           <p className="note" style={{ marginTop: 0 }}>Predicted runs turned into a band (under 20 / 20–49 / 50+) and checked against the real band.
             {majority && <> The dashed line is a rule with no model at all: always guess “{majority.band}”.</>}</p>
           <PctBars data={bandBars} refLine={majority && { x: majority.pct, label: `Always “${majority.band}”: ${pc(majority.pct)}` }} />
           <BarKey />
         </Panel>
 
-        <Panel title="Which bands get confused?" png
+        <Panel title="Which bands get confused?" kind="Confusion matrix" png
           actions={<select className="input" value={cm?.key} onChange={e => setCmKey(e.target.value)} aria-label="Model"
             style={{ background: C.plate, color: C.chalk, border: '1px solid var(--line-strong)', padding: '5px 8px', font: '600 13px var(--body)' }}>
             {table.map(x => <option key={x.key} value={x.key}>{x.name}</option>)}
@@ -249,7 +249,7 @@ export default function AccuracyPct({ pair, L, scope }) {
         </Panel>
       </div>
 
-      <Panel title="Where do the models miss?" png
+      <Panel title="Where do the models miss?" kind="Grouped bar chart · error bias" png
         actions={<Seg label="Approach" value={exp} onChange={setExp} options={EXPERIMENTS.map(e => [e, short(e)])} />}>
         <p className="note" style={{ marginTop: 0 }}>Average of (predicted − actual), grouped by what the batter really scored. Above 0 = predicted too high, below 0 = too low.</p>
         <div className="chart-box" style={{ height: 300 }}><ResponsiveContainer>

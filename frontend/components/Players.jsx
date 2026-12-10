@@ -79,7 +79,7 @@ function Profile({ k, go }) {
         </div>
       </Panel>
 
-      <Panel title="Form, innings by innings" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
+      <Panel title="Form, innings by innings" kind="Combo chart · bars + points" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
         <div className="chart-box" style={{ height: 300 }}>
           <ResponsiveContainer>
             <ComposedChart data={form} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>

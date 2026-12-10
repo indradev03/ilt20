@@ -157,7 +157,7 @@ export function BandAccuracy() {
       <p className="sub">How good the 50+ / 20+ probabilities are. Log loss and Brier score reward confident forecasts that turn out right and punish confident misses; lower is better. A model only earns its place if it beats the baselines.</p>
       <div className="controls"><label className="toggle"><input type="checkbox" checked={withBt} onChange={e => setWithBt(e.target.checked)} />Include back-test matches</label></div>
       <div className="grid c2">
-        <Panel title="Season 5 so far" csv={() => s.approaches || []} csvName="band_accuracy">
+        <Panel title="Season 5 so far" kind="Table · log loss & Brier" csv={() => s.approaches || []} csvName="band_accuracy">
           {!s.n ? <div className="empty">No scored forecasts yet.</div> : (
             <>
               <table className="data">
@@ -175,7 +175,7 @@ export function BandAccuracy() {
               .map(([k, v]) => `${{ forest: 'Random Forest Classifier', logistic: 'Logistic Regression', player: 'Player history', overall: 'League average' }[k] || k} ${v.log_loss.toFixed(3)}`).join(', ')}.</p>
           )}
         </Panel>
-        <Panel title="Is a 15% fifty chance really 15%?" png csv={() => cal} csvName="band_calibration">
+        <Panel title="Is a 15% fifty chance really 15%?" kind="Calibration table" png csv={() => cal} csvName="band_calibration">
           <table className="data">
             <thead><tr><th>Predicted 50+ chance</th><th className="n">Average forecast</th><th className="n">Actually scored 50+</th><th className="n">Batters</th></tr></thead>
             <tbody>{cal.map(c => (

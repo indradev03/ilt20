@@ -90,6 +90,10 @@ h2 { font-family: var(--display); font-weight: 800; font-size: 26px; line-height
 .panel-head h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1;
   background: var(--board-hi); padding: 10px 30px 9px 16px;
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+.panel-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.chart-kind { font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dim);
+  border: 1px solid var(--line-strong); padding: 3px 8px; white-space: nowrap; }
+.panel-title > .chart-kind:first-child { margin-left: 16px; margin-top: 8px; }
 .panel-head .actions { display: flex; gap: 6px; padding-right: 12px; }
 .panel h3:not(.panel-head h3) { margin: 0 0 10px; font-family: var(--display); font-size: 18px; }
 .panel .note { font-size: 13px; color: var(--dim); margin: 10px 0 0; }

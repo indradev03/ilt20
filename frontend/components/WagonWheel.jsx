@@ -147,6 +147,7 @@ export default function WagonWheel({ arg }) {
       </div>
       <div className="grid c2">
         <div className="panel" style={{ padding: 8 }}>
+          <div style={{ padding: '4px 6px 6px' }}><span className="chart-kind">Wagon wheel · polar shot map</span></div>
           <canvas ref={canvasRef} style={{ width: '100%', height: 640, display: 'block' }} />
           <div className="range-legend" style={{ padding: '4px 10px' }}>
             <span><i style={{ width: 18, height: 3, background: '#FFC72C' }} />Six</span>
@@ -176,7 +177,7 @@ export default function WagonWheel({ arg }) {
               </>
             ) : <div className="muted" style={{ fontSize: 13 }}>{f.player_key ? 'No tracked shots for this selection.' : 'Select a player.'}</div>}
           </Panel>
-          <Panel title="Scoring by Direction">
+          <Panel title="Scoring by Direction" kind="Table">
             <div style={{ overflowX: 'auto' }}>
               <table className="data">
                 <thead><tr><th>Direction</th><th>Shots</th><th>Runs</th><th>4s</th><th>6s</th></tr></thead>
@@ -190,7 +191,7 @@ export default function WagonWheel({ arg }) {
               </table>
             </div>
           </Panel>
-          <Panel title="Runs by Sector">
+          <Panel title="Runs by Sector" kind="Horizontal bar chart">
             <div className="chart-box" style={{ height: 220 }}>
               <ResponsiveContainer>
                 <BarChart data={(summary?.by_sector || []).map(x => ({ sector: x.sector.replace(/_/g, ' '), runs: x.runs }))} layout="vertical" margin={{ left: 10 }}>

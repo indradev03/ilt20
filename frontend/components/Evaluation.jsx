@@ -150,7 +150,7 @@ export default function Evaluation() {
       </div>
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title="Average miss by model (MAE, runs)" png csv={csvRows} csvName={`model_comparison_${scope}`}>
+        <Panel title="Average miss by model (MAE, runs)" kind="Dot plot" png csv={csvRows} csvName={`model_comparison_${scope}`}>
           <p className="note" style={{ marginTop: 0 }}>Further left is better. The axis is zoomed: the models differ by about one run.</p>
           <div className="chart-box"><ResponsiveContainer>
             <ScatterChart margin={{ top: 22, right: 20, bottom: 8, left: 8 }}>
@@ -168,7 +168,7 @@ export default function Evaluation() {
           <KeyLegend base={!!baseM} />
         </Panel>
 
-        <Panel title="Better than the player average?" png>
+        <Panel title="Better than the player average?" kind="Forest plot · 95% CI" png>
           <p className="note" style={{ marginTop: 0 }}>% lower average miss than the player average, with a 95% interval (match-level bootstrap). An interval crossing 0 means no clear difference.</p>
           {forest.length ? (<>
             <div className="chart-box"><ResponsiveContainer>
@@ -197,7 +197,7 @@ export default function Evaluation() {
         </Panel>
       </div>
 
-      <Panel title="Average miss as the season went on" png style={{ marginBottom: 16 }}
+      <Panel title="Average miss as the season went on" kind="Line chart · running MAE" png style={{ marginBottom: 16 }}
         actions={<Seg label="Approach" value={lineExp} onChange={setLineExp}
           options={EXPERIMENTS.map(e => [e, L.experiment(e)])} />}>
         <p className="note" style={{ marginTop: 0 }}>Running MAE after each match. Early values swing a lot because few innings have been scored; watch where the lines settle.</p>
@@ -222,7 +222,7 @@ export default function Evaluation() {
         </ResponsiveContainer></div>
       </Panel>
 
-      <Panel title="Full comparison" csv={csvRows} csvName={`model_comparison_${scope}`} style={{ marginBottom: 16 }}>
+      <Panel title="Full comparison" kind="Table" csv={csvRows} csvName={`model_comparison_${scope}`} style={{ marginBottom: 16 }}>
         <div style={{ overflowX: 'auto' }}>
           <table className="data">
             <thead><tr><th>Model</th><th>Approach</th><th>Innings</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Within 10 runs</th><th>vs player average (95% interval)</th><th>Chance better</th></tr></thead>
@@ -253,7 +253,7 @@ export default function Evaluation() {
       <AccuracyPct pair={pair} L={L} scope={scope} />
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} png>
+        <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Histogram" png>
           <p className="note" style={{ marginTop: 0 }}>The headline model shown on match pages. Innings per size of miss (runs).</p>
           <div className="chart-box"><ResponsiveContainer>
             <BarChart data={hist} margin={{ top: 10, right: 10, bottom: 8, left: 0 }}>
@@ -265,7 +265,7 @@ export default function Evaluation() {
             </BarChart>
           </ResponsiveContainer></div>
         </Panel>
-        <Panel title={`Actual v predicted, ${L.model('random_forest')}, ${L.experiment('expanding')}`} png>
+        <Panel title={`Actual v predicted, ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Scatter plot" png>
           <p className="note" style={{ marginTop: 0 }}>Dots on the dashed line would be perfect predictions.</p>
           <div className="chart-box"><ResponsiveContainer>
             <ScatterChart margin={{ left: 0, right: 20, top: 10, bottom: 8 }}>
@@ -285,7 +285,7 @@ export default function Evaluation() {
 
       <BandAccuracy />
       <div style={{ height: 18 }} />
-      <Panel title="Every scored prediction" style={{ marginTop: 18 }} csv={() => rows} csvName={`scored_predictions_${scope}`}>
+      <Panel title="Every scored prediction" kind="Table" style={{ marginTop: 18 }} csv={() => rows} csvName={`scored_predictions_${scope}`}>
         <div style={{ overflowX: 'auto' }}>
           <table className="data">
             <thead><tr><th>Player</th><th>Match</th><th>Approach</th><th>Model</th><th>Predicted</th><th>Actual</th><th>Error (runs)</th><th>Predicted at</th></tr></thead>

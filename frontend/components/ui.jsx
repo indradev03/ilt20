@@ -45,15 +45,22 @@ function save(blob, filename) {
 }
 
 // ---------- building blocks ----------
-export function Panel({ title, children, style, csv, csvName, png, actions, className = '' }) {
+// kind: the chart type ("Dot plot", "Forest plot", ...), shown beside the
+// title so every saved image names its graph type.
+export function Panel({ title, kind, children, style, csv, csvName, png, actions, className = '' }) {
   const ref = useRef(null);
   const file = (csvName || title || 'ilt20').toString().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const hasHead = title || csv || png || actions;
+  const hasHead = title || kind || csv || png || actions;
   return (
     <section className={`panel ${className}`} style={style} ref={ref}>
       {hasHead && (
         <div className="panel-head">
-          {title ? <h3>{title}</h3> : <span />}
+          {title || kind ? (
+            <div className="panel-title">
+              {title && <h3>{title}</h3>}
+              {kind && <span className="chart-kind">{kind}</span>}
+            </div>
+          ) : <span />}
           <div className="actions">
             {actions}
             {png && <button className="btn small" onClick={() => downloadPNG(ref.current, file)}>Save image</button>}

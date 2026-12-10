@@ -64,7 +64,7 @@ export default function Models() {
     <div>
       <h1>Models</h1>
       <p className="sub">Tested on the most recent 25% of matches, which the models never saw during training. Baselines (dashed outline) show what you get with no model at all — a model is only useful if it beats them.</p>
-      <Panel title="Held-out test results" png csv={() => chart} csvName="validation_test" style={{ marginBottom: 18 }}>
+      <Panel title="Held-out test results" kind="Bar charts · small multiples" png csv={() => chart} csvName="validation_test" style={{ marginBottom: 18 }}>
         <div className="grid c3">
           <MetricBars rows={rows} k="mae" title="Average miss (MAE, runs)" hint="lower is better" fmt={v => v.toFixed(2)} />
           <MetricBars rows={rows} k="rmse" title="Big misses weighted (RMSE, runs)" hint="lower is better" fmt={v => v.toFixed(2)} />
@@ -73,7 +73,7 @@ export default function Models() {
         {best && <p className="note">Best on test: <b>{best.model}</b>, MAE {best.mae.toFixed(2)} runs on {best.n} innings. Bars start at zero, so the small gaps between models are shown at their true size.</p>}
       </Panel>
       <div className="grid c2">
-        <Panel title="Saved model versions">
+        <Panel title="Saved model versions" kind="Table">
           <table className="data">
             <thead><tr><th>Model version</th><th>Trained on</th><th>Data up to</th><th>Training innings</th><th>Best on test</th></tr></thead>
             <tbody>
