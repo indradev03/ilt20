@@ -52,6 +52,7 @@ def evaluate_match(match_id):
             "prediction_timestamp": p.get("created_at"),
             "model_version": p.get("model_version"),
             "training_cutoff": p.get("training_cutoff"),
+            "is_backtest": bool(p.get("is_backtest")),
             "evaluated_at": pd.Timestamp.utcnow(),
         }
         if db.insert_one(database.evaluations, doc):
@@ -68,10 +69,17 @@ def evaluate_all_completed():
     out = []
     for m in done_matches:
         mid = m["source_match_id"]
-        has_preds = database.predictions.find_one({"match_id": mid})
-        already = database.evaluations.find_one({"match_id": mid})
-        if has_preds and not already:
-            out.append(evaluate_match(mid))
+        if not m.get("data_ingested"):
+            continue  # actual runs not stored yet
+        n_pred = database.predictions.count_documents({"match_id": mid})
+        n_eval = database.evaluations.count_documents({"match_id": mid})
+        # predictions for batters who did not bat are never evaluated, so
+        # re-run whenever there are more predictions than evaluations;
+        # insert_one dedupes on the unique index.
+        if n_pred and n_pred > n_eval:
+            res = evaluate_match(mid)
+            if res["evaluated"]:
+                out.append(res)
     return out
 
 
@@ -90,7 +98,7 @@ def _metrics(df):
     }
 
 
-def evaluation_summary(filters=None):
+def evaluation_summary(filters=None, include_backtest=False):
     """Aggregate evaluation metrics with optional filters.
 
     filters: dict with optional keys season, player_key, match_id, model_name,
@@ -99,9 +107,12 @@ def evaluation_summary(filters=None):
     database = db.get_db()
     q = {}
     if filters:
-        for k in ("season", "player_key", "match_id", "model_name", "experiment"):
+        for k in ("season", "player_key", "match_id", "model_name", "experiment",
+                  "model_version"):
             if filters.get(k):
                 q[k] = filters[k]
+    if not include_backtest:
+        q["is_backtest"] = {"$ne": True}
     df = pd.DataFrame(list(database.evaluations.find(q)))
     if df.empty:
         return {"overall": {"n": 0}, "by_model": {}, "by_experiment": {},
@@ -110,6 +121,8 @@ def evaluation_summary(filters=None):
     overall = _metrics(df)
     by_model = {k: _metrics(g) for k, g in df.groupby("model_name")}
     by_exp = {k: _metrics(g) for k, g in df.groupby("experiment")}
+    by_version = {f"{e}|{v}|{m}": _metrics(g) for (e, v, m), g in
+                  df.groupby(["experiment", "model_version", "model_name"])}
 
     by_player = []
     for k, g in df.groupby("player_key"):
@@ -128,6 +141,7 @@ def evaluation_summary(filters=None):
         "overall": overall,
         "by_model": by_model,
         "by_experiment": by_exp,
+        "by_version": by_version,
         "by_player": by_player,
         "by_match": by_match,
         "filters": q,

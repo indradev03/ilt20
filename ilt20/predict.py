@@ -10,6 +10,8 @@ three models, for two experiments:
 
 Predictions are stored immutably in MongoDB before the match starts.
 """
+import threading
+
 import pandas as pd
 
 from . import config, db, features as feat, history, names, train
@@ -17,8 +19,12 @@ from . import config, db, features as feat, history, names, train
 BATTER_ROLES = {"batter", "all-rounder", "wicketkeeper", "all rounder", "wk"}
 
 
-def _batter_squad(team_name):
-    """Squad players for a team who could bat (from players collection)."""
+def _batter_squad(team_name, before=None):
+    """Squad players for a team who could bat (from players collection).
+
+    before: only count replacement players seen in scorecards dated
+    before this time (used by the back-test to avoid hindsight).
+    """
     database = db.get_db()
     docs = list(database.players.find({
         "season": config.SEASON5_LABEL,
@@ -31,6 +37,19 @@ def _batter_squad(team_name):
         if role in ("bowler",):
             continue
         out.append(p)
+    # replacement players: batted for this team in Season 5 but are missing
+    # from the (stale) squad feed
+    have = {p["player_key"] for p in docs}
+    q = {"source": "ilt20_feed", "batting_team": team_name}
+    if before is not None:
+        q["date"] = {"$lt": pd.Timestamp(before).to_pydatetime()}
+    s5 = database.batting_cards.find(q, {"player_key": 1, "display_name": 1})
+    for c in s5:
+        if c["player_key"] not in have:
+            have.add(c["player_key"])
+            out.append({"player_key": c["player_key"],
+                        "display_name": c.get("display_name") or c["player_key"].title(),
+                        "team": team_name, "source": "s5_scorecard"})
     # fallback: if squad feed missing, use anyone with history on that team
     if not out:
         cards = history.get_all_cards()
@@ -48,12 +67,86 @@ def _feature_builder():
     return fb
 
 
+BASELINE_MODEL = "player_avg"
+
+
+def build_match_predictions(mdoc, artifact, fb, experiment, with_baseline=False,
+                            squad_fn=None, version_prefix="", extra=None):
+    """Prediction docs for one fixture (nothing is stored here).
+
+    fb must already hold ONLY innings completed before the match - the
+    caller is responsible for that (live: all completed cards; back-test:
+    cards dated before the match).
+    """
+    squad_fn = squad_fn or _batter_squad
+    match_id = str(mdoc["source_match_id"])
+    team_a, team_b = mdoc["team_a"], mdoc["team_b"]
+    venue = mdoc.get("venue")
+    match_date = mdoc.get("date")
+    preds = []
+    for team, opp in ((team_a, team_b), (team_b, team_a)):
+        for player in squad_fn(team):
+            pkey = player["player_key"]
+            per_model = {}
+            skipped = False
+            for innings_no in (1, 2):
+                ctx = {"batting_team": team, "opposition": opp, "venue": venue,
+                       "innings_no": innings_no, "date": match_date}
+                f = fb.features_for(pkey, ctx)
+                if f is None:
+                    skipped = True
+                    break
+                # naive reference: player's ILT20 runs-per-innings so far
+                per_model.setdefault(BASELINE_MODEL, {})[innings_no] = round(
+                    float(f["hist_avg"]), 2)
+                f_enc = encode_features(f, artifact)
+                for mname, model in artifact["models"].items():
+                    val = float(model.predict(f_enc)[0])
+                    val = max(0.0, min(config.TARGET_CLIP[1], val))
+                    per_model.setdefault(mname, {})[innings_no] = round(val, 2)
+            if skipped or not per_model:
+                continue
+            for mname, by_inn in per_model.items():
+                if mname == BASELINE_MODEL and not with_baseline:
+                    continue
+                is_base = mname == BASELINE_MODEL
+                version = (f"baseline_{config.FEATURE_VERSION}" if is_base
+                           else artifact["version"])
+                preds.append({
+                    "match_id": match_id,
+                    "season": config.SEASON5_LABEL,
+                    "player_key": pkey,
+                    "display_name": player.get("display_name") or pkey.title(),
+                    "team": team,
+                    "opposition": opp,
+                    "venue": venue,
+                    "match_date": match_date,
+                    "experiment": "baseline" if is_base else experiment,
+                    "model_name": mname,
+                    "predicted_runs": round(sum(by_inn.values()) / len(by_inn), 2),
+                    "by_innings": {str(k): v for k, v in by_inn.items()},
+                    "model_version": version_prefix + version,
+                    "training_cutoff": artifact.get("training_cutoff"),
+                    "status": "pre_match",
+                    "created_at": pd.Timestamp.utcnow(),
+                    **(extra or {}),
+                })
+    return preds
+
+
+def encode_features(f, artifact):
+    """One feature dict -> model input frame with the artifact's columns."""
+    f_enc = feat.encode_with_categories(pd.DataFrame([f]),
+                                        artifact["categorical_columns"])
+    return feat.align_columns(pd.DataFrame(columns=artifact["feature_columns"]), f_enc)
+
+
 def predict_match(match_id, artifact=None, experiment="static",
-                  model_version=None, dry_run=False):
+                  model_version=None, dry_run=False, with_baseline=False):
     """Generate and store pre-match predictions for one fixture.
 
-    Returns list of prediction docs. Never uses in-match data: the match
-    must still be scheduled.
+    Never uses in-match data: the match must still be scheduled and its
+    start time in the future.
     """
     database = db.get_db()
     mdoc = database.matches.find_one(
@@ -63,110 +156,132 @@ def predict_match(match_id, artifact=None, experiment="static",
     if mdoc.get("status") != "scheduled":
         return {"error": f"match {match_id} status={mdoc.get('status')}; "
                          "predictions are only generated pre-match"}
+    if mdoc.get("date") is not None and pd.Timestamp(mdoc["date"]) <= _now_local():
+        return {"error": f"match {match_id} start time has passed"}
 
     artifact = artifact or train.load_artifact(model_version)
-    fb = _feature_builder()
-
-    team_a, team_b = mdoc["team_a"], mdoc["team_b"]
-    venue = mdoc.get("venue")
-    match_date = mdoc.get("date")
-
-    preds = []
-    for team, opp in ((team_a, team_b), (team_b, team_a)):
-        for player in _batter_squad(team):
-            pkey = player["player_key"]
-            per_model = {}
-            skipped = False
-            for innings_no in (1, 2):
-                ctx = {
-                    "batting_team": team,
-                    "opposition": opp,
-                    "venue": venue,
-                    "innings_no": innings_no,
-                    "date": match_date,
-                }
-                f = fb.features_for(pkey, ctx)
-                if f is None:
-                    skipped = True
-                    break
-                fdf = pd.DataFrame([f])
-                # encode categoricals with the categories fixed at training
-                f_enc = feat.encode_with_categories(
-                    fdf, artifact["categorical_columns"])
-                f_enc = feat.align_columns(
-                    pd.DataFrame(columns=artifact["feature_columns"]), f_enc)
-                for mname, model in artifact["models"].items():
-                    val = float(model.predict(f_enc)[0])
-                    val = max(0.0, min(config.TARGET_CLIP[1], val))
-                    per_model.setdefault(mname, {})[innings_no] = round(val, 2)
-            if skipped or not per_model:
-                continue
-            for mname, by_inn in per_model.items():
-                avg = round(sum(by_inn.values()) / len(by_inn), 2)
-                doc = {
-                    "match_id": str(match_id),
-                    "season": config.SEASON5_LABEL,
-                    "player_key": pkey,
-                    "display_name": player.get("display_name") or pkey.title(),
-                    "team": team,
-                    "opposition": opp,
-                    "venue": venue,
-                    "match_date": match_date,
-                    "experiment": experiment,
-                    "model_name": mname,
-                    "predicted_runs": avg,
-                    "by_innings": {str(k): v for k, v in by_inn.items()},
-                    "model_version": artifact["version"],
-                    "training_cutoff": artifact.get("training_cutoff"),
-                    "status": "pre_match",
-                    "created_at": pd.Timestamp.utcnow(),
-                }
-                preds.append(doc)
-                if not dry_run:
-                    db.insert_one(database.predictions, doc)
+    preds = build_match_predictions(mdoc, artifact, _feature_builder(),
+                                    experiment, with_baseline=with_baseline)
+    if not dry_run:
+        for doc in preds:
+            db.insert_one(database.predictions, doc)
     return {"match_id": str(match_id), "predictions": len(preds),
             "dry_run": dry_run, "experiment": experiment,
             "model_version": artifact["version"]}
 
 
-def predict_all_scheduled(dry_run=False):
-    """Generate predictions for every scheduled Season-5 match."""
+def _now_local():
+    """Current wall-clock time in the fixtures' timezone (naive)."""
+    return pd.Timestamp.now(tz=config.MATCH_TZ).tz_localize(None)
+
+
+def due_for_prediction(match, season_matches, now=None):
+    """(due, reason) - is it match day for this fixture?
+
+    Due when it starts within PREDICT_WINDOW_HOURS and every earlier
+    Season-5 match is completed + ingested, so features and the expanding
+    model reflect all results so far. Within the last
+    PREDICT_FORCE_MINUTES it is due regardless (never miss a match).
+    """
+    now = now or _now_local()
+    start = match.get("date")
+    if start is None:
+        return False, "no start time"
+    start = pd.Timestamp(start)
+    if match.get("status") != "scheduled" or start <= now:
+        return False, "not upcoming"
+    if "TBC" in (str(match.get("team_a")), str(match.get("team_b"))):
+        return False, "teams TBC"
+    mins = (start - now).total_seconds() / 60
+    if mins > config.PREDICT_WINDOW_HOURS * 60:
+        return False, f"starts in {mins / 60:.1f}h"
+    pending = [o["source_match_id"] for o in season_matches
+               if o.get("date") is not None and pd.Timestamp(o["date"]) < start
+               and o["source_match_id"] != match["source_match_id"]
+               and not (o.get("status") == "completed" and o.get("data_ingested"))]
+    if pending and mins > config.PREDICT_FORCE_MINUTES:
+        return False, f"waiting for earlier match(es) {pending}"
+    return True, "due"
+
+
+def predict_all_scheduled(dry_run=False, force=False):
+    """Match-day predictions for Season-5 fixtures.
+
+    Each (match, experiment, model version) is predicted once; predictions
+    are immutable. force=True ignores the match-day window (still
+    upcoming matches only).
+    """
     database = db.get_db()
-    matches = list(database.matches.find(
-        {"season": config.SEASON5_LABEL, "status": "scheduled"}))
+    season = list(database.matches.find({"season": config.SEASON5_LABEL}))
+    due = []
+    for m in season:
+        ok, why = due_for_prediction(m, season)
+        if ok or (force and why not in ("not upcoming", "teams TBC", "no start time")):
+            due.append(m)
+    if not due:
+        return []
+
+    # make sure models reflect every completed match before predicting
+    if not dry_run:
+        retrain_expanding()
+    static_art = _static_artifact()
+    exp_art = _expanding_artifact()
+
     out = []
-    static_art = train.load_artifact()          # s1_4_prod (latest prod)
-    exp_art = _expanding_artifact()             # latest s5_exp_* if any
-    for m in matches:
+    for m in due:
         mid = m["source_match_id"]
-        # skip if predictions already exist for this match+experiment
+        try:   # score-band probabilities (50+ / 20+ chances), saved once
+            from . import bands
+            out.append({"bands": bands.save_match(mid, dry_run=dry_run)})
+        except Exception as e:
+            out.append({"match_id": mid, "bands_error": str(e)})
         for exp, art in (("static", static_art), ("expanding", exp_art)):
             exists = database.predictions.find_one(
-                {"match_id": mid, "experiment": exp})
+                {"match_id": mid, "experiment": exp,
+                 "model_version": art["version"]})
             if exists:
                 continue
             try:
-                out.append(predict_match(mid, artifact=art,
-                                         experiment=exp, dry_run=dry_run))
+                out.append(predict_match(
+                    mid, artifact=art, experiment=exp, dry_run=dry_run,
+                    with_baseline=(exp == "static")))
             except Exception as e:
                 out.append({"match_id": mid, "experiment": exp,
                             "error": str(e)})
     return out
 
 
+def _static_artifact():
+    """Current static model (trained on Seasons 1-4 only)."""
+    path = config.MODEL_DIR / f"models_{config.STATIC_MODEL_VERSION}.pkl"
+    if not path.exists():
+        train.train_production()   # S1-4 cards from the CSV
+    return train.load_artifact(config.STATIC_MODEL_VERSION)
+
+
+def _expanding_prefix():
+    return f"s5_exp_{config.FEATURE_VERSION}_"
+
+
 def _expanding_artifact():
-    """Latest expanding-window model, falling back to the static prod model."""
-    try:
-        exps = sorted(config.MODEL_DIR.glob("models_s5_exp_*.pkl"))
-        if exps:
-            import joblib
-            return joblib.load(exps[-1])
-    except Exception:
-        pass
-    return train.load_artifact()
+    """Latest expanding-window model, falling back to the static model."""
+    import joblib
+    exps = sorted(config.MODEL_DIR.glob(f"models_{_expanding_prefix()}*.pkl"),
+                  key=lambda p: int(p.stem.rsplit("_", 1)[-1]))
+    if exps:
+        return joblib.load(exps[-1])
+    return _static_artifact()
+
+
+_RETRAIN_LOCK = threading.Lock()
 
 
 def retrain_expanding():
+    with _RETRAIN_LOCK:   # predict + post-match jobs may both call this
+        return _retrain_expanding()
+
+
+def _retrain_expanding():
     """Retrain models on Seasons 1-4 + all completed Season-5 matches.
 
     Called after each completed match is ingested. Version increments so
@@ -175,7 +290,7 @@ def retrain_expanding():
     cards = history.get_all_cards()
     s5_completed = cards[cards["source"] == "ilt20_feed"]
     n_s5_matches = s5_completed["match_id"].nunique() if len(s5_completed) else 0
-    version = f"s5_exp_{n_s5_matches:02d}"
+    version = f"{_expanding_prefix()}{n_s5_matches:02d}"
     if (config.MODEL_DIR / f"models_{version}.pkl").exists():
         return {"version": version, "status": "exists"}
     artifact = train.train_production(cards=cards, version=version)
