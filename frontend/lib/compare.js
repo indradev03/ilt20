@@ -139,6 +139,21 @@ export function withinPct(s, keys, n) {
   return r.length ? r.filter(x => Math.abs(x.predicted_runs - x.actual_runs) <= n).length / r.length * 100 : null;
 }
 
+// accuracy within ±n runs for each match separately -> [{match_id, pct, n}]
+export function perMatchWithin(s, keys, n) {
+  const by = new Map();
+  for (const k of keys) {
+    const r = s?.get(k);
+    if (!r) continue;
+    const m = k.split('|')[0];
+    const c = by.get(m) || [0, 0];
+    if (Math.abs(r.predicted_runs - r.actual_runs) <= n) c[0]++;
+    c[1]++;
+    by.set(m, c);
+  }
+  return [...by.entries()].map(([match_id, [hit, tot]]) => ({ match_id, pct: hit / tot * 100, n: tot }));
+}
+
 // Regression Error Characteristic curve: % within ±t runs for t = 0..max
 export function recCurve(pair, keysOf, max = 40) {
   return Array.from({ length: max + 1 }, (_, t) => {

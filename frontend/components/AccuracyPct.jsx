@@ -7,16 +7,24 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid,
   LineChart, Line, ReferenceLine, Cell, LabelList,
 } from 'recharts';
-import { Panel } from './ui';
+import { Panel, ExpBadge } from './ui';
 import { C, axis, grid, tooltip, legend, MODEL_COLOR, BASELINE_COLOR, MODEL_ORDER } from '../lib/theme';
 import {
-  seriesKey, BASE_KEY, EXPERIMENTS, withinPct, recCurve, bandAccuracy, majorityBandPct,
+  seriesKey, BASE_KEY, EXPERIMENTS, withinPct, perMatchWithin, recCurve, bandAccuracy, majorityBandPct,
   biasByActual, BANDS,
 } from '../lib/compare';
 
 const TOLS = [5, 10, 15, 20];
 const pc = v => (v == null ? '—' : `${Math.round(v)}%`);
 const short = e => (e === 'static' ? 'Fixed' : 'Retrained');
+const SAME = 2; // percentage points either side of the player average counted as "same"
+const PERF = {
+  good: { color: 'var(--teal)', bg: 'rgba(43,212,164,.14)', icon: '▲' },
+  same: { color: C.dim, bg: 'rgba(163,174,219,.14)', icon: '●' },
+  bad: { color: 'var(--red)', bg: 'rgba(255,84,104,.14)', icon: '▼' },
+  ref: { color: C.dim, bg: 'transparent', icon: '' },
+  none: { color: C.faint, bg: 'transparent', icon: '' },
+};
 
 function Seg({ value, options, onChange, label }) {
   return (
@@ -97,6 +105,23 @@ export default function AccuracyPct({ pair, L, scope }) {
   const nameOf = k => (k === BASE_KEY ? `${L.model('player_avg')} (no model)` : L.model(k.split('|')[1]));
   const colOf = k => (k === BASE_KEY ? BASELINE_COLOR : MODEL_COLOR[k.split('|')[1]]);
 
+  const baseRow = table.find(x => x.baseline);
+  const avg = table.map(x => {
+    const pm = perMatchWithin(x.s, x.keys, tol).map(r => r.pct);
+    const diff = !x.baseline && baseRow ? x.w[tol] - baseRow.w[tol] : null;
+    const perf = x.baseline ? ['ref', 'Reference']
+      : diff == null ? ['none', 'No baseline stored']
+        : diff >= SAME ? ['good', `Better than average (+${diff.toFixed(1)} pts)`]
+          : diff <= -SAME ? ['bad', `Worse than average (${diff.toFixed(1)} pts)`]
+            : ['same', `Same as average (${diff >= 0 ? '+' : ''}${diff.toFixed(1)} pts)`];
+    return { ...x, acc: x.w[tol], lo: pm.length ? Math.min(...pm) : null, hi: pm.length ? Math.max(...pm) : null,
+      matches: pm.length, perf };
+  }).sort((a, b) => b.acc - a.acc);
+  const avgCsv = () => avg.map(x => ({ model: x.baseline ? L.model('player_avg') : L.model(x.model),
+    approach: x.baseline ? 'Baseline' : L.experiment(x.exp), predictions: x.keys.length, tolerance_runs: tol,
+    average_accuracy_pct: x.acc?.toFixed(1), lowest_match_pct: x.lo?.toFixed(1), highest_match_pct: x.hi?.toFixed(1),
+    matches: x.matches, performance: x.perf[1] }));
+
   const cm = table.find(x => x.key === cmKey) || table[0];
   const csv = () => table.map(x => ({ model: x.baseline ? L.model('player_avg') : L.model(x.model),
     approach: x.baseline ? 'Baseline' : L.experiment(x.exp), innings: x.keys.length,
@@ -112,9 +137,47 @@ export default function AccuracyPct({ pair, L, scope }) {
         </div>
       </div>
 
+      <Panel title="Average accuracy by model" png csv={avgCsv} csvName={`average_accuracy_${scope}`} style={{ marginBottom: 16 }}
+        actions={<Seg label="Tolerance" value={tol} onChange={setTol} options={TOLS.map(t => [t, `±${t}`])} />}>
+        <p className="note" style={{ marginTop: 0 }}>
+          A prediction counts as <b>accurate</b> when it is within <b>±{tol} runs</b> of what the batter really scored.
+          Average accuracy = % of all predictions that were accurate. Range = the worst and best single match.
+          Performance compares each model with the player average (no model); within ±{SAME} percentage points counts as the same.
+        </p>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="data">
+            <thead><tr><th>Model</th><th>Approach</th><th style={{ textAlign: 'right' }}>Predictions</th>
+              <th style={{ minWidth: 220 }}>Average accuracy (±{tol} runs)</th><th>Accuracy range (per match)</th><th>Performance</th></tr></thead>
+            <tbody>
+              {avg.map(x => {
+                const st = styleOf(x); const pf = PERF[x.perf[0]];
+                return (
+                  <tr key={x.key}>
+                    <td style={{ fontWeight: 600 }}>{x.baseline ? L.model('player_avg') : L.model(x.model)}</td>
+                    <td>{x.baseline ? <span className="muted">No model</span> : <ExpBadge exp={x.exp} label={L.experiment(x.exp)} />}</td>
+                    <td style={{ textAlign: 'right' }}>{x.keys.length}</td>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <div style={{ flex: 1, maxWidth: 150, height: 10, background: 'rgba(255,255,255,.07)', position: 'relative' }}>
+                          <div style={{ position: 'absolute', inset: 0, width: `${x.acc}%`, background: st.fill === 'none' ? 'transparent' : st.fill,
+                            border: `2px ${st.dash ? 'dashed' : 'solid'} ${st.stroke}`, boxSizing: 'border-box' }} />
+                        </div>
+                        <b style={{ minWidth: 48 }}>{x.acc?.toFixed(1)}%</b>
+                      </div>
+                    </td>
+                    <td className="muted">{x.lo == null ? '—' : `${Math.round(x.lo)}% – ${Math.round(x.hi)}%`} <span style={{ fontSize: 12 }}>({x.matches} matches)</span></td>
+                    <td><span style={{ color: pf.color, background: pf.bg, padding: '2px 8px', fontSize: 12.5, fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      {pf.icon && <span aria-hidden style={{ marginRight: 5 }}>{pf.icon}</span>}{x.perf[1]}</span></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Panel>
+
       <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title={`Correct within ±${tol} runs`} png csv={csv} csvName={`accuracy_pct_${scope}`}
-          actions={<Seg label="Tolerance" value={tol} onChange={setTol} options={TOLS.map(t => [t, `±${t}`])} />}>
+        <Panel title={`Correct within ±${tol} runs`} png csv={csv} csvName={`accuracy_pct_${scope}`}>
           <p className="note" style={{ marginTop: 0 }}>% of innings where the prediction was within {tol} runs of what the batter really scored.</p>
           <PctBars data={tolBars} />
           <BarKey />
