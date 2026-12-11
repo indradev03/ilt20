@@ -1,9 +1,8 @@
 @echo off
-title ILT20 - Full Stack (Backend + React Dashboard)
+title ILT20 - Full Stack (Backend + Dashboard)
 cd /d "%~dp0..\.."
-echo Starting ILT20 full stack...
-echo   Backend API  -> http://127.0.0.1:8000
-echo   Dashboard    -> http://localhost:3000
+echo Starting ILT20: backend http://127.0.0.1:8000 + dashboard http://localhost:3000
+echo Press Ctrl+C to stop both.
 echo.
-python scripts\run_all.py
+npm run dev
 pause

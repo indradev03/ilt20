@@ -28,3 +28,4 @@ build/
 # local Mongo backups
 data/backups/
 .next-check/
+.vscode/
