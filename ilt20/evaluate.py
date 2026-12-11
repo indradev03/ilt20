@@ -14,6 +14,74 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from . import db, predict
 
 
+# ----------------------------------------------------------------------
+# Sequential v early predictions
+# ----------------------------------------------------------------------
+# A genuine prediction is "sequential" when it was made the rolling way:
+# from every earlier Season-5 match and no later than needed. Before the
+# rolling rule (2026-12-11), a bulk run on 2026-12-02 saved predictions for
+# matches far ahead from a model that had seen 14 matches: those are
+# "early". They stay stored (predictions are immutable) but are flagged and
+# left out of every accuracy summary. Classified from stored fields only.
+_BATCH_MINUTES = 15
+
+
+def _version_n(code):
+    import re
+    m = re.search(r"s5_exp_(?:v\d+_)?(\d+)$", code or "")
+    return int(m.group(1)) if m else None
+
+
+def early_versions():
+    """{(match_id, model_version)} of genuine predictions that were NOT
+    made sequentially. Back-tests are sequential by construction."""
+    from . import config
+    database = db.get_db()
+    season = sorted((m for m in database.matches.find({"season": config.SEASON5_LABEL})
+                     if m.get("date") is not None), key=lambda m: m["date"])
+    info, prev_start, done = {}, None, 0
+    for m in season:
+        start = pd.Timestamp(m["date"]).tz_localize(config.MATCH_TZ) \
+            .tz_convert("UTC").tz_localize(None)
+        info[m["source_match_id"]] = (done, prev_start)
+        prev_start = start
+        if m.get("status") == "completed":
+            done += 1
+    groups = database.predictions.aggregate([
+        {"$match": {"is_backtest": {"$ne": True}}},
+        {"$group": {"_id": {"m": "$match_id", "v": "$model_version", "e": "$experiment"},
+                    "at": {"$min": "$created_at"}}}])
+    by_match = {}
+    for g in groups:
+        by_match.setdefault(g["_id"]["m"], []).append(
+            (g["_id"]["e"], g["_id"]["v"], pd.Timestamp(g["at"])))
+    early = set()
+    for mid, gs in by_match.items():
+        prior, prev = info.get(mid, (0, None))
+        after_prev = lambda at: prev is None or at >= prev
+        # expanding: model must have seen exactly the earlier matches
+        good_runs = [at for e, v, at in gs if e == "expanding"
+                     and _version_n(v) == prior and after_prev(at)]
+        for e, v, at in gs:
+            if e == "expanding":
+                ok = _version_n(v) == prior and after_prev(at)
+            else:   # static / baseline: saved in the same run as a good expanding
+                ok = after_prev(at) and any(
+                    abs((at - g).total_seconds()) <= _BATCH_MINUTES * 60 for g in good_runs)
+            if not ok:
+                early.add((mid, v))
+    return early
+
+
+def mark_early(docs, early=None):
+    """Add is_early to prediction / evaluation dicts (in place)."""
+    early = early_versions() if early is None else early
+    for d in docs:
+        d["is_early"] = (not d.get("is_backtest")) and \
+            (str(d.get("match_id")), d.get("model_version")) in early
+    return docs
+
+
 def _actual_runs(match_id, player_key):
     """Actual runs for a batter in a match (first innings card)."""
     database = db.get_db()
@@ -30,6 +98,7 @@ def evaluate_match(match_id):
     """Score all stored predictions for a completed match."""
     database = db.get_db()
     preds = list(database.predictions.find({"match_id": str(match_id)}))
+    early = early_versions()
     n_new = 0
     for p in preds:
         actual = _actual_runs(match_id, p["player_key"])
@@ -53,6 +122,10 @@ def evaluate_match(match_id):
             "model_version": p.get("model_version"),
             "training_cutoff": p.get("training_cutoff"),
             "is_backtest": bool(p.get("is_backtest")),
+            # early = made before the rolling rule could (see early_versions);
+            # kept for the record, excluded from accuracy summaries
+            "is_early": (not p.get("is_backtest"))
+            and (str(match_id), p.get("model_version")) in early,
             "evaluated_at": pd.Timestamp.utcnow(),
         }
         if db.insert_one(database.evaluations, doc):

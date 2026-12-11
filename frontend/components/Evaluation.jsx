@@ -294,6 +294,8 @@ export default function Evaluation() {
 
       <BandAccuracy />
       <p className="note" style={{ marginTop: 18 }}>
+        Only predictions made one match at a time are scored here. Predictions saved days ahead on 2 Dec, before that rule
+        (marked &ldquo;Early&rdquo; in History), are kept for the record but left out.
         Per-player, match-by-match records are on each player's <a href="#prediction">prediction page</a>.
         The full raw record of every scored prediction is in <a href="#method">Method &amp; export</a> (evaluations CSV).
       </p>

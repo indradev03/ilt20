@@ -14,8 +14,9 @@ export function scopeRows(evals, scope) {
     if (!!e.is_backtest !== want) continue;
     const k = `${e.match_id}|${e.player_key}|${e.experiment}|${e.model_name}`;
     const cur = best.get(k);
-    // several versions for one innings (e.g. an early v1 and a match-day v2):
-    // keep the one made closest to the match
+    // several versions for one innings (e.g. a back-test and a match-day
+    // prediction): keep the one made closest to the match. Early,
+    // non-sequential predictions never get here: the API leaves them out.
     if (!cur || String(e.prediction_timestamp || '') > String(cur.prediction_timestamp || '')) best.set(k, e);
   }
   return [...best.values()];

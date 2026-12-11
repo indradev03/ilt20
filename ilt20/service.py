@@ -173,7 +173,8 @@ def list_predictions(match_id: str = None, player_key: str = None,
         q["experiment"] = experiment
     if model_name:
         q["model_name"] = model_name
-    docs = list(database.predictions.find(q).sort("created_at", -1).limit(limit))
+    docs = evaluate.mark_early(
+        list(database.predictions.find(q).sort("created_at", -1).limit(limit)))
     for d in docs:
         d["_id"] = str(d["_id"])
         lbl.label_doc(d)
@@ -257,14 +258,19 @@ def generate_predictions(match_id: str, dry_run: bool = False):
 @app.get("/evaluations")
 def list_evaluations(match_id: str = None, player_key: str = None,
                      model_name: str = None, experiment: str = None,
-                     include_backtest: bool = False, limit: int = 1000):
+                     include_backtest: bool = False, include_early: bool = False,
+                     limit: int = 1000):
+    """Scored predictions. Early (non-sequential) genuine predictions are
+    left out unless include_early=true; each doc carries is_early."""
     database = db.get_db()
     q = {} if include_backtest else {"is_backtest": {"$ne": True}}
     for k, v in (("match_id", match_id), ("player_key", player_key),
                  ("model_name", model_name), ("experiment", experiment)):
         if v:
             q[k] = v
-    docs = list(database.evaluations.find(q).limit(limit))
+    docs = evaluate.mark_early(list(database.evaluations.find(q).limit(limit)))
+    if not include_early:
+        docs = [d for d in docs if not d["is_early"]]
     for d in docs:
         d["_id"] = str(d["_id"])
         lbl.label_doc(d)

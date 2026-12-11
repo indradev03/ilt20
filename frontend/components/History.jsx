@@ -24,7 +24,8 @@ export default function History() {
   return (
     <div>
       <h1>Prediction history</h1>
-      <p className="sub">Every saved prediction, newest first. Predictions are never edited after they are saved.</p>
+      <p className="sub">Every saved prediction, newest first. Predictions are never edited after they are saved.
+        &ldquo;Early&rdquo; marks predictions saved days ahead on 2 Dec, before the one-match-at-a-time rule; they are kept for the record but not counted in accuracy.</p>
       <div className="controls">
         <select value={f.match_id} onChange={e => setF({ ...f, match_id: e.target.value })}>
           <option value="">All matches</option>
@@ -56,7 +57,8 @@ export default function History() {
                   <td className="muted" title={`Match id ${p.match_id}`}>{matchNo[p.match_id] ? `M${matchNo[p.match_id]}` : p.match_id}</td>
                   <td style={{ fontWeight: 600 }}>{p.display_name || p.player_key}</td>
                   <td className="muted">{p.team}</td>
-                  <td><ExpBadge exp={p.experiment} label={p.experiment_label} /> {p.is_backtest && <BacktestBadge />}</td>
+                  <td><ExpBadge exp={p.experiment} label={p.experiment_label} /> {p.is_backtest && <BacktestBadge />}
+                    {p.is_early && <span className="bt-badge" title="Made before the one-match-at-a-time rule: saved days ahead, from fewer earlier matches. Kept for the record; not counted in accuracy.">Early</span>}</td>
                   <td className="muted" title={p.model_name}>{p.model_label || L.model(p.model_name)}</td>
                   <td className="best">{p.predicted_runs?.toFixed(1)}</td>
                   <td className="muted" style={{ fontSize: 11 }}>{p.by_innings ? [p.by_innings['1'], p.by_innings['2']].map(v => v != null ? v : '—').join(' / ') : '—'}</td>

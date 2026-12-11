@@ -455,8 +455,11 @@ def player_accuracy(player_key, model="random_forest", experiment="expanding"):
     by_id = {m["source_match_id"]: m for m in season}
     final = [m for m in season if m.get("status") == "completed" and m.get("data_final")]
 
+    early = evaluate.early_versions()
+
     def current(x):
-        return lbl.version_info(x.get("model_version")).get("pipeline") == pipe
+        return (lbl.version_info(x.get("model_version")).get("pipeline") == pipe
+                and (x["match_id"], x.get("model_version")) not in early)
 
     preds = [x for x in d.predictions.find(
         {"player_key": player_key, "model_name": {"$in": [model, "player_avg"]},
@@ -656,9 +659,12 @@ def player_prediction(player_key):
 # Season leaderboard
 # ----------------------------------------------------------------------
 def leaderboard(include_backtest=True, pipeline=None):
+    """Accuracy per approach. Early (non-sequential) genuine predictions
+    are excluded: see evaluate.early_versions."""
     d = db.get_db()
     q = {} if include_backtest else {"is_backtest": {"$ne": True}}
-    ev = pd.DataFrame(list(d.evaluations.find(q, {"_id": 0})))
+    ev = pd.DataFrame([e for e in evaluate.mark_early(list(d.evaluations.find(q, {"_id": 0})))
+                       if not e["is_early"]])
     if ev.empty:
         return {"approaches": [], "matches": []}
     ev["is_backtest"] = ev.get("is_backtest", False).fillna(False).astype(bool)
@@ -712,8 +718,8 @@ def leaderboard(include_backtest=True, pipeline=None):
 # Exports (CSV for the thesis)
 # ----------------------------------------------------------------------
 EXPORTS = {
-    "predictions": "Every saved prediction (genuine and back-test)",
-    "evaluations": "Every prediction scored against actual runs",
+    "predictions": "Every saved prediction (genuine and back-test; is_early flags pre-rule early ones)",
+    "evaluations": "Every prediction scored against actual runs (is_early flags pre-rule early ones)",
     "leaderboard": "Accuracy per approach (model x experiment x version)",
     "validation": "Held-out test metrics for every saved model version",
     "batting_cards": "All ILT20 batting innings used by the models",
@@ -726,7 +732,7 @@ EXPORTS = {
 def export_csv(name):
     d = db.get_db()
     if name == "predictions":
-        df = pd.DataFrame(list(d.predictions.find({}, {"_id": 0})))
+        df = pd.DataFrame(evaluate.mark_early(list(d.predictions.find({}, {"_id": 0}))))
         for col, fn in (("model_name", lbl.model_label), ("experiment", lbl.experiment_label),
                         ("model_version", lbl.version_label)):
             if col in df:
@@ -736,7 +742,7 @@ def export_csv(name):
             df["pred_batting_second"] = df["by_innings"].map(lambda x: (x or {}).get("2"))
             df = df.drop(columns=["by_innings"])
     elif name == "evaluations":
-        df = pd.DataFrame(list(d.evaluations.find({}, {"_id": 0})))
+        df = pd.DataFrame(evaluate.mark_early(list(d.evaluations.find({}, {"_id": 0}))))
         for col, fn in (("model_name", lbl.model_label), ("experiment", lbl.experiment_label),
                         ("model_version", lbl.version_label)):
             if col in df:
