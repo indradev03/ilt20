@@ -23,10 +23,16 @@ const NAV = [
   ['method', 'Method & export', Methodology],
 ];
 
+// routes without their own tab: view -> [component, tab to highlight]
+const EXTRA = {
+  prediction: [Players, 'player'],   // #prediction/<KEY>: player prediction analysis
+};
+
 function readHash() {
   if (typeof window === 'undefined') return { view: 'home', arg: '' };
   const [view, ...rest] = window.location.hash.replace(/^#\/?/, '').split('/');
-  return { view: NAV.some(n => n[0] === view) ? view : 'home', arg: decodeURIComponent(rest.join('/')) };
+  const known = NAV.some(n => n[0] === view) || view in EXTRA;
+  return { view: known ? view : 'home', arg: decodeURIComponent(rest.join('/')) };
 }
 
 export default function Page() {
@@ -44,7 +50,8 @@ export default function Page() {
     window.scrollTo({ top: 0 });
   };
 
-  const Active = (NAV.find(n => n[0] === route.view) || NAV[0])[2];
+  const Active = EXTRA[route.view]?.[0] || (NAV.find(n => n[0] === route.view) || NAV[0])[2];
+  const tab = EXTRA[route.view]?.[1] || route.view;
 
   return (
     <>
@@ -56,14 +63,14 @@ export default function Page() {
           </a>
           <nav className="tabs" aria-label="Sections">
             {NAV.map(([k, label]) => (
-              <button key={k} aria-current={route.view === k ? 'page' : undefined} onClick={() => go(k)}>{label}</button>
+              <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}>{label}</button>
             ))}
           </nav>
         </div>
       </header>
       <Ticker go={go} />
       <main className="main">
-        <Active key={route.view} arg={route.arg} go={go} />
+        <Active key={tab} view={route.view} arg={route.arg} go={go} />
       </main>
     </>
   );

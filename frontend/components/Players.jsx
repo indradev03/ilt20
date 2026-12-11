@@ -1,11 +1,11 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ComposedChart, Bar, Scatter, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts';
 import { api } from '../lib/api';
 import { Panel, Stat, Spinner, fmtDate } from './ui';
-import PlayerAccuracy from './PlayerAccuracy';
+import PlayerPrediction from './PlayerPrediction';
 import { team, TEAMS, TeamChip } from '../lib/teams';
-import { C, axis, grid, tooltip, legend } from '../lib/theme';
+import { axis, grid, tooltip } from '../lib/theme';
 
 function Profile({ k, go }) {
   const [p, setP] = useState(null);
@@ -19,16 +19,10 @@ function Profile({ k, go }) {
   const t = team(p.team);
   const c = p.career;
 
-  // prediction for each innings, if one exists: genuine before back-test
-  const predBy = {};
-  p.predicted_vs_actual.filter(x => x.model === 'Random Forest')
-    .sort((a, b) => (a.is_backtest - b.is_backtest) || (a.experiment === 'expanding' ? -1 : 1))
-    .forEach(x => { if (!(x.match_id in predBy)) predBy[x.match_id] = x; });
   const seasons = [...new Set(p.innings.map(i => i.season))];
   const shade = s => ['#4E5DA8', '#6F7FCF', '#8E9DEB', '#B6C2FF', '#FFC72C'][Math.max(0, 4 - (seasons.length - 1 - seasons.indexOf(s)))];
   const form = p.innings.map((i, n) => ({
     n: n + 1, runs: i.runs, season: i.season, label: `${fmtDate(i.date, false)} v ${team(i.opposition).abbr}`,
-    predicted: predBy[i.match_id]?.predicted ?? null,
   }));
 
   return (
@@ -46,16 +40,12 @@ function Profile({ k, go }) {
             </div>
           </div>
           <div className="next">
-            {p.upcoming?.predicted != null ? (
+            {p.upcoming ? (
               <>
                 <span className="muted" style={{ fontSize: 12.5 }}>Next match v {team(p.upcoming.match.team_a === p.team ? p.upcoming.match.team_b : p.upcoming.match.team_a).abbr}, {fmtDate(p.upcoming.match.date, false)}</span>
-                <span className="v">{Math.round(p.upcoming.predicted)}</span>
-                <span className="muted" style={{ fontSize: 12.5 }}>
-                  {p.upcoming.range ? `likely ${Math.round(p.upcoming.range.low)}–${Math.round(p.upcoming.range.high)}` : ''}
-                  {p.upcoming.source === 'provisional' ? ' (provisional)' : ''}
-                </span>
+                <button className="btn gold" onClick={() => go('prediction', p.player_key)}>View prediction</button>
               </>
-            ) : <span className="muted" style={{ fontSize: 13 }}>No upcoming prediction</span>}
+            ) : <button className="btn" onClick={() => go('prediction', p.player_key)}>View prediction history</button>}
           </div>
         </div>
         <div className="grid c3">
@@ -72,26 +62,22 @@ function Profile({ k, go }) {
         </div>
       </Panel>
 
-      <Panel title="Form, innings by innings" kind="Combo chart · bars + points" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
+      <Panel title="Form, innings by innings" kind="Bar chart" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
         <div className="chart-box" style={{ height: 300 }}>
           <ResponsiveContainer>
-            <ComposedChart data={form} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
+            <BarChart data={form} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
               <CartesianGrid {...grid} />
               <XAxis dataKey="n" {...axis} />
               <YAxis {...axis} />
               <Tooltip {...tooltip} labelFormatter={(n) => form[n - 1]?.label} />
-              <Legend {...legend} />
               <Bar isAnimationActive={false} dataKey="runs" name="Runs scored" maxBarSize={18} fill="#8E9DEB">
                 {form.map((f, i) => <Cell key={i} fill={shade(f.season)} />)}
               </Bar>
-              <Scatter isAnimationActive={false} dataKey="predicted" name="Predicted (Random Forest)" fill={C.gold} shape="diamond" />
-            </ComposedChart>
+            </BarChart>
           </ResponsiveContainer>
         </div>
-        <p className="note">Bars get brighter with each season; the latest season is gold. Diamonds mark Season 5 predictions.</p>
+        <p className="note">Runs in each ILT20 innings. Bars get brighter with each season; the latest season is gold. Predictions are on the player's prediction page.</p>
       </Panel>
-
-      <PlayerAccuracy k={p.player_key} />
 
       <Panel title="Season by season" kind="Table" csv={() => p.seasons} csvName={`seasons_${p.player_key}`} style={{ marginTop: 18 }}>
         <div className="tablewrap">
@@ -122,29 +108,66 @@ function Profile({ k, go }) {
   );
 }
 
-export default function Players({ arg, go }) {
+export default function Players({ arg, go, view }) {
+  const mode = view === 'prediction' ? 'prediction' : 'player';
   const [players, setPlayers] = useState([]);
   const [q, setQ] = useState('');
   const [tm, setTm] = useState('');
   const [current, setCurrent] = useState(true);
 
+  const [recent, setRecent] = useState(null);
+
   useEffect(() => { api('/players?limit=500').then(r => setPlayers(r.players || [])).catch(() => {}); }, []);
+  // next / last match batters; refetched so the list moves on by itself
+  // once a match completes and the next one is predicted
+  useEffect(() => {
+    let live = true;
+    const load = () => api('/predictions/recent').then(r => live && setRecent(r)).catch(() => {});
+    load();
+    const t = setInterval(load, 5 * 60 * 1000);
+    return () => { live = false; clearInterval(t); };
+  }, []);
 
-  const shown = useMemo(() => players.filter(p =>
-    (!q || p.display_name.toLowerCase().includes(q.toLowerCase()))
-    && (!tm || p.team === tm) && (!current || p.in_season5_squad)), [players, q, tm, current]);
+  const hit = p => (!q || p.display_name.toLowerCase().includes(q.toLowerCase())) && (!tm || p.team === tm);
+  const nextP = (recent?.next?.players || []).filter(hit);
+  const lastP = (recent?.last?.players || []).filter(hit);
+  const listed = new Set([...nextP, ...lastP].map(p => p.player_key));
+  const shown = useMemo(() => players.filter(p => hit(p) && (!current || p.in_season5_squad)),
+    [players, q, tm, current]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rest = shown.filter(p => !listed.has(p.player_key));
 
-  const k = arg || shown[0]?.player_key;
+  const k = arg || (mode === 'prediction' ? nextP[0]?.player_key : null) || shown[0]?.player_key;
+  const tag = g => {
+    const m = g.match;
+    return `M${m.match_no} ${team(m.team_a).abbr} v ${team(m.team_b).abbr}`;
+  };
+  const nextNote = g => g.match.status === 'live' ? 'live now'
+    : g.source === 'saved' ? 'predictions saved' : g.source === 'provisional' ? 'provisional' : g.due_reason;
+  const row = (p, right, sub) => (
+    <button key={p.player_key} aria-pressed={p.player_key === k} onClick={() => go(mode, p.player_key)}>
+      <span className="tc" style={{ background: team(p.team).color }} />
+      <span><b style={{ fontWeight: 600 }}>{p.display_name}</b><br /><small>{sub}</small></span>
+      {right}
+    </button>
+  );
 
   return (
     <div>
       <div className="view-head">
         <div>
-          <h1>Players</h1>
-          <p className="sub">Every batter's ILT20 record, form and how the models have done on them. Only ILT20 innings are used.</p>
+          <h1>{mode === 'prediction' ? 'Player predictions' : 'Players'}</h1>
+          <p className="sub">{mode === 'prediction'
+            ? 'Expected runs for each batter\'s next innings, scoring chances, and how every earlier prediction compared with what they scored.'
+            : 'Every batter\'s ILT20 record and form. Only ILT20 innings are used.'}</p>
         </div>
+        {k && (
+          <div className="seg" role="tablist" aria-label="Player view">
+            <button role="tab" aria-pressed={mode === 'player'} aria-selected={mode === 'player'} onClick={() => go('player', k)}>Full profile</button>
+            <button role="tab" aria-pressed={mode === 'prediction'} aria-selected={mode === 'prediction'} onClick={() => go('prediction', k)}>Prediction</button>
+          </div>
+        )}
       </div>
-      <div className="grid" style={{ gridTemplateColumns: 'minmax(240px, 300px) minmax(0, 1fr)', alignItems: 'start' }}>
+      <div className="grid players-layout">
         <Panel>
           <div className="controls" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
             <input type="search" placeholder="Search players" value={q} onChange={e => setQ(e.target.value)} aria-label="Search players" />
@@ -155,17 +178,29 @@ export default function Players({ arg, go }) {
             <label className="toggle"><input type="checkbox" checked={current} onChange={e => setCurrent(e.target.checked)} />Season 5 squads only</label>
           </div>
           <div className="player-list">
-            {shown.map(p => (
-              <button key={p.player_key} aria-pressed={p.player_key === k} onClick={() => go('player', p.player_key)}>
-                <span className="tc" style={{ background: team(p.team).color }} />
-                <span><b style={{ fontWeight: 600 }}>{p.display_name}</b><br /><small>{p.innings} innings, {p.runs} runs</small></span>
-                <small>{team(p.team).abbr}</small>
-              </button>
-            ))}
-            {!shown.length && <div className="empty">No players match.</div>}
+            {recent?.next && (
+              <>
+                <div className="plist-head"><b>Next match</b><span>{tag(recent.next)} · {nextNote(recent.next)}</span></div>
+                {nextP.map(p => row(p,
+                  <span className="plist-num" title="Expected runs (Random Forest, Retrained)"><b>{Math.round(p.predicted)}</b><small>exp.</small></span>,
+                  `${team(p.team).abbr} · expected ${p.predicted.toFixed(1)} runs`))}
+                {!nextP.length && <div className="plist-empty">{recent.next.players.length ? 'No players match.' : 'No predictions yet.'}</div>}
+              </>
+            )}
+            {recent?.last && lastP.length > 0 && (
+              <>
+                <div className="plist-head"><b>Last match</b><span>{tag(recent.last)} · predicted v scored</span></div>
+                {lastP.map(p => row(p,
+                  <span className="plist-num"><b>{p.actual == null ? 'DNB' : `${p.actual}${p.not_out ? '*' : ''}`}</b><small>scored</small></span>,
+                  `${team(p.team).abbr} · predicted ${p.predicted.toFixed(1)}`))}
+              </>
+            )}
+            {recent && (nextP.length > 0 || lastP.length > 0) && <div className="plist-head"><b>All players</b><span>by ILT20 runs</span></div>}
+            {rest.map(p => row(p, <small>{team(p.team).abbr}</small>, `${p.innings} innings, ${p.runs} runs`))}
+            {!shown.length && !nextP.length && !lastP.length && <div className="empty">No players match.</div>}
           </div>
         </Panel>
-        <div style={{ minWidth: 0 }}>{k ? <Profile k={k} go={go} /> : <Spinner />}</div>
+        <div style={{ minWidth: 0 }}>{!k ? <Spinner /> : mode === 'prediction' ? <PlayerPrediction k={k} go={go} /> : <Profile k={k} go={go} />}</div>
       </div>
     </div>
   );

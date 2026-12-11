@@ -3,14 +3,14 @@ import React, { useState } from 'react';
 import { Panel } from './ui';
 import { team } from '../lib/teams';
 
-const BAND = {
+export const BAND = {
   quiet: { label: 'Under 20', color: 'rgba(196,208,255,0.28)' },
   solid: { label: '20 to 49', color: '#6FB7FF' },
   big: { label: '50+', color: '#FFC72C' },
 };
-const pc = v => (v == null ? '—' : `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`);
+export const pc = v => (v == null ? '—' : `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`);
 
-function Split({ probs, actual }) {
+export function Split({ probs, actual }) {
   return (
     <div>
       <div className="split" role="img" aria-label={`Under 20 ${pc(probs.quiet)}, 20 to 49 ${pc(probs.solid)}, 50+ ${pc(probs.big)}`}>
@@ -34,11 +34,13 @@ function Card({ p, go }) {
   const t = team(p.team);
   const ins = p.insights || {};
   const small = ins.innings < 5;
+  const open = () => go('player', p.player_key);
+  const btn = view => e => { e.stopPropagation(); go(view, p.player_key); };
   return (
-    <article className="fcard" style={{ '--tc': t.color }}>
+    <article className="fcard clickable" style={{ '--tc': t.color }} onClick={open}>
       <header>
         <div>
-          <button className="linkish" onClick={() => go('player', p.player_key)}>{p.display_name}</button>
+          <span className="linkish">{p.display_name}</span>
           <span className="muted">{t.abbr}, {ins.innings} ILT20 innings</span>
         </div>
         {p.big_call && <span className="bigcall" title="One of the two highest 50+ chances in this match, at least 1.75x the league rate, from a batter with 5+ ILT20 innings">Big call</span>}
@@ -64,6 +66,10 @@ function Card({ p, go }) {
         <div><dt>Strike rate</dt><dd>{ins.strike_rate ?? '—'}</dd></div>
       </dl>
       <p className="fnote">{ins.note}</p>
+      <div className="fcard-actions">
+        <button className="btn" onClick={btn('player')} aria-label={`${p.display_name}: full profile`}>Full profile</button>
+        <button className="btn gold" onClick={btn('prediction')} aria-label={`${p.display_name}: view prediction`}>View prediction</button>
+      </div>
     </article>
   );
 }
