@@ -159,6 +159,9 @@ def post_match_pipeline(match_id):
         out["ingest"] = ingest.ingest_match(match_id)
     except Exception as e:
         out["ingest_error"] = str(e)
+    if out.get("ingest", {}).get("status") != "ingested":
+        # feed not final yet (or failed): scoring now would lock in partial runs
+        return out
     try:
         out["evaluation"] = evaluate_match(match_id)
     except Exception as e:

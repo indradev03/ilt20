@@ -2,7 +2,7 @@
 DataFrame compatible with the feature builder / trainers."""
 import pandas as pd
 
-from . import db
+from . import config, db
 
 CARD_FIELDS = [
     "match_id", "innings_id", "innings", "innings_no", "player_key",
@@ -16,9 +16,10 @@ CARD_FIELDS = [
 def get_all_cards(source=None, exclude_live=True):
     """All batting cards (historical + completed Season 5).
 
-    exclude_live=True drops cards from currently-live matches: partial
-    innings would corrupt both features and retraining. Completed matches
-    are always included.
+    exclude_live=True keeps Season-5 feed cards only from matches whose
+    final scorecard has been ingested (completed + data_final). Live or
+    not-yet-final cards are partial innings and would corrupt both
+    features and retraining. Seasons 1-4 cards are always included.
     """
     database = db.get_db()
     q = {} if source is None else {"source": source}
@@ -26,11 +27,12 @@ def get_all_cards(source=None, exclude_live=True):
     if not docs:
         return pd.DataFrame(columns=CARD_FIELDS)
     df = pd.DataFrame(docs)
-    if exclude_live:
-        live_ids = {str(m["source_match_id"]) for m in database.matches.find(
-            {"season": "2026/27", "status": "live"}, {"source_match_id": 1})}
-        if live_ids:
-            df = df[~df["match_id"].astype(str).isin(live_ids)]
+    if exclude_live and "source" in df.columns:
+        final_ids = {str(m["source_match_id"]) for m in database.matches.find(
+            {"season": config.SEASON5_LABEL, "status": "completed", "data_final": True},
+            {"source_match_id": 1})}
+        feed = df["source"] == "ilt20_feed"
+        df = df[~feed | df["match_id"].astype(str).isin(final_ids)]
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     for c in CARD_FIELDS:
         if c not in df.columns:

@@ -296,13 +296,18 @@ def ingest_match(match_id, comp_id=config.SEASON5_COMP_ID, match_ctx=None):
     if shots:
         db.insert_many(database.wagon_shots, shots)
 
-    # mark match data as ingested
+    # Mark match data as ingested only when the feed itself says the match
+    # is over. A live snapshot is partial (cards mid-innings, second innings
+    # missing); flagging it as ingested would stop sync_all from ever
+    # fetching the final scorecard. data_final marks a post-match ingest.
+    final = str(info.get("State") or "").strip().lower() == "completed"
     database.matches.update_one(
         {"source_match_id": match_id, "season": config.SEASON5_LABEL},
-        {"$set": {"data_ingested": True, "innings_count": len(innings_list),
+        {"$set": {"data_ingested": final, "data_final": final,
+                  "innings_count": len(innings_list),
                   "last_synced": pd.Timestamp.utcnow()}},
     )
-    return {"match_id": match_id, "status": "ingested",
+    return {"match_id": match_id, "status": "ingested" if final else "partial",
             "innings": len(innings_list), "cards": n_cards,
             "balls": len(balls_docs), "shots": len(shots)}
 
@@ -389,13 +394,13 @@ def sync_all(comp_id=config.SEASON5_COMP_ID):
 
     database = db.get_db()
     # ingest data for live matches (always refresh) and completed matches
-    # not yet ingested. Live re-ingestion is idempotent thanks to the
-    # unique indexes on batting_cards / ball_by_ball / wagon_shots.
+    # without a post-match (final) ingest. Re-ingestion is idempotent:
+    # cards are upserted, balls/shots dedupe via unique indexes.
     pending = list(database.matches.find({
         "season": config.SEASON5_LABEL,
         "$or": [
             {"status": "live"},
-            {"status": "completed", "data_ingested": {"$ne": True}},
+            {"status": "completed", "data_final": {"$ne": True}},
         ],
     }))
     results = []
