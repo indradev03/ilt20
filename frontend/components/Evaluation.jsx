@@ -5,7 +5,7 @@ import {
   ScatterChart, Scatter, LineChart, Line, ReferenceLine, ErrorBar,
 } from 'recharts';
 import { api } from '../lib/api';
-import { Panel, StatCard, ExpBadge, BacktestBadge } from './ui';
+import { Panel, StatCard, ExpBadge } from './ui';
 import { useLabels } from '../lib/labels';
 import { C, axis, grid, tooltip, legend, MODEL_COLOR, BASELINE_COLOR, MODEL_ORDER } from '../lib/theme';
 import {
@@ -293,28 +293,10 @@ export default function Evaluation() {
       </div>
 
       <BandAccuracy />
-      <div style={{ height: 18 }} />
-      <Panel title="Every scored prediction" kind="Table" style={{ marginTop: 18 }} csv={() => rows} csvName={`scored_predictions_${scope}`}>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="data">
-            <thead><tr><th>Player</th><th>Match</th><th>Approach</th><th>Model</th><th>Predicted</th><th>Actual</th><th>Error (runs)</th><th>Predicted at</th></tr></thead>
-            <tbody>
-              {rows.slice(0, 300).map((e, i) => (
-                <tr key={i}>
-                  <td style={{ fontWeight: 600 }}>{e.display_name || e.player_key}</td>
-                  <td className="muted">{e.match_id}</td>
-                  <td><ExpBadge exp={e.experiment} label={e.experiment_label} /> {e.is_backtest && <BacktestBadge />}</td>
-                  <td className="muted" title={e.model_version}>{e.model_label || L.model(e.model_name)}</td>
-                  <td>{e.predicted_runs?.toFixed(1)}</td><td>{e.actual_runs}</td>
-                  <td style={{ color: e.abs_error > 15 ? C.red : 'var(--teal)' }}>{e.abs_error?.toFixed(1)}</td>
-                  <td className="muted" style={{ fontSize: 11 }}>{(e.prediction_timestamp || '').slice(0, 16).replace('T', ' ')}</td>
-                </tr>
-              ))}
-              {!rows.length && <tr><td colSpan={8} className="muted">No evaluations yet — they appear automatically after each match completes.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
+      <p className="note" style={{ marginTop: 18 }}>
+        Per-player, match-by-match records are on each player's <a href="#prediction">prediction page</a>.
+        The full raw record of every scored prediction is in <a href="#method">Method &amp; export</a> (evaluations CSV).
+      </p>
     </div>
   );
 }
