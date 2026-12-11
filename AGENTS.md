@@ -42,6 +42,7 @@ ilt20/
   analysis.py      back-test, match preview (+ likely range), Random Forest
                    explanations, player profiles, season leaderboard, CSV
                    exports (endpoints: /preview, /explain, /players/{k}/profile,
+                   /players/{k}/accuracy (actual v predicted per match),
                    /leaderboard, /export/{name}.csv, /methodology)
   bands.py         score-band probabilities (under 20 / 20-49 / 50+) per
                    batter: Random Forest classifier vs league-average and
@@ -130,6 +131,12 @@ Mongo must be running (`mongod` service already installed on this machine).
 - **Final data only**: `ingest_match` sets `data_ingested`/`data_final` only
   when the feed's `State` is `Completed`; live snapshots are re-fetched.
   `history.get_all_cards` includes S5 cards only from final matches.
+- **Player accuracy** (`analysis.player_accuracy`, Players page): read-only
+  join of stored predictions (current pipeline; genuine before back-test)
+  and post-match evaluations, one row per S5 match. Never recomputes a
+  prediction; each row carries a data check (training cutoff before the
+  match, expanding model trained on exactly the earlier S5 matches,
+  genuine prediction saved before the start).
 - **Back-test**: `analysis.backtest_season()` replays completed S5 matches
   that had no genuine pre-match prediction (features/models/squads only
   from before each match). Docs carry `is_backtest: True` and a
