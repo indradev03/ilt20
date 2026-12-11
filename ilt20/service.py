@@ -266,6 +266,12 @@ def player_profile(player_key: str):
     return _jsonable(r)
 
 
+@app.get("/home")
+def home():
+    """Landing page numbers: data used, season progress, honest accuracy."""
+    return _jsonable(analysis.home_summary())
+
+
 @app.get("/predictions/recent")
 def recent_predictions():
     """Batters of the next fixture (expected runs) and of the last completed

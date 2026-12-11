@@ -558,6 +558,67 @@ def player_accuracy(player_key, model="random_forest", experiment="expanding"):
     }
 
 
+def home_summary():
+    """Numbers for the landing page: data used, season progress and an
+    honest accuracy comparison (Retrained Random Forest v the player's own
+    average, on the same innings; current pipeline; genuine preferred over
+    back-test; early predictions excluded)."""
+    d = db.get_db()
+    pipe = config.FEATURE_VERSION
+    cards = history.get_all_cards()
+    s14 = cards[cards["source"] == "kaggle_s1_4"]
+    season = _season_matches()
+    done = [m for m in season if m["status"] == "completed" and m.get("data_final")]
+    nxt = next((m for m in season if m["status"] in ("live", "scheduled")), None)
+
+    ev = evaluate.mark_early(list(d.evaluations.find(
+        {"$or": [{"experiment": "expanding", "model_name": "random_forest"},
+                 {"experiment": "baseline", "model_name": "player_avg"}]}, {"_id": 0})))
+    best = {}
+    for e in ev:
+        if e["is_early"] or lbl.version_info(str(e["model_version"]).replace(BT_PREFIX, "", 1)) \
+                .get("pipeline") != pipe:
+            continue
+        k = (e["match_id"], e["player_key"], e["experiment"])
+        rank = (not e.get("is_backtest"), str(e.get("prediction_timestamp") or ""))
+        if k not in best or rank > best[k][0]:
+            best[k] = (rank, e)
+    model = {(m, p): e for (m, p, x), (_, e) in best.items() if x == "expanding"}
+    base = {(m, p): e for (m, p, x), (_, e) in best.items() if x == "baseline"}
+    both = [k for k in model if k in base]
+    acc = None
+    if both:
+        me = np.array([model[k]["abs_error"] for k in both], float)
+        be = np.array([base[k]["abs_error"] for k in both], float)
+        acc = {"innings": len(both), "matches": len({k[0] for k in both}),
+               "genuine_innings": sum(not model[k].get("is_backtest") for k in both),
+               "model_mae": round(float(me.mean()), 1), "baseline_mae": round(float(be.mean()), 1),
+               "model_better_share": round(float((me < be).mean()), 3),
+               "within_10": round(float((me <= 10).mean()), 3)}
+        info = {m["source_match_id"]: m for m in season}
+        rows = []
+        for mid in {k[0] for k in both}:
+            ks = [k for k in both if k[0] == mid]
+            m = info.get(mid, {})
+            rows.append({
+                "match_id": mid,
+                "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+                "team_a": m.get("team_a"), "team_b": m.get("team_b"), "innings": len(ks),
+                "genuine": all(not model[k].get("is_backtest") for k in ks),
+                "model_mae": round(float(np.mean([model[k]["abs_error"] for k in ks])), 1),
+                "baseline_mae": round(float(np.mean([base[k]["abs_error"] for k in ks])), 1)})
+        acc["by_match"] = sorted(rows, key=lambda r: (r["match_no"] is None, r["match_no"] or 0))
+    return {
+        "data": {"s1_4_matches": int(s14["match_id"].nunique()), "s1_4_innings": int(len(s14)),
+                 "wagon_shots": d.wagon_shots.estimated_document_count(),
+                 "players": int(cards["player_key"].nunique())},
+        "season": {"label": config.SEASON5_LABEL, "fixtures": len(season), "completed": len(done),
+                   "next": nxt and {k: nxt.get(k) for k in ("source_match_id", "match_no", "team_a",
+                                                             "team_b", "date", "status", "venue")}},
+        "accuracy": acc,
+    }
+
+
 def recent_predictions():
     """Side list of the player views: batters of the next fixture (live or
     upcoming) with their expected runs, then of the last completed match

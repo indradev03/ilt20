@@ -38,7 +38,9 @@ ilt20/
   wagon.py         wagon-wheel aggregation (both coord spaces)
   analysis.py      back-test, match preview (+ likely range), Random Forest
                    explanations, player profiles, season leaderboard, CSV
-                   exports (endpoints: /preview, /explain, /players/{k}/profile,
+                   exports (endpoints: /home (landing-page summary: data
+                   counts, season progress, model v player-average MAE),
+                   /preview, /explain, /players/{k}/profile,
                    /players/{k}/accuracy (actual v predicted per match),
                    /players/{k}/prediction (next innings + chances + per-model
                    accuracy), /predictions/recent (side list: next + last
