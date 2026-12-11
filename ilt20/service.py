@@ -304,6 +304,16 @@ def player_profile(player_key: str):
     return _jsonable(r)
 
 
+@app.get("/players/{player_key}/accuracy")
+def player_accuracy(player_key: str,
+                    model: str = Query("random_forest",
+                                       pattern="^(random_forest|xgboost|linear_regression)$"),
+                    experiment: str = Query("expanding", pattern="^(expanding|static)$")):
+    """Actual v predicted runs, match by match, from stored predictions and
+    evaluations (never recomputed)."""
+    return _jsonable(analysis.player_accuracy(player_key.upper(), model, experiment))
+
+
 @app.get("/leaderboard")
 def season_leaderboard(include_backtest: bool = True, pipeline: str = None):
     return _jsonable(analysis.leaderboard(include_backtest, pipeline))

@@ -427,6 +427,138 @@ def profile(player_key):
 
 
 # ----------------------------------------------------------------------
+# Player accuracy: actual v predicted, match by match
+# ----------------------------------------------------------------------
+def _version_n(code):
+    """Season-5 matches an expanding model was trained on (None if fixed)."""
+    import re
+    m = re.search(r"s5_exp_(?:v\d+_)?(\d+)$", code or "")
+    return int(m.group(1)) if m else None
+
+
+def _pick(cands):
+    """One prediction per match: genuine before back-test, then newest."""
+    return max(cands, key=lambda x: (not x.get("is_backtest"),
+                                     pd.Timestamp(x.get("created_at") or x.get(
+                                         "prediction_timestamp") or 0)))
+
+
+def player_accuracy(player_key, model="random_forest", experiment="expanding"):
+    """Actual v predicted runs for one batter, one row per Season-5 match.
+
+    Read-only: predictions and evaluations are stored once (predictions
+    before the match, evaluations by the post-match job) and are never
+    recomputed here. Only the current pipeline (config.FEATURE_VERSION) is
+    used, so every row is a next-match prediction made from matches 1..N-1;
+    a data check on each row proves it from the stored fields.
+    """
+    d = db.get_db()
+    pipe = config.FEATURE_VERSION
+    season = _season_matches()
+    by_id = {m["source_match_id"]: m for m in season}
+    final = [m for m in season if m.get("status") == "completed" and m.get("data_final")]
+
+    def current(x):
+        return lbl.version_info(x.get("model_version")).get("pipeline") == pipe
+
+    preds = [x for x in d.predictions.find(
+        {"player_key": player_key, "model_name": {"$in": [model, "player_avg"]},
+         "experiment": {"$in": [experiment, "baseline"]}}, {"features": 0}) if current(x)]
+    evs = {(e["match_id"], e["model_name"], e["model_version"]): e
+           for e in d.evaluations.find({"player_key": player_key,
+                                        "model_name": {"$in": [model, "player_avg"]}})}
+    cards = {c["match_id"]: c for c in d.batting_cards.find(
+        {"player_key": player_key, "source": "ilt20_feed"},
+        {"match_id": 1, "runs": 1, "balls_faced": 1, "dismissals": 1})}
+
+    rows = []
+    for mid in {x["match_id"] for x in preds}:
+        m = by_id.get(mid)
+        if not m or not (m.get("status") == "completed" and m.get("data_final")):
+            continue   # not played yet, or scorecard not final
+        mine = [x for x in preds if x["match_id"] == mid and x["model_name"] == model
+                and x["experiment"] == experiment]
+        if not mine:
+            continue
+        p = _pick(mine)
+        base = [x for x in preds if x["match_id"] == mid and x["model_name"] == "player_avg"
+                and bool(x.get("is_backtest")) == bool(p.get("is_backtest"))]
+        b = _pick(base) if base else None
+        start = pd.Timestamp(m["date"])
+        start_utc = start.tz_localize(config.MATCH_TZ).tz_convert("UTC").tz_localize(None)
+        prior = sum(pd.Timestamp(o["date"]) < start for o in final)
+        ev = evs.get((mid, model, p["model_version"]))
+        card = cards.get(mid)
+        # actual comes from the stored evaluation (scored once, after the
+        # match); falls back to the final card if the job has not run yet
+        actual = ev["actual_runs"] if ev else (float(card["runs"]) if card else None)
+        made = pd.Timestamp(p.get("created_at")) if p.get("created_at") else None
+        cutoff = pd.Timestamp(p["training_cutoff"]) if p.get("training_cutoff") else None
+        n_trained = _version_n(p["model_version"])
+        checks = {
+            "cutoff_before_match": bool(cutoff is not None and cutoff < start),
+            "made_before_start": None if p.get("is_backtest") else
+            bool(made is not None and made < start_utc),
+            "trained_on_all_prior": None if n_trained is None else n_trained == prior,
+        }
+        opp = m["team_b"] if p.get("team") == m["team_a"] else m["team_a"]
+        pred = float(p["predicted_runs"])
+        rows.append({
+            "match_id": mid, "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+            "date": m["date"], "team": p.get("team"), "opposition": opp,
+            "venue": m.get("venue"),
+            "predicted": round(pred, 2),
+            "player_average": round(float(b["predicted_runs"]), 2) if b else None,
+            "actual": actual,
+            "balls": int(card["balls_faced"] or 0) if card else None,
+            "not_out": bool(card and not card.get("dismissals")),
+            "batted": actual is not None,
+            "error": round(pred - actual, 2) if actual is not None else None,
+            "abs_error": round(abs(pred - actual), 2) if actual is not None else None,
+            "baseline_abs_error": round(abs(b["predicted_runs"] - actual), 2)
+            if (b and actual is not None) else None,
+            "is_backtest": bool(p.get("is_backtest")),
+            "model_version": p["model_version"],
+            "version_label": lbl.version_label(p["model_version"]),
+            "predicted_at": made, "training_cutoff": p.get("training_cutoff"),
+            "prior_matches": prior, "trained_on": n_trained,
+            "evaluated_at": ev.get("evaluated_at") if ev else None,
+            "checks": checks,
+            "data_ok": all(v is not False for v in checks.values()),
+        })
+    rows.sort(key=lambda r: pd.Timestamp(r["date"]))
+
+    played = [r for r in rows if r["batted"]]
+    def stats(rs):
+        if not rs:
+            return {"n": 0}
+        e = np.array([r["error"] for r in rs], float)
+        out = {"n": len(rs), "mae": round(float(np.abs(e).mean()), 2),
+               "rmse": round(float(np.sqrt((e ** 2).mean())), 2),
+               "bias": round(float(e.mean()), 2),
+               "within_10": round(float((np.abs(e) <= 10).mean()), 3),
+               "over": int((e > 0).sum()), "under": int((e < 0).sum())}
+        bl = [r["baseline_abs_error"] for r in rs if r["baseline_abs_error"] is not None]
+        if len(bl) == len(rs):
+            out["baseline_mae"] = round(float(np.mean(bl)), 2)
+            out["beat_baseline"] = int(sum(r["abs_error"] < r["baseline_abs_error"] for r in rs))
+        return out
+
+    return {
+        "player_key": player_key,
+        "display_name": history.display_name(player_key),
+        "model": model, "model_label": lbl.model_label(model),
+        "experiment": experiment, "experiment_label": lbl.experiment_label(experiment),
+        "pipeline": pipe,
+        "rows": rows,
+        "summary": stats(played),
+        "summary_genuine": stats([r for r in played if not r["is_backtest"]]),
+        "did_not_bat": sum(not r["batted"] for r in rows),
+        "all_data_ok": all(r["data_ok"] for r in rows),
+    }
+
+
+# ----------------------------------------------------------------------
 # Season leaderboard
 # ----------------------------------------------------------------------
 def leaderboard(include_backtest=True, pipeline=None):
