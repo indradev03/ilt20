@@ -27,6 +27,14 @@ MODELS = {
     "baseline_player_avg": {
         "name": "Player Average", "short": "Average",
         "description": "Baseline, not ML: the player's ILT20 runs per innings so far."},
+    # score-band classifiers (bands.py; stored as best_model of the
+    # band validation registry entry)
+    "forest": {
+        "name": "Random Forest Classifier", "short": "Forest",
+        "description": "Score-band model: 500 classification trees."},
+    "logistic": {
+        "name": "Logistic Regression", "short": "Logistic",
+        "description": "Score-band model: multinomial logistic regression."},
     "baseline_train_mean": {
         "name": "Overall Average", "short": "Overall",
         "description": "Baseline, not ML: the same number (average of all "

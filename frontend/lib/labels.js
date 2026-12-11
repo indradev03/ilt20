@@ -11,6 +11,8 @@ const FALLBACK = {
     random_forest: { name: 'Random Forest', short: 'Forest' },
     xgboost: { name: 'XGBoost', short: 'XGBoost' },
     player_avg: { name: 'Player Average', short: 'Average' },
+    forest: { name: 'Random Forest Classifier', short: 'Forest' },
+    logistic: { name: 'Logistic Regression', short: 'Logistic' },
   },
   experiments: {
     static: { name: 'Fixed Model', description: 'Trained once on Seasons 1–4; never retrained.' },
