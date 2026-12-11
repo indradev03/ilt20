@@ -6,6 +6,7 @@ import { Panel } from './ui';
 import { useLabels } from '../lib/labels';
 import { validationRows, currentValidation } from '../lib/validation';
 import { C, axis, grid, tooltip, MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
+import { FeatureImportance, ModelSettings, Calibration } from './ModelDetails';
 
 // One metric per chart (never two y-scales); models in their fixed colour,
 // baselines as dashed grey outlines.
@@ -46,9 +47,11 @@ export default function Models() {
   const L = useLabels();
   const [data, setData] = useState(null);
   const [docs, setDocs] = useState(null);
+  const [details, setDetails] = useState(null);
 
   useEffect(() => {
     api('/models').then(setData).catch(() => setData({}));
+    api('/models/details').then(setDetails).catch(() => setDetails({ error: true }));
     api('/feature-docs').then(setDocs).catch(() => {});
   }, []);
 
@@ -59,12 +62,15 @@ export default function Models() {
     stroke: r.baseline ? BASELINE_COLOR : (MODEL_COLOR[r.key] || C.dim) }));
   const chart = rows.map(r => ({ model: r.model, baseline: r.baseline, MAE: r.mae, RMSE: r.rmse, R2: r.r2 }));
   const best = rows.find(r => !r.baseline);
+  const fmtD = v => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+  const testN = details?.test_rows || best?.n;
+  const source = `Seasons 1–4 test set · ${testN || '…'} innings${details?.test_from ? ` · ${fmtD(details.test_from)} – ${fmtD(details.test_to)}` : ''}`;
 
   return (
     <div>
       <h1>Models</h1>
       <p className="sub">Tested on the most recent 25% of matches, which the models never saw during training. Baselines (dashed outline) show what you get with no model at all — a model is only useful if it beats them.</p>
-      <Panel title="Held-out test results" kind="Bar charts · small multiples" png csv={() => chart} csvName="validation_test" style={{ marginBottom: 18 }}>
+      <Panel title="Held-out test results" kind="Bar charts · small multiples" source={source} png csv={() => chart} csvName="validation_test" style={{ marginBottom: 18 }}>
         <div className="grid c3">
           <MetricBars rows={rows} k="mae" title="Average miss (MAE, runs)" hint="lower is better" fmt={v => v.toFixed(2)} />
           <MetricBars rows={rows} k="rmse" title="Big misses weighted (RMSE, runs)" hint="lower is better" fmt={v => v.toFixed(2)} />
@@ -72,6 +78,14 @@ export default function Models() {
         </div>
         {best && <p className="note">Best on test: <b>{best.model}</b>, MAE {best.mae.toFixed(2)} runs on {best.n} innings. Bars start at zero, so the small gaps between models are shown at their true size.</p>}
       </Panel>
+      {details && !details.error && (<>
+        <FeatureImportance d={details} L={L} source={source} />
+        <div className="grid c2" style={{ marginBottom: 18 }}>
+          <ModelSettings d={details} L={L} source={source} />
+          <Calibration d={details} L={L} source={source} />
+        </div>
+      </>)}
+      {details?.error && <p className="muted" style={{ marginBottom: 18 }}>Feature importance, settings and calibration need the API endpoint /models/details (restart the backend after updating).</p>}
       <div className="grid c2">
         <Panel title="Saved model versions" kind="Table">
           <table className="data">
@@ -83,7 +97,7 @@ export default function Models() {
                   <td className="muted">{(r.trained_at || '').slice(0, 10)}</td>
                   <td className="muted">{(r.training_cutoff || '').slice(0, 10)}</td>
                   <td>{r.training_rows}</td>
-                  <td className="best">{r.best_model_label || r.best_model || '—'}</td>
+                  <td className="best">{r.best_model ? (L.model(r.best_model) !== r.best_model ? L.model(r.best_model) : (r.best_model_label || r.best_model)) : '—'}</td>
                 </tr>
               ))}
             </tbody>
