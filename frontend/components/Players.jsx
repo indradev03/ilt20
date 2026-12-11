@@ -2,7 +2,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ComposedChart, Bar, Scatter, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, Cell } from 'recharts';
 import { api } from '../lib/api';
-import { Panel, Stat, Spinner, BacktestBadge, ExpBadge, fmtDate, n1, pct } from './ui';
+import { Panel, Stat, Spinner, fmtDate } from './ui';
+import PlayerAccuracy from './PlayerAccuracy';
 import { team, TEAMS, TeamChip } from '../lib/teams';
 import { C, axis, grid, tooltip, legend } from '../lib/theme';
 
@@ -23,14 +24,6 @@ function Profile({ k, go }) {
   p.predicted_vs_actual.filter(x => x.model === 'Random Forest')
     .sort((a, b) => (a.is_backtest - b.is_backtest) || (a.experiment === 'expanding' ? -1 : 1))
     .forEach(x => { if (!(x.match_id in predBy)) predBy[x.match_id] = x; });
-  const baseBy = {};
-  p.predicted_vs_actual.filter(x => x.model === 'Player Average')
-    .sort((a, b) => a.is_backtest - b.is_backtest)
-    .forEach(x => { if (!(x.match_id in baseBy)) baseBy[x.match_id] = x; });
-  const pva = Object.values(predBy).map(x => ({
-    match_id: x.match_id, approach: x.experiment_label, is_backtest: x.is_backtest,
-    predicted: x.predicted, player_average: baseBy[x.match_id]?.predicted ?? null, actual: x.actual,
-  })).sort((a, b) => b.match_id.localeCompare(a.match_id));
   const seasons = [...new Set(p.innings.map(i => i.season))];
   const shade = s => ['#4E5DA8', '#6F7FCF', '#8E9DEB', '#B6C2FF', '#FFC72C'][Math.max(0, 4 - (seasons.length - 1 - seasons.indexOf(s)))];
   const form = p.innings.map((i, n) => ({
@@ -98,37 +91,19 @@ function Profile({ k, go }) {
         <p className="note">Bars get brighter with each season; the latest season is gold. Diamonds mark Season 5 predictions.</p>
       </Panel>
 
-      <div className="grid c2" style={{ marginTop: 18 }}>
-        <Panel title="Season by season" csv={() => p.seasons} csvName={`seasons_${p.player_key}`}>
-          <div className="tablewrap">
-            <table className="data">
-              <thead><tr><th>Season</th><th>Team</th><th className="n">Inns</th><th className="n">Runs</th><th className="n">Avg</th><th className="n">SR</th><th className="n">Best</th></tr></thead>
-              <tbody>{p.seasons.map(s => (
-                <tr key={s.season}><td>{s.season}</td><td><TeamChip name={s.team} abbr /></td><td className="n">{s.innings}</td>
-                  <td className="n best">{s.runs}</td><td className="n">{s.average ?? '—'}</td><td className="n">{s.strike_rate ?? '—'}</td><td className="n">{s.high}</td></tr>
-              ))}</tbody>
-            </table>
-          </div>
-        </Panel>
-        <Panel title="Predicted v actual" csv={() => p.predicted_vs_actual} csvName={`predicted_vs_actual_${p.player_key}`}>
-          <p className="note" style={{ marginTop: 0 }}>Random Forest prediction for each Season 5 match (Retrained Model where available), next to the player's own average.</p>
-          <div className="tablewrap">
-            <table className="data">
-              <thead><tr><th>Match</th><th>Source</th><th className="n">Predicted</th><th className="n">Player avg</th><th className="n">Scored</th><th className="n">Miss</th></tr></thead>
-              <tbody>
-                {pva.map(x => (
-                  <tr key={x.match_id}><td>{x.match_id}</td>
-                    <td>{x.is_backtest ? <BacktestBadge /> : <span className="pill pill-completed">Genuine</span>}</td>
-                    <td className="n best">{n1(x.predicted)}</td><td className="n muted">{n1(x.player_average)}</td>
-                    <td className="n good">{x.actual}</td>
-                    <td className="n">{n1(Math.abs(x.predicted - x.actual))}</td></tr>
-                ))}
-                {!pva.length && <tr><td colSpan={6} className="empty">No scored predictions yet.</td></tr>}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      </div>
+      <PlayerAccuracy k={p.player_key} />
+
+      <Panel title="Season by season" kind="Table" csv={() => p.seasons} csvName={`seasons_${p.player_key}`} style={{ marginTop: 18 }}>
+        <div className="tablewrap">
+          <table className="data">
+            <thead><tr><th>Season</th><th>Team</th><th className="n">Inns</th><th className="n">Runs</th><th className="n">Avg</th><th className="n">SR</th><th className="n">Best</th></tr></thead>
+            <tbody>{p.seasons.map(s => (
+              <tr key={s.season}><td>{s.season}</td><td><TeamChip name={s.team} abbr /></td><td className="n">{s.innings}</td>
+                <td className="n best">{s.runs}</td><td className="n">{s.average ?? '—'}</td><td className="n">{s.strike_rate ?? '—'}</td><td className="n">{s.high}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </Panel>
 
       <Panel title="Recent innings" csv={() => p.innings} csvName={`innings_${p.player_key}`} style={{ marginTop: 18 }}>
         <div className="tablewrap">
