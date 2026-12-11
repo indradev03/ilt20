@@ -67,7 +67,7 @@ export default function Overview({ go }) {
           </div>
           <div className="bug-meta">
             <span>Venue <b>{nm.venue}</b></span>
-            <span>{next.source === 'saved' ? 'Predictions saved for match day' : next.source === 'provisional' ? 'Provisional numbers; saved on match day' : 'No predictions yet'}</span>
+            <span>{next.source === 'saved' ? 'Prediction saved before the start' : next.source === 'provisional' ? 'Next match: provisional numbers, saved before the start' : 'No predictions yet'}</span>
           </div>
           <h2 style={{ fontSize: 22 }}>Highest predicted scorers</h2>
           <TopScorers pv={next} go={go} />

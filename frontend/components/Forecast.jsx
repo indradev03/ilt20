@@ -116,7 +116,7 @@ export default function Forecast({ f, match, go }) {
               The chances come from a {f.model_label || 'classifier'} trained only on ILT20 ball-by-ball history: recent form,
               career scoring, batting position, venue and opposition, using innings played before this match.</p>
             <p>T20 batting is volatile. Most innings end under 20, even for the best batters, so no number here is a guarantee.</p>
-            <p className="muted">{f.source === 'saved' ? 'Saved on match day and never edited.' : f.source === 'provisional' ? 'Provisional: recalculated from today’s data until the match-day forecast is saved.' : 'Back-test: replayed afterwards with data from before the match.'} Model: {f.version_label}.</p>
+            <p className="muted">{f.source === 'saved' ? 'Saved before the match, using every earlier completed match, and never edited.' : f.source === 'provisional' ? 'Provisional: this is the next match; recalculated from the latest data until the official forecast is saved.' : 'Back-test: replayed afterwards with data from before the match.'} Model: {f.version_label}.</p>
           </div>
         </Panel>
 

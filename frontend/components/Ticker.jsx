@@ -52,7 +52,7 @@ export default function Ticker({ go }) {
   if (!m) return null;
   const status = m.status === 'live' ? 'Live now'
     : pv?.source === 'saved' ? 'Predictions saved'
-      : pv ? 'Predictions made on match day' : '';
+      : pv ? 'Predicted after the previous match' : '';
   return (
     <div className="ticker">
       <div className="ticker-inner">

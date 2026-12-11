@@ -64,9 +64,11 @@ export default function Methodology() {
             </ul>
 
             <h3>When predictions are made</h3>
-            <p>Each match is predicted on match day: within {m.timing?.window_hours} hours of the start (UAE time), once every earlier
-              match has finished and been loaded, so the latest form and the newly retrained model are used. If data is late, the
-              match is still predicted {m.timing?.force_minutes} minutes before the start.</p>
+            <p>Predictions roll forward one match at a time. Only the next fixture is ever predicted, and only once every
+              earlier match has finished and its final scorecard has been loaded. When match N finishes, its runs are added to the
+              history, the retrained model is updated, and match N+1 is predicted using matches 1 to N. Nothing further ahead is
+              predicted. If a match's scorecard is not final before the next match starts, that next match gets no saved prediction and
+              is covered by the back-test instead. A match abandoned without a result stops blocking the queue {m.timing?.stale_hours} hours after its start.</p>
 
             <h3>Versions</h3>
             <ul>

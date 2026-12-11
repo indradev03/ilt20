@@ -199,8 +199,8 @@ export default function MatchCentre({ arg, go }) {
 
           {pv.source === 'provisional' && (
             <div className="notice warn">
-              These are <b>provisional</b> numbers from today's models and are not saved.
-              The official prediction is saved on match day ({pv.due_reason}).
+              This is the <b>next match</b>, so these are <b>provisional</b> numbers from the latest models
+              ({pv.due_reason}). They are not saved; the official prediction is saved by the next scheduled run, before the start.
             </div>
           )}
           {pv.is_backtest && (
@@ -210,7 +210,9 @@ export default function MatchCentre({ arg, go }) {
             </div>
           )}
           {pv.source === 'none' && !pv.forecast && (
-            <div className="empty">{m.team_a === 'TBC' ? 'Teams are not confirmed yet. Predictions appear once the line-up is known.' : 'No predictions for this match.'}</div>
+            <div className="empty">{m.team_a === 'TBC' ? 'Teams are not confirmed yet. Predictions appear once the line-up is known.' : m.status === 'scheduled' && pv.due_reason
+                ? `Predicted one match at a time: this match is predicted once every earlier match has finished (${pv.due_reason}).`
+                : 'No predictions for this match.'}</div>
           )}
 
           {(pv.forecast || pv.source !== 'none') && (
