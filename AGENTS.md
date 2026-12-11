@@ -43,6 +43,9 @@ ilt20/
                    explanations, player profiles, season leaderboard, CSV
                    exports (endpoints: /preview, /explain, /players/{k}/profile,
                    /players/{k}/accuracy (actual v predicted per match),
+                   /players/{k}/prediction (next innings + chances + per-model
+                   accuracy), /predictions/recent (side list: next + last
+                   match batters),
                    /leaderboard, /export/{name}.csv, /methodology)
   bands.py         score-band probabilities (under 20 / 20-49 / 50+) per
                    batter: Random Forest classifier vs league-average and
@@ -144,7 +147,8 @@ Mongo must be running (`mongod` service already installed on this machine).
   `include_backtest=true`.
 - **Dashboard** (`frontend/`): broadcast-style theme in `app/globals.css`
   (tokens on `:root`), team colours in `components/teams.js`, chart styling
-  in `components/theme.js`. Hash routes: `#match/<id>`, `#player/<KEY>`,
+  in `components/theme.js`. Hash routes: `#match/<id>`, `#player/<KEY>` (full profile: statistics
+  only), `#prediction/<KEY>` (prediction analysis, same player list),
   `#wagon/<KEY>`. Recharts animations are off so "Save image" never
   captures a half-drawn chart.
 - **Wagon wheel**: historical shot analysis only (S1-4 Kaggle coords
