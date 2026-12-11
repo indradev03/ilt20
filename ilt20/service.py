@@ -5,13 +5,12 @@ Run:  uvicorn ilt20.service:app --host 127.0.0.1 --port 8000
 import os
 
 import pandas as pd
-from pathlib import Path
 
 from bson import ObjectId
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import Response
 
 from . import labels as lbl
 from . import analysis
@@ -39,8 +38,10 @@ def require_key(x_api_key: str = Header(default="")):
 # Health / meta
 # ----------------------------------------------------------------------
 @app.get("/")
-def dashboard():
-    return FileResponse(Path(__file__).parent / "web" / "index.html")
+def root():
+    """API only; the dashboard is the Next.js app in frontend/."""
+    return {"service": "ilt20-predictor", "dashboard": "http://localhost:3000",
+            "docs": "/docs"}
 
 
 @app.get("/health")
@@ -122,35 +123,6 @@ def list_players(season: str = None, team: str = None, limit: int = 300):
     g["in_season5_squad"] = g["player_key"].isin(squad)
     g["team"] = [squad.get(k) or t for k, t in zip(g["player_key"], g["team"])]
     return _jsonable({"players": g.to_dict("records")})
-
-
-@app.get("/players/{player_key}/stats")
-def player_stats(player_key: str):
-    cards = history.get_all_cards()
-    p = cards[cards["player_key"] == player_key.upper()]
-    if p.empty:
-        raise HTTPException(404, "player not found")
-    p = p.sort_values("date")
-    total_runs = float(p["runs"].sum())
-    total_balls = float(p["balls_faced"].sum())
-    out = {
-        "player_key": player_key.upper(),
-        "display_name": p["display_name"].iloc[-1] if "display_name" in p else None,
-        "innings": int(len(p)),
-        "runs": total_runs,
-        "balls": total_balls,
-        "average": round(total_runs / len(p), 2),
-        "strike_rate": round(total_runs / total_balls * 100, 1) if total_balls else 0,
-        "fours": int(p["fours"].sum()),
-        "sixes": int(p["sixes"].sum()),
-        "best": float(p["runs"].max()),
-        "last5": p.tail(5)[["date", "match_id", "runs", "balls_faced",
-                            "batting_team", "bowling_team", "venue"]].to_dict("records"),
-        "by_season": p.groupby("season")["runs"].agg(["count", "sum"]).to_dict("index"),
-        "by_opposition": p.groupby("bowling_team")["runs"].agg(["count", "sum", "mean"]).to_dict("index"),
-        "by_venue": p.groupby("venue")["runs"].agg(["count", "sum", "mean"]).to_dict("index"),
-    }
-    return _jsonable(out)
 
 
 # ----------------------------------------------------------------------
@@ -275,18 +247,6 @@ def list_evaluations(match_id: str = None, player_key: str = None,
         d["_id"] = str(d["_id"])
         lbl.label_doc(d)
     return {"count": len(docs), "evaluations": docs}
-
-
-@app.get("/evaluations/summary")
-def evaluation_summary(season: str = None, player_key: str = None,
-                       match_id: str = None, model_name: str = None,
-                       experiment: str = None, model_version: str = None,
-                       include_backtest: bool = False):
-    filters = {k: v for k, v in {
-        "season": season, "player_key": player_key, "match_id": match_id,
-        "model_name": model_name, "experiment": experiment,
-        "model_version": model_version}.items() if v}
-    return _jsonable(evaluate.evaluation_summary(filters, include_backtest))
 
 
 # ----------------------------------------------------------------------

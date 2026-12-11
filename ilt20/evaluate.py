@@ -7,9 +7,7 @@ is written (immutable predictions are never modified).
 Also implements the expanding-window retrain trigger and experiment
 comparison metrics.
 """
-import numpy as np
 import pandas as pd
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from . import db, predict
 
@@ -154,71 +152,6 @@ def evaluate_all_completed():
             if res["evaluated"]:
                 out.append(res)
     return out
-
-
-def _metrics(df):
-    if df.empty:
-        return {"n": 0}
-    y = df["actual_runs"].astype(float)
-    p = df["predicted_runs"].astype(float)
-    return {
-        "n": int(len(df)),
-        "mae": float(mean_absolute_error(y, p)),
-        "rmse": float(float(np.sqrt(mean_squared_error(y, p)))),
-        "r2": float(r2_score(y, p)) if len(df) > 2 else None,
-        "mean_abs_error": float(df["abs_error"].mean()),
-        "mean_signed_error": float(df["signed_error"].mean()),
-    }
-
-
-def evaluation_summary(filters=None, include_backtest=False):
-    """Aggregate evaluation metrics with optional filters.
-
-    filters: dict with optional keys season, player_key, match_id, model_name,
-    experiment.
-    """
-    database = db.get_db()
-    q = {}
-    if filters:
-        for k in ("season", "player_key", "match_id", "model_name", "experiment",
-                  "model_version"):
-            if filters.get(k):
-                q[k] = filters[k]
-    if not include_backtest:
-        q["is_backtest"] = {"$ne": True}
-    df = pd.DataFrame(list(database.evaluations.find(q)))
-    if df.empty:
-        return {"overall": {"n": 0}, "by_model": {}, "by_experiment": {},
-                "by_player": [], "by_match": []}
-
-    overall = _metrics(df)
-    by_model = {k: _metrics(g) for k, g in df.groupby("model_name")}
-    by_exp = {k: _metrics(g) for k, g in df.groupby("experiment")}
-    by_version = {f"{e}|{v}|{m}": _metrics(g) for (e, v, m), g in
-                  df.groupby(["experiment", "model_version", "model_name"])}
-
-    by_player = []
-    for k, g in df.groupby("player_key"):
-        by_player.append({"player_key": k,
-                          "display_name": g["display_name"].iloc[0]
-                          if "display_name" in g else k,
-                          **_metrics(g)})
-    by_player.sort(key=lambda r: r.get("mae", 9e9))
-
-    by_match = []
-    for k, g in df.groupby("match_id"):
-        by_match.append({"match_id": k, **_metrics(g)})
-    by_match.sort(key=lambda r: r.get("match_id", ""))
-
-    return {
-        "overall": overall,
-        "by_model": by_model,
-        "by_experiment": by_exp,
-        "by_version": by_version,
-        "by_player": by_player,
-        "by_match": by_match,
-        "filters": q,
-    }
 
 
 def post_match_pipeline(match_id):
