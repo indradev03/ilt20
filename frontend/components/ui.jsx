@@ -14,27 +14,95 @@ export function downloadCSV(rows, name) {
   save(new Blob([csv], { type: 'text/csv' }), `${name}.csv`);
 }
 
-export function downloadPNG(container, name) {
-  const svg = container?.querySelector('svg.recharts-surface') || container?.querySelector('svg');
-  const canvasEl = !svg && container?.querySelector('canvas');
-  if (canvasEl) { canvasEl.toBlob(b => b && save(b, `${name}.png`)); return; }
-  if (!svg) return;
+// Whole-panel PNG: title, chart-type tag, every chart, legends, notes and
+// tables - everything except the buttons. No library: backgrounds/borders,
+// each <svg>/<canvas> and each word of text are painted at their on-screen
+// position onto a 2x canvas.
+const SKIP = el => el.closest?.('.actions, button, select, input, [data-export="skip"]');
+
+function svgImage(svg) {
   const { width, height } = svg.getBoundingClientRect();
   const clone = svg.cloneNode(true);
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', width); clone.setAttribute('height', height);
-  const data = new XMLSerializer().serializeToString(clone);
-  const img = new Image();
+  const font = getComputedStyle(svg).fontFamily;
+  clone.setAttribute('style', `${clone.getAttribute('style') || ''};font-family:${font}`.replace(/var\([^)]*\)/g, font));
+  const data = new XMLSerializer().serializeToString(clone).replace(/var\(--body\)/g, font);
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => res(img); img.onerror = () => res(null);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  });
+}
+
+export async function downloadPNG(container, name) {
+  if (!container) return;
+  const box = container.getBoundingClientRect();
   const scale = 2;
-  img.onload = () => {
-    const cv = document.createElement('canvas');
-    cv.width = width * scale; cv.height = height * scale;
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#15215A'; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
-    cv.toBlob(b => b && save(b, `${name}.png`));
-  };
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(box.width * scale); cv.height = Math.ceil(box.height * scale);
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  const rel = r => ({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height });
+  const visible = c => c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c);
+
+  // 1. backgrounds and borders (panel, title plate, tags, table cells, bars)
+  const els = [container, ...container.querySelectorAll('*')].filter(el => !SKIP(el) && !el.closest('svg'));
+  for (const el of els) {
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const r = rel(el.getBoundingClientRect());
+    if (!r.w || !r.h) continue;
+    if (visible(cs.backgroundColor)) { ctx.fillStyle = cs.backgroundColor; ctx.fillRect(r.x, r.y, r.w, r.h); }
+    const bw = parseFloat(cs.borderTopWidth);
+    if (bw > 0 && visible(cs.borderTopColor) && cs.borderTopStyle !== 'none') {
+      ctx.save(); ctx.strokeStyle = cs.borderTopColor; ctx.lineWidth = bw;
+      if (cs.borderTopStyle === 'dashed') ctx.setLineDash([4, 3]);
+      ctx.strokeRect(r.x + bw / 2, r.y + bw / 2, r.w - bw, r.h - bw); ctx.restore();
+    }
+    if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) {
+      const ow = parseFloat(cs.outlineWidth), off = parseFloat(cs.outlineOffset) || 0;
+      ctx.save(); ctx.strokeStyle = cs.outlineColor; ctx.lineWidth = ow;
+      ctx.strokeRect(r.x - off - ow / 2, r.y - off - ow / 2, r.w + 2 * (off + ow / 2), r.h + 2 * (off + ow / 2)); ctx.restore();
+    }
+  }
+  // 2. charts: every svg (outermost only) and canvas, at its position
+  const svgs = [...container.querySelectorAll('svg')].filter(s => !SKIP(s) && !s.parentElement.closest('svg'));
+  const imgs = await Promise.all(svgs.map(svgImage));
+  svgs.forEach((s, i) => { if (imgs[i]) { const r = rel(s.getBoundingClientRect()); ctx.drawImage(imgs[i], r.x, r.y, r.w, r.h); } });
+  container.querySelectorAll('canvas').forEach(c => { if (!SKIP(c)) { const r = rel(c.getBoundingClientRect()); ctx.drawImage(c, r.x, r.y, r.w, r.h); } });
+  // 3. text, word by word, in its own font and colour
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  ctx.textBaseline = 'alphabetic';
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!el || SKIP(el) || el.closest('svg') || !n.textContent.trim()) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const txt = cs.textTransform === 'uppercase' ? n.textContent.toUpperCase() : n.textContent;
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    ctx.fillStyle = cs.color;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
+    const re = /\S+/g;
+    for (let m = re.exec(n.textContent); m; m = re.exec(n.textContent)) {
+      range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+      const fs = parseFloat(cs.fontSize);
+      if (range.getClientRects().length > 1) {
+        // the word wraps across lines (e.g. at a dash): place each character
+        for (let k = 0; k < m[0].length; k++) {
+          range.setStart(n, m.index + k); range.setEnd(n, m.index + k + 1);
+          const rc = rel(range.getBoundingClientRect());
+          if (rc.w) ctx.fillText(txt[m.index + k], rc.x, rc.y + (rc.h + fs * 0.72) / 2);
+        }
+        continue;
+      }
+      const r = rel(range.getBoundingClientRect());
+      if (!r.w) continue;
+      ctx.fillText(txt.substr(m.index, m[0].length), r.x, r.y + (r.h + fs * 0.72) / 2);
+    }
+  }
+  cv.toBlob(b => b && save(b, `${name}.png`));
 }
 
 function save(blob, filename) {
@@ -47,18 +115,19 @@ function save(blob, filename) {
 // ---------- building blocks ----------
 // kind: the chart type ("Dot plot", "Forest plot", ...), shown beside the
 // title so every saved image names its graph type.
-export function Panel({ title, kind, children, style, csv, csvName, png, actions, className = '' }) {
+export function Panel({ title, kind, source, children, style, csv, csvName, png, actions, className = '' }) {
   const ref = useRef(null);
   const file = (csvName || title || 'ilt20').toString().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const hasHead = title || kind || csv || png || actions;
+  const hasHead = title || kind || source || csv || png || actions;
   return (
     <section className={`panel ${className}`} style={style} ref={ref}>
       {hasHead && (
         <div className="panel-head">
-          {title || kind ? (
+          {title || kind || source ? (
             <div className="panel-title">
               {title && <h3>{title}</h3>}
               {kind && <span className="chart-kind">{kind}</span>}
+              {source && <span className="chart-kind data-src">Data: {source}</span>}
             </div>
           ) : <span />}
           <div className="actions">
