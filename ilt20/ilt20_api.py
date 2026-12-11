@@ -1,10 +1,8 @@
 """HTTP client for the ILT20 official data feeds.
 
 Feeds verified on 2026-12-02:
-  * CompetitionOverall.json                       - season -> compId map
   * Comp/{compId}/fixtures.json                   - fixtures, live scores, results
   * Comp/{compId}/CompSquad.json                  - squad lists per team
-  * mi-emirates/feeds/scorecard/{matchId}/*.json  - per-match scorecard feeds
   * c21-match-data/limited/{compId}/{matchId}.json.gz - unified match data
 
 Notes:
@@ -90,10 +88,6 @@ def get_json(url, params=None, gz=False):
 # ----------------------------------------------------------------------
 # Feed wrappers
 # ----------------------------------------------------------------------
-def competition_overall():
-    return get_json(config.ILT20_COMPETITION_API) or []
-
-
 def fixtures(comp_id=config.SEASON5_COMP_ID):
     return get_json(config.ILT20_COMP_API.format(comp_id=comp_id)) or []
 
@@ -107,10 +101,3 @@ def match_data(comp_id, match_id):
     """Unified per-match feed (innings cards + ball-by-ball + wagon coords)."""
     url = config.ILT20_MATCH_DATA_API.format(comp_id=comp_id, match_id=match_id)
     return get_json(url, gz=True)
-
-
-def scorecard_feed(match_id, filename):
-    """Legacy scorecard file: scoreboard/fullscorecard/commentary_1/
-    commentary_2/wagonwheel/MatchInfoPartnership."""
-    url = config.ILT20_SCORECARD_API.format(match_id=match_id, file=filename)
-    return get_json(url)

@@ -8,7 +8,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 HIST_BALLS_CSV = DATA_DIR / "raw" / "ilt20_season1-4_ball_by_ball.csv"
 HIST_MATCHES_CSV = DATA_DIR / "raw" / "ilt20_season1-4_matches.csv"
-CRICSHEET_DIR = DATA_DIR / "cricsheet"
 ARTIFACT_DIR = BASE_DIR / "artifacts"
 MODEL_DIR = ARTIFACT_DIR / "models"
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -24,9 +23,6 @@ ILT20_SQUAD_API = f"{ILT20_FEED_BASE}/ILT20/feeds/Comp/{{comp_id}}/CompSquad.jso
 ILT20_MATCH_DATA_API = (
     "https://d335mv6ndy2xyt.cloudfront.net/c21-match-data/limited/{comp_id}/{match_id}.json.gz"
 )
-# Legacy per-match scorecard folder (scoreboard/fullscorecard/commentary/wagonwheel)
-ILT20_SCORECARD_API = f"{ILT20_FEED_BASE}/mi-emirates/feeds/scorecard/{{match_id}}/{{file}}.json"
-ILT20_COMPETITION_API = f"{ILT20_FEED_BASE}/ILT20/feeds/CompetitionOverall.json"
 
 # Season 5 (2026/27) competition id on the ILT20 feeds.
 SEASON5_COMP_ID = "3472"

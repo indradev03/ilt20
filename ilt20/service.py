@@ -79,16 +79,6 @@ def list_matches(season: str = config.SEASON5_LABEL,
     return {"count": len(docs), "matches": docs}
 
 
-@app.get("/matches/{match_id}")
-def match_detail(match_id: str):
-    database = db.get_db()
-    m = database.matches.find_one({"source_match_id": str(match_id)})
-    if not m:
-        raise HTTPException(404, "match not found")
-    m["_id"] = str(m["_id"])
-    return m
-
-
 # ----------------------------------------------------------------------
 # Players / historical stats
 # ----------------------------------------------------------------------
@@ -301,11 +291,6 @@ def player_accuracy(player_key: str,
     """Actual v predicted runs, match by match, from stored predictions and
     evaluations (never recomputed)."""
     return _jsonable(analysis.player_accuracy(player_key.upper(), model, experiment))
-
-
-@app.get("/leaderboard")
-def season_leaderboard(include_backtest: bool = True, pipeline: str = None):
-    return _jsonable(analysis.leaderboard(include_backtest, pipeline))
 
 
 @app.get("/bands/summary")
