@@ -117,11 +117,19 @@ Mongo must be running (`mongod` service already installed on this machine).
   `models_s1_4_prod_v2.pkl` / `models_s5_exp_v2_NN.pkl`; v1 artifacts and
   predictions are kept untouched. `scripts/rebuild_v2.py` reproduces the
   data migration (backups in `data/backups/`, git-ignored).
-- **Match-day predictions**: `predict.due_for_prediction` predicts a
-  fixture within `PREDICT_WINDOW_HOURS` (12h, UAE time) once all earlier
-  S5 matches are ingested, or regardless in the final 60 min. Each
-  (match, experiment, model_version) is predicted once. A `player_avg`
-  baseline (experiment `baseline`) is stored alongside for comparison.
+- **Sequential (rolling) predictions**: `predict.due_for_prediction` makes
+  only the NEXT fixture due, once every earlier S5 fixture is completed with
+  its final scorecard ingested (`data_final`). Completing match N (post-match
+  job: evaluate -> retrain expanding -> `predict_all_scheduled`) predicts
+  N+1 from matches 1..N. No deadline override: if N is not final before
+  N+1 starts, N+1 is left to the back-test. Fixtures never completed
+  `SEQUENCE_STALE_HOURS` (12h) after start stop blocking. Dashboard
+  provisional numbers are shown for the next fixture only. Each (match,
+  experiment, model_version) is predicted once. A `player_avg` baseline
+  (experiment `baseline`) is stored alongside for comparison.
+- **Final data only**: `ingest_match` sets `data_ingested`/`data_final` only
+  when the feed's `State` is `Completed`; live snapshots are re-fetched.
+  `history.get_all_cards` includes S5 cards only from final matches.
 - **Back-test**: `analysis.backtest_season()` replays completed S5 matches
   that had no genuine pre-match prediction (features/models/squads only
   from before each match). Docs carry `is_backtest: True` and a
