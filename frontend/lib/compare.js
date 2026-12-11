@@ -84,6 +84,9 @@ export function improvement(model, base, keys, reps = 2000) {
   const ms = [...byMatch.values()];
   const pct = (am, ab) => (ab ? (ab - am) / ab * 100 : 0);
   const tot = ms.reduce((t, m) => [t[0] + m[0], t[1] + m[1]], [0, 0]);
+  // match-level bootstrap: with one match every resample is that match, so
+  // there is no interval to report (it would collapse onto the estimate)
+  if (ms.length < 2) return { pct: pct(tot[0], tot[1]), lo: null, hi: null, pBetter: null, matches: ms.length };
   const r = rng(20261210);
   const sims = [];
   for (let b = 0; b < reps; b++) {
@@ -98,7 +101,7 @@ export function improvement(model, base, keys, reps = 2000) {
   const q = f => sims[Math.min(sims.length - 1, Math.floor(f * sims.length))];
   const est = pct(tot[0], tot[1]);
   return { pct: est, lo: q(0.025), hi: q(0.975),
-    pBetter: sims.filter(v => v > 0).length / sims.length };
+    pBetter: sims.filter(v => v > 0).length / sims.length, matches: ms.length };
 }
 
 // Running MAE after each match, in match-date order.

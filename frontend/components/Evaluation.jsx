@@ -19,6 +19,9 @@ const HEADLINE = seriesKey('expanding', 'random_forest');
 const f1 = v => (v == null ? '—' : v.toFixed(1));
 const f2 = v => (v == null ? '—' : v.toFixed(2));
 const sgn = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+// interval text; none with a single match (match-level bootstrap needs 2+)
+const ci = imp => (imp.lo == null ? 'no interval yet: only 1 match' : `${sgn(imp.lo)} to ${sgn(imp.hi)}`);
+const chance = imp => (imp.pBetter == null ? '—' : `${Math.round(imp.pBetter * 100)}%`);
 
 function Seg({ value, options, onChange, label }) {
   return (
@@ -112,10 +115,10 @@ export default function Evaluation() {
 
   const maeTicks = Array.from({ length: Math.round((hi - lo) * 2) + 1 }, (_, i) => lo + i * 0.5);
   const forest = modelRows.filter(r => r.imp).map(r => ({ ...r, x: r.imp.pct,
-    err: [r.imp.pct - r.imp.lo, r.imp.hi - r.imp.pct],
+    err: r.imp.lo == null ? [0, 0] : [r.imp.pct - r.imp.lo, r.imp.hi - r.imp.pct],
     y: MODEL_ORDER.indexOf(r.model) + (r.exp === 'static' ? -0.18 : 0.18) }));
-  const fLo = forest.length ? Math.floor((Math.min(0, ...forest.map(r => r.imp.lo)) - 0.5) / 2) * 2 : -10;
-  const fHi = forest.length ? Math.ceil((Math.max(0, ...forest.map(r => r.imp.hi)) + 0.5) / 2) * 2 : 10;
+  const fLo = forest.length ? Math.floor((Math.min(0, ...forest.map(r => r.imp.lo ?? r.imp.pct)) - 0.5) / 2) * 2 : -10;
+  const fHi = forest.length ? Math.ceil((Math.max(0, ...forest.map(r => r.imp.hi ?? r.imp.pct)) + 0.5) / 2) * 2 : 10;
   const fTicks = Array.from({ length: (fHi - fLo) / 2 + 1 }, (_, i) => fLo + i * 2);
 
   const lineKeys = [...MODEL_ORDER.map(m => seriesKey(lineExp, m)), BASE_KEY];
@@ -134,8 +137,8 @@ export default function Evaluation() {
 
   const csvRows = () => table.map(r => ({ model: r.name, approach: r.expName, innings: r.n,
     mae: f2(r.mae), rmse: f2(r.rmse), r2: r.r2?.toFixed(3), within_10_runs: (r.within10 * 100).toFixed(1),
-    vs_player_avg_pct: r.imp ? r.imp.pct.toFixed(2) : '', ci95_low: r.imp ? r.imp.lo.toFixed(2) : '',
-    ci95_high: r.imp ? r.imp.hi.toFixed(2) : '', chance_better: r.imp ? r.imp.pBetter.toFixed(3) : '' }));
+    vs_player_avg_pct: r.imp ? r.imp.pct.toFixed(2) : '', ci95_low: r.imp?.lo != null ? r.imp.lo.toFixed(2) : '',
+    ci95_high: r.imp?.hi != null ? r.imp.hi.toFixed(2) : '', chance_better: r.imp?.pBetter != null ? r.imp.pBetter.toFixed(3) : '' }));
 
   return (
     <div>
@@ -145,7 +148,7 @@ export default function Evaluation() {
         <Seg label="Which predictions" value={scope} onChange={setScope}
           options={[['genuine', 'Genuine pre-match'], ...(hasBacktest ? [['backtest', 'Back-test replay']] : [])]} />
         <span className="muted" style={{ fontSize: 13 }}>
-          {pair.keys.length} innings · {pair.matches.length} matches
+          {pair.keys.length} innings · {pair.matches.length} {pair.matches.length === 1 ? 'match' : 'matches'}
           {scope === 'backtest' ? ' · replayed with only pre-match data, never mixed with genuine predictions' : ''}
           {basePartial ? ` · player average stored for ${pair.baseKeys.length} of them, so comparisons with it use those` : ''}
         </span>
@@ -155,7 +158,7 @@ export default function Evaluation() {
         <StatCard label="Innings compared" value={pair.keys.length} sub="every model scored on these" />
         <StatCard label={best ? `Best: ${best.name}, ${best.expName}` : 'Best model'} value={best ? f2(best.mae) : '—'} sub="average miss (MAE, runs)" />
         <StatCard label="Player average (no model)" value={baseM ? f2(baseM.mae) : '—'} sub={baseM ? 'MAE, runs' : 'not stored for these predictions'} />
-        <StatCard label="Best model vs player average" value={best?.imp ? sgn(best.imp.pct) : '—'} sub={best?.imp ? `95% interval ${sgn(best.imp.lo)} to ${sgn(best.imp.hi)}` : 'needs the baseline'} />
+        <StatCard label="Best model vs player average" value={best?.imp ? sgn(best.imp.pct) : '—'} sub={best?.imp ? (best.imp.lo == null ? `${pair.matches.length} match only, too few for an interval` : `95% interval ${ci(best.imp)}`) : 'needs the baseline'} />
       </div>
 
       <div className="grid c2" style={{ marginBottom: 16 }}>
@@ -188,7 +191,7 @@ export default function Evaluation() {
                 <YAxis type="number" dataKey="y" domain={[-0.6, 2.6]} ticks={rowsTicks} tickFormatter={tickName}
                   reversed allowDataOverflow interval={0} {...axis} width={118} />
                 <Tooltip cursor={false} content={<Tip rows={p => [['vs player average', sgn(p.imp.pct)],
-                  ['95% interval', `${sgn(p.imp.lo)} to ${sgn(p.imp.hi)}`], ['Chance it is better', `${Math.round(p.imp.pBetter * 100)}%`]]} />} />
+                  ['95% interval', ci(p.imp)], ['Chance it is better', chance(p.imp)]]} />} />
                 <ReferenceLine x={0} stroke={BASELINE_COLOR} strokeWidth={2} strokeDasharray="5 4"
                   label={{ value: 'Same as player average', position: 'top', fill: C.dim, fontSize: 12 }} />
                 <Scatter isAnimationActive={false} data={forest} shape={<ModelDot />}>
@@ -210,6 +213,13 @@ export default function Evaluation() {
         actions={<Seg label="Approach" value={lineExp} onChange={setLineExp}
           options={EXPERIMENTS.map(e => [e, L.experiment(e)])} />}>
         <p className="note" style={{ marginTop: 0 }}>Running MAE after each match. Early values swing a lot because few innings have been scored; watch where the lines settle.</p>
+        {running.length < 2 ? (
+          <p className="muted" style={{ padding: '40px 0', textAlign: 'center' }}>
+            Only {running.length === 1 ? 'one match has' : 'no match has'} been scored in this view, so there is no trend to draw yet.
+            The line starts once a second match is scored.
+            {hasBacktest && scope !== 'backtest' && <> Switch to <button className="btn" style={{ marginLeft: 6 }} onClick={() => setScope('backtest')}>Back-test replay</button> to see the whole season.</>}
+          </p>
+        ) : (
         <div className="chart-box" style={{ height: 300 }}><ResponsiveContainer>
           <LineChart data={running} margin={{ top: 4, right: 16, bottom: 8, left: 0 }}>
             <CartesianGrid {...grid} />
@@ -229,6 +239,7 @@ export default function Evaluation() {
             })}
           </LineChart>
         </ResponsiveContainer></div>
+        )}
       </Panel>
 
       <Panel title="Full comparison" kind="Table" csv={csvRows} csvName={`model_comparison_${scope}`} style={{ marginBottom: 16 }}>
@@ -249,8 +260,8 @@ export default function Evaluation() {
                   <td>{f2(r.rmse)}</td>
                   <td>{r.r2 != null ? r.r2.toFixed(3) : '—'}</td>
                   <td>{(r.within10 * 100).toFixed(0)}%</td>
-                  <td>{r.imp ? <>{sgn(r.imp.pct)} <span className="muted">({sgn(r.imp.lo)} to {sgn(r.imp.hi)})</span></> : '—'}</td>
-                  <td>{r.imp ? `${Math.round(r.imp.pBetter * 100)}%` : '—'}</td>
+                  <td>{r.imp ? <>{sgn(r.imp.pct)} <span className="muted">({ci(r.imp)})</span></> : '—'}</td>
+                  <td>{r.imp ? chance(r.imp) : '—'}</td>
                 </tr>
               ))}
               {!table.length && <tr><td colSpan={9} className="muted">No evaluations yet — they appear automatically after each match completes.</td></tr>}

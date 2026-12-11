@@ -168,7 +168,7 @@ export default function AccuracyPct({ pair, L, scope, matches = { order: [], inf
                         <b style={{ minWidth: 48 }}>{x.acc?.toFixed(1)}%</b>
                       </div>
                     </td>
-                    <td className="muted">{x.lo == null ? '—' : `${Math.round(x.lo)}% – ${Math.round(x.hi)}%`} <span style={{ fontSize: 12 }}>({x.matches} matches)</span></td>
+                    <td className="muted">{x.lo == null ? '—' : `${Math.round(x.lo)}% – ${Math.round(x.hi)}%`} <span style={{ fontSize: 12 }}>({x.matches} {x.matches === 1 ? 'match' : 'matches'})</span></td>
                     <td><span style={{ color: pf.color, background: pf.bg, padding: '2px 8px', fontSize: 12.5, fontWeight: 600, whiteSpace: 'nowrap' }}>
                       {pf.icon && <span aria-hidden style={{ marginRight: 5 }}>{pf.icon}</span>}{x.perf[1]}</span></td>
                   </tr>

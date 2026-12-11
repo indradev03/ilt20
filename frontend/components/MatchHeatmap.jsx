@@ -71,7 +71,8 @@ export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
   const tOf = v => { const t = (v - dom[0]) / (dom[1] - dom[0] || 1); return Math.max(0, Math.min(1, metric === 'mae' ? 1 - t : t)); };
   const fmt = v => (metric === 'mae' ? v.toFixed(1) : `${Math.round(v)}`);
   const unit = metric === 'mae' ? ' runs' : '%';
-  const W = LABEL_W + ids.length * CELL_W + SUM_W * 2 + 8;
+  // never narrower than the colour key under the grid (it spans 440px)
+  const W = Math.max(LABEL_W + ids.length * CELL_W + SUM_W * 2 + 8, LABEL_W + 450);
   const H = HEAD_H + grid.length * CELL_H + 70;
   const info = id => matches.info[id] || {};
   const nameOf = r => (r.baseline ? `${L.model('player_avg')} (no model)` : `${L.model(r.model)}, ${r.exp === 'static' ? 'Fixed' : 'Retrained'}`);
@@ -159,10 +160,16 @@ export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
         </svg>
       </div>
       <p className="note" style={{ minHeight: 20 }}>{hv || 'Hover a cell for the match and the exact numbers.'}</p>
-      {head && (
+      {head && ids.length < 2 && (
+        <p className="note" style={{ marginTop: 4 }}>
+          Only one match is scored in this view, so there is nothing to compare across matches yet: this shows that single match.
+          {scope !== 'backtest' && ' Back-test replay covers the whole season.'}
+        </p>
+      )}
+      {head && ids.length >= 2 && (
         <p className="note" style={{ marginTop: 4 }}>
           <b>Reading it:</b> across matches, {nameOf(head)} ranged from <b>{fmt(head.lo)}{unit}</b> to <b>{fmt(head.hi)}{unit}</b>,
-          but within the same match the {grid.filter(g => !g.baseline).length} model versions differed by only <b>{fmt(spreadWithin)}{metric === 'mae' ? ' runs' : ' points'}</b> on average.
+          but within the same match the {grid.filter(g => !g.baseline).length} model versions differed by <b>{fmt(spreadWithin)}{metric === 'mae' ? ' runs' : ' points'}</b> on average.
           No model version was best in more than <b>{maxWins} of {ids.length}</b> matches.
           {(head.hi - head.lo) > 2 * spreadWithin
             ? ' The match, not the model, drives most of the difference in accuracy.'
