@@ -238,6 +238,10 @@ def generate_predictions(match_id: str, dry_run: bool = False):
         raise HTTPException(404, "match not found")
     if m.get("status") != "scheduled":
         raise HTTPException(400, f"match status is {m.get('status')}")
+    season = list(database.matches.find({"season": config.SEASON5_LABEL}))
+    due, why = predict.due_for_prediction(m, season)
+    if not due:   # rolling system: only the next fixture can be predicted
+        raise HTTPException(409, f"not the next match to predict: {why}")
     return predict.predict_all_scheduled(dry_run=dry_run)
 
 
@@ -358,8 +362,8 @@ def methodology():
                        "metrics": reg.get("metrics"), "baselines": reg.get("baselines"),
                        "rows": reg.get("training_rows")},
         "labels": lbl.all_labels(),
-        "timing": {"window_hours": config.PREDICT_WINDOW_HOURS,
-                   "force_minutes": config.PREDICT_FORCE_MINUTES,
+        "timing": {"rule": "sequential",
+                   "stale_hours": config.SEQUENCE_STALE_HOURS,
                    "timezone": config.MATCH_TZ},
     })
 

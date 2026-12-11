@@ -234,8 +234,10 @@ def preview(match_id):
         older = sorted({lbl.version_label(x["model_version"]) for x in all_docs
                         if x not in cur and x["experiment"] != "baseline"})
         docs = cur
-    if not docs and m.get("status") == "scheduled" and "TBC" not in (m["team_a"], m["team_b"]):
-        # provisional: what the models say today; NOT stored
+    if not docs and due:
+        # next match, official prediction not saved yet: what the models
+        # say now (matches 1..N), NOT stored. Later fixtures get nothing:
+        # the rolling system never predicts beyond the next match.
         art = predict._expanding_artifact()
         docs = predict.build_match_predictions(
             m, art, predict._feature_builder(), "expanding", with_baseline=True)
@@ -274,8 +276,6 @@ def preview(match_id):
                                         "date", "status", "match_no", "match_number")},
         "source": source,
         "is_backtest": any(x.get("is_backtest") for x in docs),
-        "prediction_window_opens": (start - pd.Timedelta(hours=config.PREDICT_WINDOW_HOURS))
-        if start is not None else None,
         "due_now": due, "due_reason": reason,
         "older_saved_versions": older,
         "versions": [{"experiment": e, "code": v, "label": lbl.version_label(v)}
@@ -283,11 +283,12 @@ def preview(match_id):
         "teams": [{"team": t, "players": teams.get(t, [])}
                   for t in (m["team_a"], m["team_b"])],
         "headline_model": "Random Forest (Retrained Model)",
-        "forecast": band_forecast(m, {p["player_key"]: p for t in teams.values() for p in t}),
+        "forecast": band_forecast(m, {p["player_key"]: p for t in teams.values() for p in t},
+                                  is_next=due),
     }
 
 
-def band_forecast(m, runs_by_player=None):
+def band_forecast(m, runs_by_player=None, is_next=None):
     """Score-band probabilities for the match preview.
 
     Saved forecasts (genuine before back-test, newest version) if any;
@@ -304,6 +305,10 @@ def band_forecast(m, runs_by_player=None):
         docs = [x for x in saved if x["model_version"] == best["model_version"]]
         source = "backtest" if best.get("is_backtest") else "saved"
     elif m.get("status") == "scheduled":
+        if is_next is None:
+            is_next = predict.due_for_prediction(m, _season_matches())[0]
+        if not is_next:   # rolling system: only the next fixture
+            return None
         art = bands.current_artifact()
         cards = history.get_all_cards()
         cards["date"] = pd.to_datetime(cards["date"])

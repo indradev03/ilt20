@@ -48,12 +48,15 @@ MATCH_SYNC_MINUTES = int(os.environ.get("MATCH_SYNC_MINUTES", "10"))
 # --- Pre-match prediction timing ---
 # Fixture times in the matches collection are UAE local time.
 MATCH_TZ = "Asia/Dubai"
-# A match is predicted on match day: once it starts within this window AND
-# every earlier Season-5 match is completed + ingested (so the latest form
-# and expanding model are used). Inside the final PREDICT_FORCE_MINUTES it
-# is predicted regardless, so a late feed never costs a prediction.
-PREDICT_WINDOW_HOURS = float(os.environ.get("PREDICT_WINDOW_HOURS", "12"))
-PREDICT_FORCE_MINUTES = float(os.environ.get("PREDICT_FORCE_MINUTES", "60"))
+# Sequential (rolling) prediction: only the NEXT fixture is ever predicted,
+# and only once every earlier Season-5 fixture has its final scorecard
+# ingested. Completing match N therefore triggers the prediction for
+# match N+1 using matches 1..N; nothing further ahead is predicted. There
+# is no deadline override: if match N is not final before N+1 starts,
+# N+1 gets no genuine prediction (the back-test covers it afterwards).
+# An earlier fixture still not completed SEQUENCE_STALE_HOURS after its
+# start (abandoned / no result / no feed) stops blocking the sequence.
+SEQUENCE_STALE_HOURS = float(os.environ.get("SEQUENCE_STALE_HOURS", "12"))
 
 # --- Models ---
 # Feature/data pipeline version. v1 = original (2026-12-02); v2 = audit

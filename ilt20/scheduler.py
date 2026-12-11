@@ -2,11 +2,12 @@
 
 Jobs (all idempotent, all safe to run repeatedly):
   * sync_all        - fixtures + squads + match data for live/completed
-  * predict_all     - match-day predictions (see predict.due_for_prediction):
-                      within PREDICT_WINDOW_HOURS of start, after earlier
-                      matches are ingested and the expanding model retrained
-  * post_match      - for each newly completed match: ingest -> evaluate
-                      -> expanding-window retrain
+  * predict_all     - rolling prediction of the NEXT fixture only (see
+                      predict.due_for_prediction): once every earlier
+                      match has its final scorecard ingested
+  * post_match      - for each newly completed match: evaluate ->
+                      expanding-window retrain -> predict the next fixture
+                      (so completing match N triggers match N+1)
 """
 import logging
 
@@ -44,6 +45,9 @@ def _job_post_match():
         retrain = predict.retrain_expanding()
         if retrain.get("status") == "trained":
             log.info("expanding retrain: %s", retrain)
+        nxt = predict.predict_all_scheduled()
+        if nxt:
+            log.info("next-match predictions: %s", nxt)
     except Exception:
         log.exception("post_match pipeline failed")
 

@@ -175,13 +175,32 @@ def _now_local():
     return pd.Timestamp.now(tz=config.MATCH_TZ).tz_localize(None)
 
 
-def due_for_prediction(match, season_matches, now=None):
-    """(due, reason) - is it match day for this fixture?
+def _finished(o):
+    """Final scorecard ingested: the match can feed the next prediction."""
+    return o.get("status") == "completed" and bool(o.get("data_final"))
 
-    Due when it starts within PREDICT_WINDOW_HOURS and every earlier
-    Season-5 match is completed + ingested, so features and the expanding
-    model reflect all results so far. Within the last
-    PREDICT_FORCE_MINUTES it is due regardless (never miss a match).
+
+def _blocking(o, now):
+    """An earlier fixture that must finish before the next is predicted.
+    Abandoned / no-result fixtures (never completed, start long past) stop
+    blocking after SEQUENCE_STALE_HOURS so the sequence cannot stall."""
+    if _finished(o):
+        return False
+    start = pd.Timestamp(o["date"])
+    return start + pd.Timedelta(hours=config.SEQUENCE_STALE_HOURS) > now
+
+
+def _label(o):
+    return f"match {o.get('match_no') or o['source_match_id']}"
+
+
+def due_for_prediction(match, season_matches, now=None):
+    """(due, reason) - rolling, match-by-match prediction.
+
+    Due only for the NEXT fixture: every earlier Season-5 fixture has its
+    final scorecard ingested, so features and the expanding model use all
+    matches 1..N and nothing else. Completing match N makes N+1 due at
+    once; later fixtures wait their turn. No deadline override.
     """
     now = now or _now_local()
     start = match.get("date")
@@ -190,34 +209,43 @@ def due_for_prediction(match, season_matches, now=None):
     start = pd.Timestamp(start)
     if match.get("status") != "scheduled" or start <= now:
         return False, "not upcoming"
+    earlier = sorted((o for o in season_matches
+                      if o.get("date") is not None and pd.Timestamp(o["date"]) < start
+                      and o["source_match_id"] != match["source_match_id"]),
+                     key=lambda o: pd.Timestamp(o["date"]))
+    pending = [o for o in earlier if _blocking(o, now)]
+    if pending:
+        first = pending[0]
+        if first.get("status") == "scheduled" and pd.Timestamp(first["date"]) > now:
+            return False, f"waiting for {_label(first)} to be played first"
+        return False, f"waiting for the final scorecard of {_label(first)}"
     if "TBC" in (str(match.get("team_a")), str(match.get("team_b"))):
         return False, "teams TBC"
-    mins = (start - now).total_seconds() / 60
-    if mins > config.PREDICT_WINDOW_HOURS * 60:
-        return False, f"starts in {mins / 60:.1f}h"
-    pending = [o["source_match_id"] for o in season_matches
-               if o.get("date") is not None and pd.Timestamp(o["date"]) < start
-               and o["source_match_id"] != match["source_match_id"]
-               and not (o.get("status") == "completed" and o.get("data_ingested"))]
-    if pending and mins > config.PREDICT_FORCE_MINUTES:
-        return False, f"waiting for earlier match(es) {pending}"
-    return True, "due"
+    done = sum(_finished(o) for o in earlier)
+    return True, f"next match: uses all {done} completed Season 5 matches"
 
 
-def predict_all_scheduled(dry_run=False, force=False):
-    """Match-day predictions for Season-5 fixtures.
+def next_fixture(season_matches, now=None):
+    """The one fixture the rolling system may predict now (or None)."""
+    now = now or _now_local()
+    for m in sorted((m for m in season_matches if m.get("date") is not None),
+                    key=lambda m: pd.Timestamp(m["date"])):
+        if due_for_prediction(m, season_matches, now)[0]:
+            return m
+    return None
+
+
+def predict_all_scheduled(dry_run=False):
+    """Predict the next fixture only (see due_for_prediction).
 
     Each (match, experiment, model version) is predicted once; predictions
-    are immutable. force=True ignores the match-day window (still
-    upcoming matches only).
+    are immutable. The expanding model is retrained on every finished
+    match first, so the prediction for match N+1 uses matches 1..N.
     """
     database = db.get_db()
     season = list(database.matches.find({"season": config.SEASON5_LABEL}))
-    due = []
-    for m in season:
-        ok, why = due_for_prediction(m, season)
-        if ok or (force and why not in ("not upcoming", "teams TBC", "no start time")):
-            due.append(m)
+    nxt = next_fixture(season)
+    due = [nxt] if nxt else []
     if not due:
         return []
 
