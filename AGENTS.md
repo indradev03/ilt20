@@ -14,14 +14,11 @@ actual-vs-predicted evaluation.
   - Kaggle CSVs (`data/raw/`): Seasons 1-4 ball-by-ball + matches (wagon
     wheel coords, win probability, tracking).
   - ILT20 official feeds (CloudFront, **IPv4 required** — IPv6 resets TLS):
-    - `ILT20/feeds/CompetitionOverall.json` - season -> compId
     - `ILT20/feeds/Comp/{compId}/fixtures.json` - fixtures/live/results
     - `ILT20/feeds/Comp/{compId}/CompSquad.json` - squads
-    - `mi-emirates/feeds/scorecard/{matchId}/{file}.json` - legacy feeds
     - `c21-match-data/limited/{compId}/{matchId}.json.gz` - unified match
       data (innings cards + ball-by-ball + wagon coords). Season 5 compId
       = `3472`.
-  - Cricsheet `ilt_json.zip` - clean ball-by-ball backup (lags days).
 
 ## Layout
 
@@ -46,7 +43,7 @@ ilt20/
                    /players/{k}/prediction (next innings + chances + per-model
                    accuracy), /predictions/recent (side list: next + last
                    match batters),
-                   /leaderboard, /export/{name}.csv, /methodology)
+                   /export/{name}.csv, /methodology)
   bands.py         score-band probabilities (under 20 / 20-49 / 50+) per
                    batter: Random Forest classifier vs league-average and
                    player-history baselines (log loss, Brier, calibration);
@@ -57,7 +54,6 @@ ilt20/
                    never change - add/rename display names here only.
   service.py       FastAPI app
   scheduler.py     APScheduler jobs (sync/predict/post-match)
-  web/             zero-build static dashboard served at /
 frontend/          Next.js dashboard
   app/             page shell, layout, globals.css theme
   components/      views (Overview, MatchCentre, Players, ...) + ui.jsx
@@ -65,16 +61,13 @@ frontend/          Next.js dashboard
                    validation
 scripts/
   run_service.py        uvicorn + scheduler on :8000
-  run_all.py            backend + frontend together
   sync_and_predict.py   one-shot full sync cycle
-  migrate_player_keys.py one-off player_key rename migration
   rebuild_v2.py         v2 data migration
-  windows/              double-click launchers (run_all.bat, run_ui.bat)
+  windows/run_all.bat   double-click launcher (runs `npm run dev`)
 data/
   raw/             Kaggle S1-4 CSVs (ball-by-ball + matches)
-  cricsheet/       Cricsheet ilt_json.zip backup
-  reference/       feed snapshots kept for reference (fixtures, squads,
-                   scraped pages, s5_samples/); not read by code
+  reference/       s5_samples/md_3472.json.gz: one unified match-data
+                   feed sample (format reference; not read by code)
   backups/         local Mongo backups (git-ignored)
 artifacts/models/  trained model .pkl files
 ```
@@ -89,17 +82,17 @@ npm run dev:api    # backend only
 npm run dev:web    # dashboard only
 
 # backend: API + scheduler + initial sync (port 8000)
-python scripts/run_service.py          # or double-click scripts/windows/run_all.bat
+python scripts/run_service.py
+# or double-click scripts/windows/run_all.bat (= npm run dev)
 
 # frontend: React/Next.js dashboard (port 3000)
 cd frontend && npm install && npm run dev   # dev
 cd frontend && npm run build && npm start   # production
-# or double-click scripts/windows/run_ui.bat
 ```
 
 The React app lives in `frontend/` (Next.js 14 App Router + Recharts).
 API base URL: `NEXT_PUBLIC_API_URL` env or default `http://127.0.0.1:8000`.
-The FastAPI service also serves a zero-build static dashboard at `/`.
+The FastAPI service is API only (`/` returns links; docs at `/docs`).
 
 Mongo must be running (`mongod` service already installed on this machine).
 
@@ -140,6 +133,11 @@ Mongo must be running (`mongod` service already installed on this machine).
   prediction; each row carries a data check (training cutoff before the
   match, expanding model trained on exactly the earlier S5 matches,
   genuine prediction saved before the start).
+- **Early predictions**: genuine predictions not made the rolling way
+  (the 2026-12-02 v1 bulk run, saved days ahead from a 14-match model) are
+  classified by `evaluate.early_versions()` from stored fields, flagged
+  `is_early` in `/predictions`, `/evaluations` and the CSV exports, kept
+  for the record, and excluded from every accuracy summary.
 - **Back-test**: `analysis.backtest_season()` replays completed S5 matches
   that had no genuine pre-match prediction (features/models/squads only
   from before each match). Docs carry `is_backtest: True` and a
@@ -169,5 +167,5 @@ Mongo must be running (`mongod` service already installed on this machine).
   innings cards, ball-by-ball and wagon coords per match.
 - Player-name standardisation is critical: the Kaggle CSV uses
   initials-style names ("JM Bairstow", "MDKJ Perera") while live feeds
-  use full names. `ilt20/names.py` ALIASES + `scripts/migrate_player_keys.py`
-  keep identities consistent. Extend ALIASES when new mismatches appear.
+  use full names. `ilt20/names.py` ALIASES keep identities consistent
+  (`scripts/rebuild_v2.py` re-applies them to stored data). Extend ALIASES when new mismatches appear.
