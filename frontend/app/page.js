@@ -6,7 +6,6 @@ import Players from '../components/Players';
 import Evaluation from '../components/Evaluation';
 import Models from '../components/Models';
 import History from '../components/History';
-import Insights from '../components/Insights';
 import WagonWheel from '../components/WagonWheel';
 import Methodology from '../components/Methodology';
 import Ticker from '../components/Ticker';
@@ -18,7 +17,6 @@ const NAV = [
   ['accuracy', 'Accuracy', Evaluation],
   ['models', 'Models', Models],
   ['wagon', 'Wagon wheel', WagonWheel],
-  ['insights', 'Insights', Insights],
   ['history', 'History', History],
   ['method', 'Method & export', Methodology],
 ];
