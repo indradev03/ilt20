@@ -304,6 +304,23 @@ def player_profile(player_key: str):
     return _jsonable(r)
 
 
+@app.get("/predictions/recent")
+def recent_predictions():
+    """Batters of the next fixture (expected runs) and of the last completed
+    match (predicted v actual), for the player views' side list."""
+    return _jsonable(analysis.recent_predictions())
+
+
+@app.get("/players/{player_key}/prediction")
+def player_prediction(player_key: str):
+    """Prediction view: next-innings runs + scoring chances + per-model
+    accuracy so far (stored predictions only)."""
+    r = analysis.player_prediction(player_key.upper())
+    if r.get("error"):
+        raise HTTPException(404, r["error"])
+    return _jsonable(r)
+
+
 @app.get("/players/{player_key}/accuracy")
 def player_accuracy(player_key: str,
                     model: str = Query("random_forest",

@@ -408,15 +408,12 @@ def profile(player_key):
     sq = d.players.find_one({"player_key": player_key, "season": config.SEASON5_LABEL})
     if sq:
         team = sq.get("team") or team
-    for m in _season_matches():
-        if m["status"] == "scheduled" and team in (m["team_a"], m["team_b"]):
-            pv = preview(m["source_match_id"])
-            for t in pv.get("teams", []):
-                for p in t["players"]:
-                    if p["player_key"] == player_key:
-                        upcoming = {"match": pv["match"], "source": pv["source"],
-                                    "predicted": p["headline"], "range": p["range"]}
-            break
+    # next fixture only (no prediction here: the profile is statistics;
+    # predictions live in player_prediction / the prediction view)
+    m = _next_team_match(team)
+    if m:
+        upcoming = {"match": {k: m.get(k) for k in ("source_match_id", "team_a", "team_b",
+                                                    "venue", "date", "status", "match_no")}}
     return {"player_key": player_key,
             "display_name": history.display_name(player_key, (sq or {}).get("display_name")),
             "team": team, "role": (sq or {}).get("role"),
@@ -556,6 +553,103 @@ def player_accuracy(player_key, model="random_forest", experiment="expanding"):
         "did_not_bat": sum(not r["batted"] for r in rows),
         "all_data_ok": all(r["data_ok"] for r in rows),
     }
+
+
+def recent_predictions():
+    """Side list of the player views: batters of the next fixture (live or
+    upcoming) with their expected runs, then of the last completed match
+    with predicted v actual. Moves on by itself as matches complete."""
+    season = [m for m in _season_matches()
+              if "TBC" not in (m.get("team_a"), m.get("team_b"))]
+    nxt = next((m for m in season if m["status"] in ("live", "scheduled")), None)
+    last = next((m for m in reversed(season)
+                 if m["status"] == "completed" and m.get("data_final")), None)
+
+    def group(m):
+        if not m:
+            return None
+        pv = preview(m["source_match_id"])
+        players = [{"player_key": p["player_key"], "display_name": p["display_name"],
+                    "team": p["team"], "predicted": p["headline"],
+                    "actual": (p.get("actual") or {}).get("runs"),
+                    "not_out": not (p.get("actual") or {}).get("out", True)}
+                   for t in pv.get("teams", []) for p in t["players"]
+                   if p.get("headline") is not None]
+        players.sort(key=lambda p: -(p["predicted"] or 0))
+        return {"match": pv["match"], "source": pv["source"],
+                "is_backtest": pv.get("is_backtest"), "due_reason": pv.get("due_reason"),
+                "players": players}
+
+    return {"next": group(nxt), "last": group(last)}
+
+
+def _next_team_match(team):
+    """The team's next fixture (live counts: its predictions are saved)."""
+    for m in _season_matches():
+        if m["status"] in ("live", "scheduled") and team in (m["team_a"], m["team_b"]):
+            return m
+    return None
+
+
+def _player_team(player_key):
+    d = db.get_db()
+    sq = d.players.find_one({"player_key": player_key, "season": config.SEASON5_LABEL})
+    if sq and sq.get("team"):
+        return sq.get("team"), sq
+    c = d.batting_cards.find_one({"player_key": player_key}, sort=[("date", -1)])
+    return (c or {}).get("batting_team"), sq
+
+
+def player_prediction(player_key):
+    """Everything prediction-related for one batter, for the prediction
+    view: next-innings expected runs (all models) and scoring-band chances
+    from the match preview (saved, or provisional for the next fixture),
+    plus per-model accuracy so far. Read-only, like player_accuracy."""
+    team, sq = _player_team(player_key)
+    if team is None:
+        return {"error": "unknown player"}
+    out = {"player_key": player_key,
+           "display_name": history.display_name(player_key, (sq or {}).get("display_name")),
+           "team": team, "role": (sq or {}).get("role"),
+           "in_squad": bool(sq), "next": None}
+
+    m = _next_team_match(team) if sq else None
+    if m:
+        pv = preview(m["source_match_id"])
+        me = next((p for t in pv.get("teams", []) for p in t["players"]
+                   if p["player_key"] == player_key), None)
+        f = pv.get("forecast") or {}
+        band = next((p for t in f.get("teams", []) for p in t["players"]
+                     if p["player_key"] == player_key), None)
+        excluded = next((x for x in f.get("excluded", []) if x["player_key"] == player_key), None)
+        out["next"] = {
+            "match": pv["match"], "opposition": m["team_b"] if team == m["team_a"] else m["team_a"],
+            "source": pv["source"], "due_now": pv["due_now"], "due_reason": pv["due_reason"],
+            "versions": pv["versions"],
+            "expected": me and {"headline": me["headline"], "range": me["range"],
+                                "by_model": [{"experiment": k.split("|")[0], "model": k.split("|")[1],
+                                              "model_label": lbl.model_label(k.split("|")[1]),
+                                              "experiment_label": lbl.experiment_label(k.split("|")[0]),
+                                              "predicted": v}
+                                             for k, v in sorted(me["predictions"].items())]},
+            "bands": band and {k: band[k] for k in ("probs", "chance_50", "chance_20",
+                                                    "baseline_player", "insights", "big_call")},
+            "band_source": f.get("source"), "band_model": f.get("model_label"),
+            "band_version": f.get("version_label"),
+            "league_rates": f.get("league_rates"),
+            "no_forecast_reason": "no ILT20 innings yet" if excluded else None,
+        }
+
+    perf = []
+    for exp in ("expanding", "static"):
+        for model in ("random_forest", "xgboost", "linear_regression"):
+            a = player_accuracy(player_key, model, exp)
+            perf.append({"model": model, "model_label": lbl.model_label(model),
+                         "experiment": exp, "experiment_label": lbl.experiment_label(exp),
+                         "all": a["summary"], "genuine": a["summary_genuine"],
+                         "data_ok": a["all_data_ok"]})
+    out["performance"] = perf
+    return out
 
 
 # ----------------------------------------------------------------------
