@@ -158,15 +158,21 @@ def player_stats(player_key: str):
 # ----------------------------------------------------------------------
 @app.get("/predictions")
 def list_predictions(match_id: str = None, player_key: str = None,
-                     experiment: str = None, limit: int = 500):
+                     experiment: str = None, model_name: str = None,
+                     limit: int = 500):
+    """player_key matches any part of the player's name, any case."""
+    import re
     database = db.get_db()
     q = {}
     if match_id:
         q["match_id"] = str(match_id)
-    if player_key:
-        q["player_key"] = player_key.upper()
+    if player_key and player_key.strip():
+        rx = {"$regex": re.escape(player_key.strip()), "$options": "i"}
+        q["$or"] = [{"player_key": rx}, {"display_name": rx}]
     if experiment:
         q["experiment"] = experiment
+    if model_name:
+        q["model_name"] = model_name
     docs = list(database.predictions.find(q).sort("created_at", -1).limit(limit))
     for d in docs:
         d["_id"] = str(d["_id"])
