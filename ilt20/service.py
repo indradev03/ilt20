@@ -383,6 +383,17 @@ def list_models():
     })
 
 
+@app.get("/models/details")
+def model_details(refresh: bool = False):
+    """Hyperparameters, permutation feature importance and test-set
+    calibration for the current Seasons 1-4 validation models."""
+    d = train.model_details(refresh=refresh)
+    d["best_model_label"] = lbl.model_label(d["best_model"])
+    d["feature_labels"] = {k: lbl.feature_label(k) for m in d["importance"].values()
+                           for k in m["features"]}
+    return _jsonable(d)
+
+
 # ----------------------------------------------------------------------
 # Insights (correlations, heatmaps, trends)
 # ----------------------------------------------------------------------

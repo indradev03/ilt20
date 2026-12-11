@@ -258,3 +258,115 @@ def _register_model(artifact, path):
         )
     except Exception:
         pass  # registry is best-effort; file artifact is authoritative
+
+
+# ----------------------------------------------------------------------
+# Model details for the dashboard / thesis (Models page)
+# ----------------------------------------------------------------------
+# settings worth reporting per model (everything else is a library default)
+_SETTINGS = {
+    "linear_regression": ["fit_intercept"],
+    "random_forest": ["n_estimators", "max_depth", "min_samples_leaf", "max_features",
+                      "bootstrap", "random_state"],
+    "xgboost": ["n_estimators", "max_depth", "learning_rate", "subsample",
+                "colsample_bytree", "reg_lambda", "objective", "random_state"],
+}
+
+
+def _feature_groups(columns):
+    """One group per input: each numeric feature alone, and all one-hot
+    columns of a categorical (batting_team__*, ...) together, so a team or
+    venue is judged as one feature."""
+    groups = {}
+    for c in columns:
+        base = c.split("__", 1)[0] if "__" in c else c
+        groups.setdefault(base, []).append(c)
+    return groups
+
+
+def _permutation_importance(model, X, y, groups, repeats=10, seed=None):
+    """Increase in test MAE (runs) when a feature group is shuffled.
+    Columns of a group share one row permutation. Model-agnostic, so the
+    three models are compared on the same scale."""
+    rng = np.random.RandomState(config.RANDOM_STATE if seed is None else seed)
+    base = mean_absolute_error(y, np.clip(model.predict(X), *config.TARGET_CLIP))
+    out = {}
+    for g, cols in groups.items():
+        drops = []
+        for _ in range(repeats):
+            Xp = X.copy()
+            perm = rng.permutation(len(Xp))
+            Xp[cols] = Xp[cols].values[perm]
+            drops.append(mean_absolute_error(
+                y, np.clip(model.predict(Xp), *config.TARGET_CLIP)) - base)
+        out[g] = {"mean": float(np.mean(drops)), "std": float(np.std(drops))}
+    return base, out
+
+
+def model_details(version=None, refresh=False):
+    """Hyperparameters, permutation feature importance and test-set
+    calibration for the validation artifact (default: current pipeline's
+    Seasons 1-4 chronological test). The test set is rebuilt exactly as in
+    train_all and checked against the stored metrics before use. Cached as
+    JSON next to the artifact (artifacts are immutable, so is this)."""
+    version = version or f"s1_4_{config.FEATURE_VERSION}"
+    cache = config.MODEL_DIR / f"details_{version}.json"
+    if cache.exists() and not refresh:
+        return json.loads(cache.read_text())
+
+    art = load_artifact(version)
+    from . import historical
+    cards = historical.load_training_frame()
+    fb = feat.FeatureBuilder()
+    X, y, meta = fb.build_training_rows(cards)
+    tr_mask, te_mask = chronological_split(meta)
+    Xtr, Xte = X[tr_mask.values], X[te_mask.values]
+    y_test = y[te_mask.values]
+    _, Xte_enc, _ = feat.encode_categoricals(Xtr, Xte)
+    Xte_enc = Xte_enc.reindex(columns=art["feature_columns"], fill_value=0)
+
+    # reproducibility check: the rebuilt test set must give the stored scores
+    check = {}
+    for name, model in art["models"].items():
+        mae = evaluate(y_test, model.predict(Xte_enc))["mae"]
+        stored = art["metrics"][name]["mae"]
+        check[name] = {"recomputed_mae": mae, "stored_mae": stored,
+                       "match": bool(abs(mae - stored) < 1e-6)}
+    if not all(c["match"] for c in check.values()):
+        raise RuntimeError(f"test set does not reproduce stored metrics: {check}")
+
+    groups = _feature_groups(art["feature_columns"])
+    importance, settings = {}, {}
+    for name, model in art["models"].items():
+        base, imp = _permutation_importance(model, Xte_enc, y_test.values, groups)
+        importance[name] = {"base_mae": base, "features": imp}
+        est = model.steps[-1][1]
+        params = est.get_params()
+        settings[name] = {
+            "estimator": type(est).__name__,
+            "preprocessing": [type(s).__name__ for _, s in model.steps[:-1]],
+            "params": {k: params.get(k) for k in _SETTINGS.get(name, []) if k in params},
+        }
+    out = {
+        "version": art["version"],
+        "trained_at": art["trained_at"],
+        "training_cutoff": art["training_cutoff"],
+        "training_rows": art["training_rows"],
+        "test_rows": art["test_rows"],
+        "test_from": str(pd.to_datetime(meta[te_mask.values]["date"]).min().date()),
+        "test_to": str(pd.to_datetime(meta[te_mask.values]["date"]).max().date()),
+        "best_model": art["best_model"],
+        "selection_rule": "lowest RMSE on the chronological test set",
+        "split": "chronological: last 25% of match dates held out",
+        "importance_method": ("permutation: increase in test MAE (runs) when one "
+                              "feature is shuffled, 10 repeats; team/opposition/venue "
+                              "one-hot columns shuffled together"),
+        "metrics": art["metrics"],
+        "baselines": art["baselines"],
+        "calibration": art["calibration"],
+        "settings": settings,
+        "importance": importance,
+        "reproducibility_check": check,
+    }
+    cache.write_text(json.dumps(out, indent=1, default=str))
+    return out
