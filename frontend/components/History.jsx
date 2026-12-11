@@ -12,6 +12,8 @@ export default function History() {
 
   useEffect(() => { api('/matches?limit=100').then(r => setMatches(r.matches)).catch(() => {}); }, []);
 
+  const matchNo = Object.fromEntries(matches.map(m => [m.source_match_id, m.match_no || m.match_number]));
+
   useEffect(() => {
     const q = new URLSearchParams();
     Object.entries(f).forEach(([k, v]) => v && q.set(k, v));
@@ -28,16 +30,22 @@ export default function History() {
           <option value="">All matches</option>
           {matches.map(m => <option key={m.source_match_id} value={m.source_match_id}>{m.match_number} — {m.team_a} vs {m.team_b}</option>)}
         </select>
-        <select value={f.experiment} onChange={e => setF({ ...f, experiment: e.target.value })}>
+        <select value={f.experiment} aria-label="Approach"
+          onChange={e => { const x = e.target.value; setF({ ...f, experiment: x, model_name: x === 'baseline' ? 'player_avg' : f.model_name === 'player_avg' && x ? '' : f.model_name }); }}>
           <option value="">All approaches</option>
           {['static', 'expanding', 'baseline'].map(e => <option key={e} value={e}>{L.experiment(e)}</option>)}
         </select>
-        <select value={f.model_name} onChange={e => setF({ ...f, model_name: e.target.value })}>
+        <select value={f.model_name} aria-label="Model"
+          onChange={e => { const m = e.target.value; setF({ ...f, model_name: m, experiment: m === 'player_avg' ? 'baseline' : f.experiment === 'baseline' ? '' : f.experiment }); }}>
           <option value="">All models</option>
-          {['linear_regression', 'random_forest', 'xgboost', 'player_avg'].map(m => <option key={m} value={m}>{L.model(m)}</option>)}
+          {['random_forest', 'xgboost', 'linear_regression', 'player_avg'].map(m => <option key={m} value={m}>{L.model(m)}</option>)}
         </select>
-        <input type="text" placeholder="Player name (e.g. ANDRE RUSSELL)…" value={f.player_key} onChange={e => setF({ ...f, player_key: e.target.value })} />
+        <input type="text" placeholder="Player name (e.g. Russell)…" aria-label="Player name" value={f.player_key} onChange={e => setF({ ...f, player_key: e.target.value })} />
       </div>
+      <p className="muted" style={{ margin: '0 0 10px', fontSize: 13 }}>
+        {rows.length >= 1000 ? 'Showing the newest 1000 matching predictions' : `${rows.length} matching prediction${rows.length === 1 ? '' : 's'}`}
+        {rows.length > 400 ? ' (table lists the first 400; the CSV has them all)' : ''}.
+      </p>
       <Panel csv={() => rows} csvName="prediction_history">
         <div style={{ overflowX: 'auto' }}>
           <table className="data">
@@ -45,7 +53,7 @@ export default function History() {
             <tbody>
               {rows.slice(0, 400).map((p, i) => (
                 <tr key={i}>
-                  <td className="muted">{p.match_id}</td>
+                  <td className="muted" title={`Match id ${p.match_id}`}>{matchNo[p.match_id] ? `M${matchNo[p.match_id]}` : p.match_id}</td>
                   <td style={{ fontWeight: 600 }}>{p.display_name || p.player_key}</td>
                   <td className="muted">{p.team}</td>
                   <td><ExpBadge exp={p.experiment} label={p.experiment_label} /> {p.is_backtest && <BacktestBadge />}</td>
