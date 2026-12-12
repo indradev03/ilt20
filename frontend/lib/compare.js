@@ -131,10 +131,7 @@ export function runningMae(pair, order, keysOf) {
 
 // ---- "accuracy %" for a runs prediction --------------------------------
 // A runs prediction is never exactly right, so accuracy needs a stated rule:
-//   within ±N runs   - |predicted - actual| <= N
-//   right score band - predicted and actual fall in the same band
-export const BANDS = [['Under 20', 0, 20], ['20–49', 20, 50], ['50+', 50, Infinity]];
-export const bandOf = r => (r < 20 ? 0 : r < 50 ? 1 : 2);
+//   within ±N runs - |predicted - actual| <= N
 
 const rowsOf = (s, keys) => (s ? keys.map(k => s.get(k)).filter(Boolean) : []);
 
@@ -186,24 +183,6 @@ export function recCurve(pair, keysOf, max = 40) {
     }
     return row;
   });
-}
-
-export function bandAccuracy(s, keys) {
-  const r = rowsOf(s, keys);
-  if (!r.length) return null;
-  const m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; // m[actual][predicted]
-  r.forEach(x => { m[bandOf(x.actual_runs)][bandOf(x.predicted_runs)]++; });
-  return { pct: (m[0][0] + m[1][1] + m[2][2]) / r.length * 100, matrix: m, n: r.length };
-}
-
-// the trivial rule "everyone scores under 20" - any band accuracy must beat it
-export function majorityBandPct(s, keys) {
-  const r = rowsOf(s, keys);
-  if (!r.length) return null;
-  const c = [0, 0, 0];
-  r.forEach(x => c[bandOf(x.actual_runs)]++);
-  const i = c.indexOf(Math.max(...c));
-  return { pct: c[i] / r.length * 100, band: BANDS[i][0] };
 }
 
 // average signed error (predicted - actual) by how many runs were really scored
