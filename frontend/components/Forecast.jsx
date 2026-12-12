@@ -34,10 +34,12 @@ function Card({ p, go }) {
   const t = team(p.team);
   const ins = p.insights || {};
   const small = ins.innings < 5;
-  const open = () => go('player', p.player_key);
-  const btn = view => e => { e.stopPropagation(); go(view, p.player_key); };
+  const open = () => go('prediction', p.player_key);
+  const tags = (ins.tags || []).filter(x => !/ 0% of/.test(x)).slice(0, 2);
   return (
-    <article className="fcard clickable" style={{ '--tc': t.color }} onClick={open}>
+    <article className="fcard clickable" style={{ '--tc': t.color }} onClick={open} role="link" tabIndex={0}
+      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open())}
+      aria-label={`${p.display_name}: ${pc(p.chance_50)} chance of 50+, ${pc(p.chance_20)} of 20+. Open the prediction`}>
       <header>
         <div>
           <span className="linkish">{p.display_name}</span>
@@ -54,22 +56,12 @@ function Card({ p, go }) {
       {p.actual_runs != null && (
         <p className="result">Scored <b>{p.actual_runs}</b>, in the {BAND[p.actual_band].label.toLowerCase()} band.</p>
       )}
-      {(ins.tags?.length > 0 || small) && (
+      {(tags.length > 0 || small) && (
         <div className="tags">
-          {small && <span className="tag warn">Small sample: treat with caution</span>}
-          {ins.tags?.filter(x => !/ 0% of/.test(x)).map(x => <span key={x} className={`tag ${/hot|up/i.test(x) ? 'up' : /touch/i.test(x) ? 'down' : ''}`}>{x}</span>)}
+          {small && <span className="tag warn">Small sample: {ins.innings} ILT20 innings</span>}
+          {tags.map(x => <span key={x} className={`tag ${/hot|up/i.test(x) ? 'up' : /touch/i.test(x) ? 'down' : ''}`}>{x}</span>)}
         </div>
       )}
-      <dl className="fstats">
-        <div><dt>Average</dt><dd>{ins.career_avg ?? '—'}</dd></div>
-        <div><dt>Last 3</dt><dd>{ins.last3_avg ?? '—'}</dd></div>
-        <div><dt>Strike rate</dt><dd>{ins.strike_rate ?? '—'}</dd></div>
-      </dl>
-      <p className="fnote">{ins.note}</p>
-      <div className="fcard-actions">
-        <button className="btn" onClick={btn('player')} aria-label={`${p.display_name}: full profile`}>Full profile</button>
-        <button className="btn gold" onClick={btn('prediction')} aria-label={`${p.display_name}: view prediction`}>View prediction</button>
-      </div>
     </article>
   );
 }
@@ -81,7 +73,6 @@ export default function Forecast({ f, match, go }) {
   const shown = tab ? players.filter(p => p.team === tab) : players;
   const r = f.league_rates;
   const top = f.top_50 || [];
-  const pick = t => f.teams.find(x => x.team === t)?.players[0];
 
   return (
     <div className="grid side" style={{ alignItems: 'start' }}>
@@ -118,10 +109,8 @@ export default function Forecast({ f, match, go }) {
 
         <Panel title="How to read this">
           <div className="prose" style={{ fontSize: 14 }}>
-            <p style={{ marginTop: 0 }}>Each card splits the batter's next innings into three outcomes that add up to 100%.
-              The chances come from a {f.model_label || 'classifier'} trained only on ILT20 ball-by-ball history: recent form,
-              career scoring, batting position, venue and opposition, using innings played before this match.</p>
-            <p>T20 batting is volatile. Most innings end under 20, even for the best batters, so no number here is a guarantee.</p>
+            <p style={{ marginTop: 0 }}>Each bar splits the next innings into under 20, 20 to 49 and 50+, adding up to 100%.
+              Most T20 innings end under 20, even for the best batters. Click a card for that batter's full prediction.</p>
             <p className="muted">{f.source === 'saved' ? 'Saved before the match, using every earlier completed match, and never edited.' : f.source === 'provisional' ? 'Provisional: this is the next match; recalculated from the latest data until the official forecast is saved.' : 'Back-test: replayed afterwards with data from before the match.'} Model: {f.version_label}.</p>
           </div>
         </Panel>
@@ -132,16 +121,6 @@ export default function Forecast({ f, match, go }) {
           </Panel>
         )}
 
-        {match && pick(match.team_a) && pick(match.team_b) && (
-          <Panel title="Headline picks">
-            <div className="prose" style={{ fontSize: 14 }}>
-              {[match.team_a, match.team_b].map(tn => {
-                const p = pick(tn);
-                return <p key={tn} style={{ margin: '0 0 8px' }}><b>{team(tn).name}:</b> {p.display_name}, {pc(p.chance_50)} chance of 50+ and {pc(p.chance_20)} of 20+.</p>;
-              })}
-            </div>
-          </Panel>
-        )}
       </div>
     </div>
   );

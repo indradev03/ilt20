@@ -7,10 +7,15 @@ import { useLabels } from '../lib/labels';
 import { Countdown } from './Ticker';
 import Forecast from './Forecast';
 
-const SCALE = 60; // runs shown on the range bar
+// range bars share one runs scale per match: at least 60, stretched so the
+// highest likely range or score always fits (a 72 is never clipped at 60)
+const scaleFor = teams => {
+  const hi = Math.max(60, ...teams.flatMap(t => t.players.flatMap(p => [p.range?.high || 0, p.actual?.runs || 0, p.headline || 0])));
+  return Math.ceil(hi / 10) * 10;
+};
 
-function RangeBar({ pred, range, actual }) {
-  const x = v => `${Math.min(100, Math.max(0, (v / SCALE) * 100))}%`;
+function RangeBar({ pred, range, actual, scale }) {
+  const x = v => `${Math.min(100, Math.max(0, (v / scale) * 100))}%`;
   return (
     <div className="range" aria-label={range ? `Likely ${range.low} to ${range.high} runs` : undefined}>
       <div className="track" />
@@ -21,29 +26,36 @@ function RangeBar({ pred, range, actual }) {
   );
 }
 
-function Strip({ p, color, selected, onClick, i }) {
+function Strip({ p, color, selected, onClick, i, scale, done }) {
   const a = p.actual;
+  const dnb = done && !a;
   return (
-    <button className="strip" aria-pressed={selected} onClick={onClick} style={{ animationDelay: `${i * 35}ms` }}>
+    <button className={`strip${dnb ? ' dnb' : ''}`} aria-pressed={selected} onClick={onClick} style={{ animationDelay: `${i * 35}ms` }}>
       <span className="tc" style={{ background: color }} />
       <span className="who">
         <b>{p.display_name}</b>
         <span>
           {a ? <>Scored <span className="good">{a.runs}{a.out ? '' : '*'}</span> off {a.balls}</>
+            : dnb ? 'Did not bat'
             : p.range ? <>Likely {Math.round(p.range.low)}–{Math.round(p.range.high)}, 30+ chance {pct(p.range.chance_30)}</>
               : 'No range available'}
         </span>
       </span>
-      <span className="rangecell"><RangeBar pred={p.headline} range={p.range} actual={a?.runs} /></span>
+      <span className="rangecell"><RangeBar pred={p.headline} range={p.range} actual={a?.runs} scale={scale} /></span>
       <span className="big">{p.headline != null ? Math.round(p.headline) : '—'}</span>
     </button>
   );
 }
 
-function Explain({ matchId, player, onClose }) {
+function Explain({ matchId, player, onClose, go }) {
   const L = useLabels();
   const [x, setX] = useState(null);
   const [err, setErr] = useState('');
+  const ref = useRef(null);
+  useEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ref.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'nearest' });
+  }, [player.player_key]);
   useEffect(() => {
     setX(null); setErr('');
     api(`/explain?match_id=${matchId}&player_key=${encodeURIComponent(player.player_key)}`)
@@ -51,7 +63,11 @@ function Explain({ matchId, player, onClose }) {
   }, [matchId, player.player_key]);
   const max = x ? Math.max(...x.factors.map(f => Math.abs(f.runs)), 1) : 1;
   return (
-    <Panel title={`Why ${player.display_name}?`} actions={<button className="btn small" onClick={onClose}>Close</button>}>
+    <div ref={ref} style={{ scrollMarginTop: 90 }}>
+    <Panel title={`Why ${Math.round(player.headline ?? 0)} for ${player.display_name}?`} className="mc-why" actions={<>
+      <button className="btn small" onClick={() => go('prediction', player.player_key)}>Full prediction</button>
+      <button className="btn small" onClick={onClose}>Close</button>
+    </>}>
       {err && <div className="empty">{err}</div>}
       {!x && !err && <Spinner text="Working out the main factors…" />}
       {x && (
@@ -77,6 +93,39 @@ function Explain({ matchId, player, onClose }) {
         </>
       )}
     </Panel>
+    </div>
+  );
+}
+
+// completed match: how close the headline predictions were, read straight
+// from the saved predictions and the scorecard (nothing recalculated)
+function HowItWent({ teams }) {
+  const rows = teams.flatMap(t => t.players).filter(p => p.actual && p.headline != null).map(p => ({
+    p, act: p.actual.runs, miss: Math.abs(p.headline - p.actual.runs),
+    base: p.predictions?.['baseline|player_avg'],
+    inside: p.range ? p.actual.runs >= p.range.low && p.actual.runs <= p.range.high : null,
+  }));
+  if (!rows.length) return null;
+  const mae = rows.reduce((a, r) => a + r.miss, 0) / rows.length;
+  const withBase = rows.filter(r => r.base != null);
+  const bmae = withBase.length ? withBase.reduce((a, r) => a + Math.abs(r.base - r.act), 0) / withBase.length : null;
+  const ranged = rows.filter(r => r.inside != null);
+  const inside = ranged.filter(r => r.inside).length;
+  const sorted = rows.slice().sort((a, b) => a.miss - b.miss);
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+  const who = r => <><b>{r.p.display_name}</b>: predicted {Math.round(r.p.headline)}, scored {r.act}{r.p.actual.out ? '' : '*'}</>;
+  return (
+    <section className="mc-went" aria-label="How the predictions did">
+      <h3>How the predictions did</h3>
+      <dl className="pf-stats mc-went-stats">
+        <div className={bmae != null && mae < bmae ? 'pf-key' : ''}><dt>Average miss</dt><dd>{n1(mae)}</dd>
+          <small>{bmae != null ? `player average: ${n1(bmae)}${mae < bmae ? ', beaten' : ''}` : 'runs'}</small></div>
+        <div><dt>Inside the likely range</dt><dd>{inside}/{ranged.length}</dd><small>batters</small></div>
+        <div className="mc-went-wide"><dt>Closest</dt><small className="mc-went-who">{who(best)}</small></div>
+        <div className="mc-went-wide"><dt>Furthest</dt><small className="mc-went-who">{who(worst)}</small></div>
+      </dl>
+      <p className="mc-went-note">{rows.length} batters batted. Those who did not bat are not counted.</p>
+    </section>
   );
 }
 
@@ -148,8 +197,11 @@ export default function MatchCentre({ arg, go }) {
 
   useEffect(() => {
     if (!mid) return;
-    setPv(null); setSel(null);
-    api(`/preview/${mid}`).then(setPv).catch(() => setPv({ error: true }));
+    let live = true;
+    setSel(null);
+    setPv(prev => (prev && !prev.error ? { ...prev, stale: true } : null));
+    api(`/preview/${mid}`).then(r => live && setPv(r)).catch(() => live && setPv({ error: true }));
+    return () => { live = false; };
   }, [mid]);
 
   const m = pv?.match;
@@ -160,8 +212,8 @@ export default function MatchCentre({ arg, go }) {
       <div className="view-head">
         <div>
           <h1>Match centre</h1>
-          <p className="sub">Every batter's chances in the next innings: how likely a fifty is, how likely 20 or more is,
-            and how many runs to expect. Built only from ILT20 ball-by-ball history. These are estimates, not guaranteed outcomes.</p>
+          <p className="sub">Pick a match to see each batter's chance of scoring 20 or 50, how many runs they are expected to score, and the likely range.
+            Finished matches show what they really scored. Built only from ILT20 history from before the match: estimates, not certainties.</p>
         </div>
       </div>
 
@@ -178,7 +230,7 @@ export default function MatchCentre({ arg, go }) {
       {!pv && <Spinner text="Loading match…" />}
       {pv?.error && <div className="empty">Could not load this match. Check that the backend is running on port 8000.</div>}
       {m && (
-        <>
+        <div className={`fade-swap${pv.stale ? ' busy' : ''}`} aria-busy={!!pv.stale}>
           <div className="scorebug">
             <div className="side a" style={{ background: A.color }}>
               <span className="abbr">{A.abbr}</span><span className="name">{A.name}</span>
@@ -191,6 +243,9 @@ export default function MatchCentre({ arg, go }) {
               <span className="name">{B.name}</span><span className="abbr">{B.abbr}</span>
             </div>
           </div>
+          {m.status === 'completed' && m.result && (
+            <p className="mc-result"><b>{m.result.replace(/ Won by /, ' won by ')}</b>{m.toss && <span>{m.toss.replace(/\bField\b/, 'field').replace(/\bBat\b/, 'bat')}</span>}{m.target && <span>Target {m.target}</span>}</p>
+          )}
           <div className="bug-meta">
             <span>Venue <b>{m.venue || 'TBC'}</b></span>
             {m.status === 'scheduled' && <span>Starts <b><Countdown date={m.date} /></b></span>}
@@ -217,27 +272,28 @@ export default function MatchCentre({ arg, go }) {
 
           {(pv.forecast || pv.source !== 'none') && (
             <div className="controls" style={{ marginTop: 4 }}>
-              <div className="seg" role="tablist" aria-label="View">
-                <button aria-pressed={view === 'chances'} onClick={() => setView('chances')}>Scoring chances</button>
-                <button aria-pressed={view === 'runs'} onClick={() => setView('runs')}>Predicted runs</button>
+              <div className="seg" role="group" aria-label="View">
+                <button aria-pressed={view === 'chances'} onClick={() => setView('chances')}>Chance of 20+ and 50+</button>
+                <button aria-pressed={view === 'runs'} onClick={() => setView('runs')}>Expected runs</button>
               </div>
             </div>
           )}
 
           {view === 'chances' && <Forecast f={pv.forecast} match={m} go={go} />}
 
-          {view === 'runs' && pv.older_saved_versions?.length > 0 && (
-            <div className="notice">Earlier predictions for this match also exist ({pv.older_saved_versions.join('; ')}).
-              They are kept unchanged; see “Every model's numbers” below.</div>
-          )}
+          {view === 'runs' && pv.source !== 'none' && m.status === 'completed' && <HowItWent teams={pv.teams} />}
 
           {view === 'runs' && pv.source !== 'none' && (
             <>
+              <p className="mc-src">Expected runs from the Random Forest, Retrained Model:{' '}
+                {pv.source === 'saved' ? <span className="good">✓ saved before the match, never edited</span>
+                  : pv.source === 'provisional' ? <span className="gold-t">provisional until saved before the start</span>
+                    : pv.is_backtest ? <span>back-test, replayed with pre-match data</span> : null}</p>
               <div className="range-legend">
                 <span><i style={{ width: 4, height: 14, background: 'var(--gold)' }} />Prediction</span>
                 <span><i style={{ width: 22, height: 10, background: 'rgba(111,183,255,.35)', border: '1px solid rgba(111,183,255,.6)' }} />Middle half of actual scores for similar predictions</span>
                 {m.status !== 'scheduled' && <span><i style={{ width: 11, height: 11, borderRadius: '50%', background: 'var(--teal)' }} />Actual runs</span>}
-                <span className="muted">Bar runs from 0 to {SCALE}. Click a batter to see why.</span>
+                <span className="muted">Bar runs from 0 to {scaleFor(pv.teams)}. Click a batter to see why.</span>
               </div>
               <div className="grid c2">
                 {pv.teams.map(t => {
@@ -248,10 +304,13 @@ export default function MatchCentre({ arg, go }) {
                       likely_low: p.range?.low, likely_high: p.range?.high, chance_30: p.range?.chance_30,
                       actual: p.actual?.runs, ...p.predictions,
                     }))} csvName={`preview_${mid}_${tt.abbr}`}>
-                      <div className={`strips animate`} key={mid + t.team}>
+                      <div className="strips animate" key={mid + t.team}>
                         {t.players.map((p, i) => (
-                          <Strip key={p.player_key} p={p} i={i} color={tt.color} selected={sel?.player_key === p.player_key}
-                            onClick={() => setSel(sel?.player_key === p.player_key ? null : p)} />
+                          <React.Fragment key={p.player_key}>
+                            <Strip p={p} i={i} color={tt.color} scale={scaleFor(pv.teams)} done={m.status === 'completed'} selected={sel?.player_key === p.player_key}
+                              onClick={() => setSel(sel?.player_key === p.player_key ? null : p)} />
+                            {sel?.player_key === p.player_key && <Explain matchId={mid} player={p} go={go} onClose={() => setSel(null)} />}
+                          </React.Fragment>
                         ))}
                         {!t.players.length && <div className="empty">No batters with ILT20 history in this squad yet.</div>}
                       </div>
@@ -259,12 +318,6 @@ export default function MatchCentre({ arg, go }) {
                   );
                 })}
               </div>
-              {sel && <div style={{ marginTop: 18 }}><Explain matchId={mid} player={sel} onClose={() => setSel(null)} /></div>}
-              {sel && (
-                <div className="row-flex" style={{ marginTop: 10 }}>
-                  <button className="btn" onClick={() => go('player', sel.player_key)}>Open {sel.display_name}'s profile</button>
-                </div>
-              )}
             </>
           )}
 
@@ -273,8 +326,12 @@ export default function MatchCentre({ arg, go }) {
               {showAll ? 'Hide every model\'s numbers' : 'Show every model\'s numbers'}
             </button>
           </div>
+          {pv.older_saved_versions?.length > 0 && (
+            <p className="note" style={{ marginTop: -4 }}>Earlier predictions for this match also exist ({pv.older_saved_versions.join('; ')}).
+              They are kept unchanged and listed in every model's numbers.</p>
+          )}
           {showAll && <AllModels matchId={mid} />}
-        </>
+        </div>
       )}
     </div>
   );

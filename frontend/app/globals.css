@@ -575,6 +575,23 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
 .pp-updating.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pp-fade, .pp-updating { transition: none; } }
 
+/* match centre */
+.mc-result { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin: -6px 0 10px; font-size: 13.5px; color: var(--dim); }
+.mc-result b { font: 800 22px/1.1 var(--display); color: var(--gold); }
+.mc-went { margin: 4px 0 18px; }
+.mc-went h3 { margin: 0 0 8px; font: 800 18px/1 var(--display); }
+.mc-went-stats { grid-template-columns: repeat(2, minmax(0, .7fr)) repeat(2, minmax(0, 1.3fr)); margin: 0; }
+.mc-went-who { display: block; margin-top: 6px; font-size: 14px !important; color: var(--chalk) !important; line-height: 1.35; }
+.strip.dnb .rangecell, .strip.dnb .big { opacity: .45; }
+.strip.dnb .who span { font-style: italic; }
+.fcard.clickable:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 1100px) { .mc-went-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mc-src { margin: 0 0 4px; font-size: 13.5px; color: var(--dim); }
+.mc-src .gold-t { color: var(--gold); }
+.strips .mc-why { margin: 2px 0 8px; border-color: var(--gold); animation: content-in .22s ease both; }
+.strips .mc-why .factor { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 46px; }
+@media (prefers-reduced-motion: reduce) { .strips .mc-why { animation: none; } }
+.mc-went-note { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
 /* player prediction: model dot plot */
 .pp-spread-box { min-width: 0; }
 .pp-spread-box > svg { display: block; overflow: visible; }
