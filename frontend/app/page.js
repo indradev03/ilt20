@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Overview from '../components/Overview';
 import MatchCentre from '../components/MatchCentre';
 import Players from '../components/Players';
@@ -37,8 +38,15 @@ export default function Page() {
   const [route, setRoute] = useState({ view: 'home', arg: '' });
 
   useEffect(() => {
-    const on = () => setRoute(readHash());
-    on();
+    // route changes cross-fade through the View Transitions API where the
+    // browser has it (and motion is allowed); elsewhere they switch instantly
+    const on = () => {
+      const next = readHash();
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !still) document.startViewTransition(() => flushSync(() => setRoute(next)));
+      else setRoute(next);
+    };
+    setRoute(readHash());
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);

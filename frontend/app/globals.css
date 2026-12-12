@@ -683,6 +683,35 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
 .pp-updating.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pp-fade, .pp-updating { transition: none; } }
 
+/* motion: one quiet system for every click.
+   - route changes cross-fade (View Transitions API, see app/page.js);
+     the top bar stays put while the page underneath changes
+   - new content fades in; the loading state holds its height
+   - every button eases its colour and dips slightly when pressed
+   - filters that reload keep the current content, faded, until the new
+     data arrives (.fade-swap.busy)
+   All of it is switched off for prefers-reduced-motion. */
+.topbar { view-transition-name: topbar; }
+::view-transition-old(root) { animation: vt-out .16s ease both; }
+::view-transition-new(root) { animation: vt-in .24s ease both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes content-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes loading-in { from { opacity: 0; } }
+.panel, .pf-hero, .pp-hero, .hist-batch, .empty { animation: content-in .26s ease both; }
+.loading { min-height: 45vh; animation: loading-in .2s ease .15s both; }
+.btn, .seg button, .tabs button, .linklike, .pp-cell, .hist-kinds button {
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .08s ease; }
+.btn:active, .seg button:active, .tabs button:active, .pp-cell:active { transform: translateY(1px) scale(.98); }
+.fade-swap { transition: opacity .2s ease; }
+.fade-swap.busy { opacity: .45; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .panel, .pf-hero, .pp-hero, .hist-batch, .empty, .loading { animation: none; }
+  .btn, .seg button, .tabs button, .linklike, .pp-cell, .hist-kinds button, .fade-swap { transition: none; }
+  .btn:active, .seg button:active, .tabs button:active, .pp-cell:active { transform: none; }
+}
+
 /* match centre */
 .mc-result { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin: -6px 0 10px; font-size: 13.5px; color: var(--dim); }
 .mc-result b { font: 800 22px/1.1 var(--display); color: var(--gold); }
