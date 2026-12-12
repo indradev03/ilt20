@@ -441,3 +441,36 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
   .hist-kinds button b { font-size: 17px; }
 }
 
+/* wagon wheel */
+.ww-controls .ww-search input { min-width: 260px; }
+.ww-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.ww-wheel { padding: 14px 16px 12px; }
+.ww-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.ww-head h2 { margin: 0; font: 800 32px/1 var(--display); }
+.ww-head p { margin: 4px 0 0; font-size: 13.5px; }
+.ww-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ww-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0; }
+.ww-stats > div { background: var(--board); padding: 12px 14px; }
+.ww-stats dt { font-size: 12.5px; color: var(--dim); }
+.ww-stats dd { margin: 2px 0 0; font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.ww-stats small { font-size: 11.5px; color: var(--dim); }
+.ww-insight { margin: 0; padding: 12px 16px; background: var(--board); border: 1px solid var(--line); border-left: 4px solid var(--gold); font-size: 15px; line-height: 1.5; }
+.ww-split { display: flex; height: 16px; gap: 2px; }
+.ww-split span { display: block; height: 100%; }
+.ww-split-l { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--dim); }
+.ww-split-l b { color: var(--chalk); }
+.ww-zones td:first-child { white-space: nowrap; font-weight: 600; }
+.ww-zones td:nth-child(2) { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.ww-zones td:nth-child(2) small { color: var(--dim); min-width: 30px; }
+.ww-zones tr.top td:first-child, .ww-zones tr.top td:nth-child(2) small { color: var(--gold); }
+.ww-bar { flex: 1; height: 10px; background: rgba(255,255,255,.05); position: relative; }
+.ww-bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); }
+.ww-side-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; }
+@media (max-width: 1100px) { .ww-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .ww-controls .ww-search input { min-width: 0; width: 100%; }
+  .ww-controls .ww-search { flex: 1 1 100%; }
+  .ww-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ww-head h2 { font-size: 26px; }
+}
+
