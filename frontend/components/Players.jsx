@@ -1,11 +1,46 @@
 'use client';
 import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell, ReferenceLine } from 'recharts';
 import { api } from '../lib/api';
-import { Panel, Stat, Spinner, fmtDate } from './ui';
+import { Panel, Spinner, fmtDate } from './ui';
 import PlayerPrediction from './PlayerPrediction';
 import { team, TEAMS, TeamChip } from '../lib/teams';
 import { axis, grid, tooltip } from '../lib/theme';
+
+const shortVenue = v => (v || '').replace(/ International Cricket Stadium| Cricket Stadium|,.*$/g, '') || '—';
+// ordered score bands: one hue, light to dark
+const BANDS = [['Under 10', 0, 10, '#3B4C9A'], ['10–29', 10, 30, '#5A72D6'], ['30–49', 30, 50, '#8AB6FF'], ['50+', 50, 1e9, '#E6F0FF']];
+
+function NextUp({ p, go }) {
+  const [pr, setPr] = useState(null);
+  useEffect(() => {
+    setPr(null);
+    if (p.upcoming) api(`/players/${encodeURIComponent(p.player_key)}/prediction`).then(setPr).catch(() => setPr({}));
+  }, [p.player_key, p.upcoming]);
+  if (!p.upcoming) {
+    return (
+      <div className="pf-next">
+        <span className="muted">No upcoming match for {team(p.team).abbr || 'this team'}</span>
+        <button className="btn" onClick={() => go('prediction', p.player_key)}>Prediction history</button>
+      </div>
+    );
+  }
+  const m = p.upcoming.match;
+  const opp = m.team_a === p.team ? m.team_b : m.team_a;
+  const ex = pr?.next?.expected;
+  return (
+    <div className="pf-next">
+      <span className="muted">Next: match {m.match_no} v {team(opp).abbr}, {fmtDate(m.date, false)}</span>
+      {ex?.headline != null ? (
+        <div className="pf-next-fig">
+          <b>{Math.round(ex.headline)}</b>
+          <span>expected runs{ex.range ? <>, likely {Math.round(ex.range.low)}–{Math.round(ex.range.high)}</> : null}</span>
+        </div>
+      ) : <span className="muted" style={{ fontSize: 13 }}>{pr ? 'No prediction saved yet' : 'Loading…'}</span>}
+      <button className="btn gold" onClick={() => go('prediction', p.player_key)}>See the prediction</button>
+    </div>
+  );
+}
 
 function Profile({ k, go }) {
   const [p, setP] = useState(null);
@@ -18,92 +53,113 @@ function Profile({ k, go }) {
   if (!p) return <Spinner text="Loading player…" />;
   const t = team(p.team);
   const c = p.career;
-
-  const seasons = [...new Set(p.innings.map(i => i.season))];
-  const shade = s => ['#4E5DA8', '#6F7FCF', '#8E9DEB', '#B6C2FF', '#FFC72C'][Math.max(0, 4 - (seasons.length - 1 - seasons.indexOf(s)))];
-  const form = p.innings.map((i, n) => ({
-    n: n + 1, runs: i.runs, season: i.season, label: `${fmtDate(i.date, false)} v ${team(i.opposition).abbr}`,
-  }));
+  const latest = p.innings.length ? p.innings[p.innings.length - 1].season : null;
+  const form = p.innings.map((i, n) => ({ n: n + 1, runs: i.runs, out: i.out, season: i.season,
+    label: `${fmtDate(i.date, false)} ${i.season} v ${team(i.opposition).abbr}: ${i.runs}${i.out ? '' : '*'} (${i.balls} balls)` }));
+  const starts = form.filter((f, i) => i === 0 || form[i - 1].season !== f.season);
+  const bands = BANDS.map(([name, lo, hi, col]) => ({ name, col, n: p.innings.filter(i => i.runs >= lo && i.runs < hi).length }));
+  const yMax = Math.max(50, Math.ceil(c.high / 25) * 25);
+  const hand = p.batting_style ? p.batting_style.replace(/ed$/, 'ed batter') : null;
 
   return (
     <>
-      <Panel>
-        <div className="card-head">
-          <span className="tc" style={{ background: t.color }} />
-          <div className="body">
-            <h2>{p.display_name}</h2>
-            <div className="row-flex muted" style={{ fontSize: 14 }}>
-              <TeamChip name={p.team} />
-              {p.role && <span>{p.role}</span>}
-              {p.batting_style && <span>{p.batting_style}</span>}
-              {p.country && <span>{p.country}</span>}
-            </div>
+      <section className="pf-hero" style={{ borderTopColor: t.color }}>
+        <div className="pf-id">
+          <h2>{p.display_name}</h2>
+          <div className="row-flex muted" style={{ fontSize: 14 }}>
+            <TeamChip name={p.team} />
+            {p.role && <span>{p.role}</span>}
+            {hand && <span>{hand}</span>}
+            {p.country && <span>{p.country}</span>}
           </div>
-          <div className="next">
-            {p.upcoming ? (
-              <>
-                <span className="muted" style={{ fontSize: 12.5 }}>Next match v {team(p.upcoming.match.team_a === p.team ? p.upcoming.match.team_b : p.upcoming.match.team_a).abbr}, {fmtDate(p.upcoming.match.date, false)}</span>
-                <button className="btn gold" onClick={() => go('prediction', p.player_key)}>View prediction</button>
-              </>
-            ) : <button className="btn" onClick={() => go('prediction', p.player_key)}>View prediction history</button>}
+          <div className="row-flex" style={{ marginTop: 14 }}>
+            <button className="btn" onClick={() => go('wagon', p.player_key)}>Where they hit the ball</button>
+            {p.upcoming && <button className="btn" onClick={() => go('match', p.upcoming.match.source_match_id)}>Next match preview</button>}
           </div>
         </div>
-        <div className="grid c3">
-          <Stat small label="ILT20 innings" value={c.innings} accent={t.color} />
-          <Stat small label="Runs" value={c.runs} accent={t.color} />
-          <Stat small label="Batting average" value={c.average ?? '—'} sub="runs per dismissal" accent={t.color} />
-          <Stat small label="Runs per innings" value={c.runs_per_innings} sub="what the baseline predicts" accent={t.color} />
-          <Stat small label="Strike rate" value={c.strike_rate ?? '—'} accent={t.color} />
-          <Stat small label="Highest score" value={c.high} sub={`${c.fifties} fifties`} accent={t.color} />
+        <NextUp p={p} go={go} />
+      </section>
+
+      <dl className="pf-stats">
+        <div><dt>ILT20 innings</dt><dd>{c.innings}</dd><small>{c.not_outs} not out</small></div>
+        <div><dt>Runs</dt><dd>{c.runs.toLocaleString('en-GB')}</dd><small>{c.fours} fours, {c.sixes} sixes</small></div>
+        <div><dt>Batting average</dt><dd>{c.average ?? '—'}</dd><small>runs per dismissal</small></div>
+        <div className="pf-key"><dt>Runs per innings</dt><dd>{c.runs_per_innings}</dd><small>the baseline prediction</small></div>
+        <div><dt>Strike rate</dt><dd>{c.strike_rate ?? '—'}</dd><small>runs per 100 balls</small></div>
+        <div><dt>Highest score</dt><dd>{c.high}</dd><small>{c.fifties} fifties</small></div>
+      </dl>
+
+      <Panel title="How their innings turn out" kind="Stacked bar · score bands" style={{ marginTop: 18 }}>
+        <div className="pf-bands" role="img" aria-label={bands.map(b => `${b.name}: ${b.n} innings`).join(', ')}>
+          {bands.filter(b => b.n).map(b => (
+            <span key={b.name} style={{ flex: b.n, background: b.col }} title={`${b.name}: ${b.n} of ${c.innings} innings`} />
+          ))}
         </div>
-        <div className="row-flex" style={{ marginTop: 14 }}>
-          <button className="btn" onClick={() => go('wagon', p.player_key)}>See where they hit the ball</button>
-          {p.upcoming && <button className="btn" onClick={() => go('match', p.upcoming.match.source_match_id)}>Open next match preview</button>}
+        <div className="pf-bands-l">
+          {bands.map(b => (
+            <span key={b.name}><i style={{ background: b.col }} /><b>{b.name}</b> {b.n} innings, {Math.round(b.n / c.innings * 100)}%</span>
+          ))}
         </div>
+        <p className="note">Even for a batter averaging {c.runs_per_innings} runs per innings, scores spread widely. That spread is why a single predicted number comes with a likely range.</p>
       </Panel>
 
       <Panel title="Form, innings by innings" kind="Bar chart" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
+        <div className="range-legend" style={{ marginTop: 0 }}>
+          <span><i style={{ width: 12, height: 12, background: '#FFC72C' }} />{latest} (this season)</span>
+          <span><i style={{ width: 12, height: 12, background: '#6F7FCF' }} />Earlier seasons</span>
+          <span><i style={{ width: 12, height: 12, border: '2px solid #C4CCF0', background: 'transparent' }} />Not out</span>
+          <span><svg width="22" height="10" aria-hidden><line x1="0" y1="5" x2="22" y2="5" stroke="#F4F6FF" strokeWidth="1.5" strokeDasharray="5 3" /></svg>Career runs per innings ({c.runs_per_innings})</span>
+        </div>
         <div className="chart-box" style={{ height: 300 }}>
           <ResponsiveContainer>
-            <BarChart data={form} margin={{ top: 8, right: 8, left: -14, bottom: 0 }}>
+            <BarChart data={form} margin={{ top: 22, right: 8, left: -14, bottom: 0 }} barCategoryGap={2}>
               <CartesianGrid {...grid} />
-              <XAxis dataKey="n" {...axis} />
-              <YAxis {...axis} />
-              <Tooltip {...tooltip} labelFormatter={(n) => form[n - 1]?.label} />
-              <Bar isAnimationActive={false} dataKey="runs" name="Runs scored" maxBarSize={18} fill="#8E9DEB">
-                {form.map((f, i) => <Cell key={i} fill={shade(f.season)} />)}
+              <XAxis dataKey="n" {...axis} ticks={starts.map(f => f.n)} tickFormatter={n => form[n - 1]?.season || ''} interval={0} />
+              <YAxis {...axis} domain={[0, yMax]} />
+              <Tooltip {...tooltip} cursor={{ fill: 'rgba(255,255,255,.05)' }} labelFormatter={n => form[n - 1]?.label} formatter={v => [v, 'Runs']} />
+              {starts.slice(1).map(f => <ReferenceLine key={f.n} x={f.n - 0.5} stroke="rgba(196,208,255,.22)" />)}
+              <ReferenceLine y={c.runs_per_innings} stroke="#F4F6FF" strokeWidth={1.5} strokeDasharray="5 3" />
+              <Bar isAnimationActive={false} dataKey="runs" name="Runs scored" maxBarSize={18} radius={[3, 3, 0, 0]}>
+                {form.map((f, i) => {
+                  const col = f.season === latest ? '#FFC72C' : '#6F7FCF';
+                  return <Cell key={i} fill={f.out ? col : 'rgba(0,0,0,0)'} stroke={f.out ? 'none' : col} strokeWidth={f.out ? 0 : 2} />;
+                })}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <p className="note">Runs in each ILT20 innings. Bars get brighter with each season; the latest season is gold. Predictions are on the player's prediction page.</p>
+        <p className="note">Each bar is one ILT20 innings, oldest on the left; season labels mark where each season starts. Last five: {c.last5.join(', ')}.</p>
       </Panel>
 
-      <Panel title="Season by season" kind="Table" csv={() => p.seasons} csvName={`seasons_${p.player_key}`} style={{ marginTop: 18 }}>
-        <div className="tablewrap">
-          <table className="data">
-            <thead><tr><th>Season</th><th>Team</th><th className="n">Inns</th><th className="n">Runs</th><th className="n">Avg</th><th className="n">SR</th><th className="n">Best</th></tr></thead>
-            <tbody>{p.seasons.map(s => (
-              <tr key={s.season}><td>{s.season}</td><td><TeamChip name={s.team} abbr /></td><td className="n">{s.innings}</td>
-                <td className="n best">{s.runs}</td><td className="n">{s.average ?? '—'}</td><td className="n">{s.strike_rate ?? '—'}</td><td className="n">{s.high}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
-      </Panel>
+      <div className="grid c2" style={{ marginTop: 18 }}>
+        <Panel title="Season by season" kind="Table" csv={() => p.seasons} csvName={`seasons_${p.player_key}`}>
+          <div className="tablewrap">
+            <table className="data">
+              <thead><tr><th>Season</th><th>Team</th><th className="n">Inns</th><th className="n">Runs</th><th className="n">Avg</th><th className="n">SR</th><th className="n">50s</th><th className="n">Best</th></tr></thead>
+              <tbody>{p.seasons.map(s => (
+                <tr key={s.season}><td>{s.season}</td><td><TeamChip name={s.team} abbr /></td><td className="n">{s.innings}</td>
+                  <td className="n best">{s.runs}</td><td className="n">{s.average ?? '—'}</td><td className="n">{s.strike_rate ?? '—'}</td>
+                  <td className="n">{s.fifties}</td><td className="n">{s.high}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </Panel>
 
-      <Panel title="Recent innings" csv={() => p.innings} csvName={`innings_${p.player_key}`} style={{ marginTop: 18 }}>
-        <div className="tablewrap">
-          <table className="data">
-            <thead><tr><th>Date</th><th>Season</th><th>For</th><th>Against</th><th>Venue</th><th className="n">Pos</th><th className="n">Runs</th><th className="n">Balls</th><th className="n">4s</th><th className="n">6s</th></tr></thead>
-            <tbody>{p.innings.slice(-12).reverse().map((i, n) => (
-              <tr key={n}><td>{fmtDate(i.date, false)}</td><td className="muted">{i.season}</td>
-                <td><TeamChip name={i.team} abbr /></td><td><TeamChip name={i.opposition} abbr /></td>
-                <td className="muted">{i.venue}</td><td className="n">{i.pos ?? '—'}</td>
-                <td className="n best">{i.runs}{i.out ? '' : '*'}</td><td className="n">{i.balls}</td><td className="n">{i.fours}</td><td className="n">{i.sixes}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
-      </Panel>
+        <Panel title="Recent innings" kind="Table" csv={() => p.innings} csvName={`innings_${p.player_key}`}>
+          <div className="tablewrap">
+            <table className="data">
+              <thead><tr><th>Date</th><th>Against</th><th>Ground</th><th className="n">Pos</th><th className="n">Runs</th><th className="n">Balls</th><th className="n">4s</th><th className="n">6s</th></tr></thead>
+              <tbody>{p.innings.slice(-10).reverse().map((i, n) => (
+                <tr key={n}><td className="nowrap">{new Date(i.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                  <td><TeamChip name={i.opposition} abbr /></td><td className="muted" title={i.venue}>{shortVenue(i.venue)}</td>
+                  <td className="n">{i.pos ?? '—'}</td>
+                  <td className="n best">{i.runs}{i.out ? '' : '*'}</td><td className="n">{i.balls}</td><td className="n">{i.fours}</td><td className="n">{i.sixes}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className="note">* not out. Full list in the CSV.</p>
+        </Panel>
+      </div>
     </>
   );
 }
