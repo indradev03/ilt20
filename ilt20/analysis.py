@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, db, evaluate, features as feat, history, labels as lbl, \
-    predict, train
+    predict, train, wagon
 
 BT_PREFIX = "backtest_"
 
@@ -273,7 +273,8 @@ def preview(match_id):
     versions = sorted({(x["experiment"], x["model_version"]) for x in docs})
     return {
         "match": {k: m.get(k) for k in ("source_match_id", "team_a", "team_b", "venue",
-                                        "date", "status", "match_no", "match_number")},
+                                        "date", "status", "match_no", "match_number",
+                                        "result", "toss", "target")},
         "source": source,
         "is_backtest": any(x.get("is_backtest") for x in docs),
         "due_now": due, "due_reason": reason,
@@ -394,15 +395,11 @@ def profile(player_key):
               "runs_per_innings": round(c["runs"].mean(), 2),
               "strike_rate": round(c["runs"].sum() / balls * 100, 1) if balls else None,
               "high": int(c["runs"].max()), "fifties": int((c["runs"] >= 50).sum()),
+              "thirties": int((c["runs"] >= 30).sum()),
+              "under_ten": int((c["runs"] < 10).sum()),
+              "not_outs": int(len(c) - outs),
+              "fours": int(c["fours"].fillna(0).sum()), "sixes": int(c["sixes"].fillna(0).sum()),
               "last5": [int(x) for x in c["runs"].tail(5)]}
-    ev = list(d.evaluations.find({"player_key": player_key,
-                                  "model_name": {"$in": ["random_forest", "player_avg"]}}))
-    pva = [{"match_id": e["match_id"], "experiment": e["experiment"],
-            "experiment_label": lbl.experiment_label(e["experiment"]),
-            "model": lbl.model_label(e["model_name"]), "version": e.get("model_version"),
-            "version_label": lbl.version_label(e.get("model_version")),
-            "is_backtest": bool(e.get("is_backtest")),
-            "predicted": e["predicted_runs"], "actual": e["actual_runs"]} for e in ev]
     upcoming = None
     team = c["batting_team"].iloc[-1]
     sq = d.players.find_one({"player_key": player_key, "season": config.SEASON5_LABEL})
@@ -417,10 +414,11 @@ def profile(player_key):
     return {"player_key": player_key,
             "display_name": history.display_name(player_key, (sq or {}).get("display_name")),
             "team": team, "role": (sq or {}).get("role"),
-            "batting_style": (sq or {}).get("batting_style"),
+            "batting_style": (sq or {}).get("batting_style") or
+            {"R": "Right Handed", "L": "Left Handed"}.get(wagon.batting_hands().get(player_key)),
             "country": (sq or {}).get("country"),
             "career": career, "seasons": seasons, "innings": inns,
-            "predicted_vs_actual": pva, "upcoming": upcoming}
+            "upcoming": upcoming}
 
 
 # ----------------------------------------------------------------------
@@ -617,6 +615,85 @@ def home_summary():
                                                              "team_b", "date", "status", "venue")}},
         "accuracy": acc,
     }
+
+
+HISTORY_MODELS = ["random_forest", "xgboost", "linear_regression"]
+
+
+def prediction_history(kind="genuine", experiment="expanding", player=None, match_id=None):
+    """Prediction history as saved batches, newest match first.
+
+    A batch is one (match, model version) of the chosen approach: when it
+    was saved against the match start, and per batter the three models'
+    expected runs, the player-average baseline saved with it and the runs
+    actually scored. kind: genuine (sequential), backtest or early.
+    Read-only: nothing is recomputed."""
+    import re
+    d = db.get_db()
+    early = evaluate.early_versions()
+    season = {m["source_match_id"]: m for m in _season_matches()}
+    q = {"experiment": {"$in": [experiment, "baseline"]}}
+    if match_id:
+        q["match_id"] = str(match_id)
+    if player and player.strip():
+        rx = {"$regex": re.escape(player.strip()), "$options": "i"}
+        q["$or"] = [{"player_key": rx}, {"display_name": rx}]
+    docs = list(d.predictions.find(q, {"_id": 0, "by_innings": 0, "backtest_note": 0}))
+
+    def kind_of(p):
+        if p.get("is_backtest"):
+            return "backtest"
+        return "early" if (str(p["match_id"]), p["model_version"]) in early else "genuine"
+
+    counts = {"genuine": 0, "backtest": 0, "early": 0}
+    batches, base = {}, {}
+    for p in docs:
+        k = kind_of(p)
+        if p["experiment"] == "baseline":
+            base[(p["match_id"], k, p["player_key"])] = p["predicted_runs"]
+            continue
+        counts[k] += 1
+        if k != kind:
+            continue
+        b = batches.setdefault((p["match_id"], p["model_version"]), {"rows": {}, "saved": []})
+        b["saved"].append(p["created_at"])
+        r = b["rows"].setdefault(p["player_key"], {
+            "player_key": p["player_key"], "name": p.get("display_name") or p["player_key"],
+            "team": p.get("team"), "pred": {}})
+        r["pred"][p["model_name"]] = round(float(p["predicted_runs"]), 1)
+
+    mids = list({m for m, _ in batches})
+    actual = {}
+    for e in d.evaluations.find({"match_id": {"$in": mids}},
+                                {"_id": 0, "match_id": 1, "player_key": 1, "actual_runs": 1}):
+        actual[(e["match_id"], e["player_key"])] = e["actual_runs"]
+
+    out = []
+    for (mid, ver), b in batches.items():
+        m = season.get(mid, {})
+        start = m.get("date") and pd.Timestamp(m["date"]).tz_localize(config.MATCH_TZ) \
+            .tz_convert("UTC").tz_localize(None)
+        saved = min(b["saved"])
+        scored = m.get("status") == "completed" and bool(m.get("data_final"))
+        rows = []
+        for r in b["rows"].values():
+            a = actual.get((mid, r["player_key"]))
+            rf = r["pred"].get("random_forest")
+            rows.append({**r, "baseline": base.get((mid, kind, r["player_key"])),
+                         "actual": None if a is None else int(a),
+                         "batted": a is not None,
+                         "error": None if a is None or rf is None else round(rf - a, 1)})
+        rows.sort(key=lambda r: (r["team"] or "", -(r["pred"].get("random_forest") or 0)))
+        out.append({
+            "match_id": mid, "model_version": ver, "version_label": lbl.version_label(ver),
+            "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+            "team_a": m.get("team_a"), "team_b": m.get("team_b"), "venue": m.get("venue"),
+            "start": m.get("date"), "saved_at": saved,
+            "lead_hours": None if start is None else round((start - pd.Timestamp(saved)).total_seconds() / 3600, 1),
+            "scored": scored, "rows": rows})
+    out.sort(key=lambda b: (str(b["start"] or ""), str(b["saved_at"])), reverse=True)
+    return {"kind": kind, "experiment": experiment, "counts": counts, "models": HISTORY_MODELS,
+            "batches": out}
 
 
 def recent_predictions():

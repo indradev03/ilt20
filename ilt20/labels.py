@@ -169,6 +169,7 @@ def label_doc(doc):
         doc["version_label"] = version_label(doc["model_version"])
     if "version" in doc:
         doc["version_label"] = version_label(doc["version"])
+        doc["pipeline"] = version_info(doc["version"]).get("pipeline")
     if doc.get("best_model"):
         doc["best_model_label"] = model_label(doc["best_model"])
     return doc

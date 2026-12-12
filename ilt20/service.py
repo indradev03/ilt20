@@ -143,6 +143,14 @@ def list_predictions(match_id: str = None, player_key: str = None,
     return {"count": len(docs), "predictions": docs}
 
 
+@app.get("/history")
+def prediction_history(kind: str = Query("genuine", pattern="^(genuine|backtest|early)$"),
+                       experiment: str = Query("expanding", pattern="^(expanding|static)$"),
+                       player: str = None, match_id: str = None):
+    """Saved prediction batches with actual runs (History page)."""
+    return _jsonable(analysis.prediction_history(kind, experiment, player, match_id))
+
+
 @app.get("/predictions/compare")
 def predictions_compare(match_id: str, version: str = "latest"):
     """Per-batter x per-model prediction table for one match.
@@ -333,6 +341,16 @@ def methodology():
     s14 = cards[cards["source"] == "kaggle_s1_4"]
     s5 = cards[cards["source"] == "ilt20_feed"]
     reg = analysis._validation_reg()
+    early = evaluate.early_versions()
+    genuine = database.predictions.aggregate([
+        {"$match": {"is_backtest": {"$ne": True}}},
+        {"$group": {"_id": {"m": "$match_id", "v": "$model_version"}, "n": {"$sum": 1}}}])
+    n_early = n_genuine = 0
+    for g in genuine:
+        if (str(g["_id"]["m"]), g["_id"]["v"]) in early:
+            n_early += g["n"]
+        else:
+            n_genuine += g["n"]
     return _jsonable({
         "data": {
             "s1_4_matches": int(s14["match_id"].nunique()),
@@ -341,7 +359,8 @@ def methodology():
             "s5_innings": int(len(s5)),
             "players": int(cards["player_key"].nunique()),
             "wagon_shots": database.wagon_shots.estimated_document_count(),
-            "predictions": database.predictions.count_documents({"is_backtest": {"$ne": True}}),
+            "predictions": n_genuine,
+            "early_predictions": n_early,
             "backtest_predictions": database.predictions.count_documents({"is_backtest": True}),
         },
         "features": feat.feature_documentation(),
