@@ -44,7 +44,9 @@ ilt20/
                    /players/{k}/accuracy (actual v predicted per match),
                    /players/{k}/prediction (next innings + chances + per-model
                    accuracy), /predictions/recent (side list: next + last
-                   match batters),
+                   match batters), /history (saved batches per match x
+                   version: genuine / backtest / early, saved-v-start time,
+                   all models + baseline + actual runs; read-only),
                    /export/{name}.csv, /methodology)
   bands.py         score-band probabilities (under 20 / 20-49 / 50+) per
                    batter: Random Forest classifier vs league-average and
@@ -153,7 +155,10 @@ Mongo must be running (`mongod` service already installed on this machine).
   captures a half-drawn chart.
 - **Wagon wheel**: historical shot analysis only (S1-4 Kaggle coords
   ~363px canvas + S5 feed coords ~600px canvas, normalised per source).
-  Not a future-shot predictor.
+  Not a future-shot predictor. Fielding sectors depend on batting hand
+  (`wagon.SECTORS_RH`, mirrored for left-handers; limits from the S1-4
+  `shot_direction` labels, 93% agreement); hand from S5 squads, then the
+  S1-4 `batting_style_striker`.
 
 ## MongoDB collections
 
