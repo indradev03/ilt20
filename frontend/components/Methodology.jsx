@@ -1,118 +1,284 @@
 'use client';
+// Method & export: how the predictions are made and checked, in the order
+// the pipeline runs, with live figures and every CSV for the thesis.
 import React, { useEffect, useState } from 'react';
 import { api, API } from '../lib/api';
-import { Panel, Stat, Spinner, n2 } from './ui';
+import { Spinner, n2 } from './ui';
 import { useLabels } from '../lib/labels';
+import { team } from '../lib/teams';
+import { MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
+
+const fmt = v => (v == null ? '—' : Number(v).toLocaleString('en-GB'));
+
+// model inputs grouped by what they describe (unknown codes fall into "Other")
+const GROUPS = [
+  ['Career record', 'Everything the batter has done in the ILT20 so far.',
+    ['hist_innings', 'hist_runs', 'hist_avg', 'hist_sr', 'hist_dot_pct', 'hist_boundary_pct']],
+  ['Recent form', 'How the last few innings went, and how long ago.',
+    ['last1_runs', 'last3_runs_avg', 'last5_runs_avg', 'last3_sr', 'last5_runs_total', 'last_batting_pos', 'days_since_last_innings']],
+  ['Venue and opponent', 'Record at this ground and against this team.',
+    ['hist_avg_at_venue', 'venue_innings', 'hist_avg_vs_opposition', 'opp_innings', 'venue_avg_score']],
+  ['Match and teams', 'The setting of the innings itself.',
+    ['team_avg_score', 'opp_avg_score', 'innings_no', 'batting_team', 'opposition', 'venue']],
+];
+
+const SECTIONS = [
+  ['data', 'The data'], ['inputs', 'What the models look at'], ['models', 'The models'],
+  ['rolling', 'One match at a time'], ['checking', 'How predictions are checked'],
+  ['fair', 'Keeping the test fair'], ['limits', 'Limitations'], ['downloads', 'Downloads'],
+];
+
+const EXPORT_TITLE = {
+  predictions: 'Predictions', evaluations: 'Scored predictions', leaderboard: 'Accuracy by approach',
+  validation: 'Held-out test results', batting_cards: 'Batting innings', calibration: 'Likely-range calibration',
+  band_forecasts: 'Scoring-chance forecasts', band_evaluations: 'Scored scoring chances',
+};
+
+function Section({ n, id, title, lede, children }) {
+  return (
+    <section className="meth-sec" id={`m-${id}`}>
+      <div className="meth-sec-head">
+        <span className="home-step-n">{n}</span>
+        <h2>{title}</h2>
+      </div>
+      {lede && <p className="meth-lede">{lede}</p>}
+      {children}
+    </section>
+  );
+}
+
+function Season({ matches, next }) {
+  if (!matches?.length) return null;
+  const nextId = next && String(next.source_match_id);
+  const state = m => (String(m.source_match_id) === nextId ? 'next'
+    : m.status === 'completed' && m.data_final ? 'done' : 'wait');
+  return (
+    <>
+      <div className="meth-strip" role="list" aria-label="Season 5 fixtures">
+        {matches.map((m, i) => {
+          const s = state(m);
+          const t = `Match ${m.match_no || i + 1}: ${team(m.team_a).abbr} v ${team(m.team_b).abbr}, `
+            + (s === 'done' ? 'played and scored' : s === 'next' ? 'predicted now' : 'not predicted yet');
+          return <span key={m.source_match_id} role="listitem" className={`meth-chip ${s}`} title={t} aria-label={t}>{m.match_no || i + 1}</span>;
+        })}
+      </div>
+      <div className="range-legend" style={{ marginTop: 10 }}>
+        <span><i className="meth-chip done sw" /> Played, predictions scored, model retrained</span>
+        <span><i className="meth-chip next sw" /> Next match: the only one predicted</span>
+        <span><i className="meth-chip wait sw" /> Later: waits its turn</span>
+      </div>
+    </>
+  );
+}
 
 export default function Methodology() {
   const L = useLabels();
   const [m, setM] = useState(null);
   const [ex, setEx] = useState([]);
+  const [h, setH] = useState(null);
+  const [matches, setMatches] = useState(null);
   useEffect(() => {
     api('/methodology').then(setM).catch(() => setM({ error: true }));
     api('/exports').then(r => setEx(r.exports || [])).catch(() => {});
+    api('/home').then(setH).catch(() => {});
+    // Season 5 fixtures only (the endpoint's default season), in date order
+    api('/matches?limit=100').then(r => setMatches((r.matches || []).slice()
+      .sort((a, b) => new Date(a.date) - new Date(b.date)))).catch(() => {});
   }, []);
   if (!m) return <Spinner />;
-  if (m.error) return <div className="empty">Could not load the methodology. Check that the backend is running on port 8000.</div>;
+  if (m.error) return <div className="empty">Could not load the method. Check that the backend is running on port 8000.</div>;
+
   const d = m.data;
   const v = m.validation || {};
   const vrows = [...Object.entries(v.metrics || {}), ...Object.entries(v.baselines || {})]
     .map(([k, x]) => ({ k, name: L.model(k), base: k.startsWith('baseline'), ...x })).sort((a, b) => a.mae - b.mae);
+  const vmax = Math.max(...vrows.map(r => r.mae), 1);
+  const labelOf = f => m.feature_labels?.[f] || f;
+  const known = new Set(GROUPS.flatMap(g => g[2]));
+  const all = [...(m.features?.numeric_features || []), ...(m.features?.categorical_features || [])];
+  const other = all.filter(f => !known.has(f));
+  const groups = [...GROUPS.map(([t, s, fs]) => [t, s, fs.filter(f => all.includes(f))]),
+    ...(other.length ? [['Other', '', other]] : [])].filter(g => g[2].length);
+  const season = h?.season;
+  const desc = k => L.raw.models?.[k]?.description || '';
+  const go = id => document.getElementById(`m-${id}`)?.scrollIntoView({ block: 'start',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   return (
-    <div>
+    <div className="meth">
       <div className="view-head">
         <div>
           <h1>Method &amp; export</h1>
-          <p className="sub">How the predictions are made and checked, with every table available to download for the thesis.</p>
+          <p className="sub">How every number on this dashboard is made and checked, in the order the system runs, with each table available to download.</p>
         </div>
       </div>
 
-      <div className="grid c4" style={{ marginBottom: 18 }}>
-        <Stat label="Seasons 1–4 matches" value={d.s1_4_matches} sub={`${d.s1_4_innings} batter innings`} />
-        <Stat label="Season 5 matches used" value={d.s5_matches_completed} sub={`${d.s5_innings} batter innings`} />
-        <Stat label="Genuine predictions" value={d.predictions} sub={`plus ${d.backtest_predictions} back-test`} />
-        <Stat label="Tracked shots" value={d.wagon_shots} sub="for the wagon wheel" />
-      </div>
+      <nav className="meth-toc" aria-label="On this page">
+        {SECTIONS.map(([id, t], i) => (
+          <button key={id} onClick={() => go(id)}><b>{i + 1}</b>{t}</button>
+        ))}
+      </nav>
 
-      <div className="grid side">
-        <Panel>
-          <div className="prose">
-            <h3 style={{ marginTop: 0 }}>What is predicted</h3>
-            <p>The number of runs each batter will score in their next ILT20 innings. Only ILT20 data is used:
-              Seasons 1–4 ball-by-ball records and completed Season 5 matches from the official feed.</p>
-
-            <h3>What the models look at</h3>
-            <p>Every input is calculated only from innings played <b>before</b> the match being predicted:</p>
-            <ul>
-              {(m.features?.numeric_features || []).map(f => <li key={f}>{m.feature_labels?.[f] || f}</li>)}
-              <li>Batting team, opposition and venue</li>
-            </ul>
-
-            <h3>Three approaches</h3>
-            <ul>
-              {['static', 'expanding', 'baseline'].map(e => <li key={e}><b>{L.experiment(e)}</b>: {L.experimentHelp(e)}</li>)}
-            </ul>
-            <p>Each model approach runs three algorithms: {['linear_regression', 'random_forest', 'xgboost'].map(L.model).join(', ')}.</p>
-
-            <h3>Keeping it fair</h3>
-            <ul>
-              <li>Features for a match never include that match, or any other match played on the same day.</li>
-              <li>Models are tested on the latest 25% of matches by date, never on a random split.</li>
-              <li>A live match is ignored until it has finished.</li>
-              <li>Predictions are saved once and never edited. A corrected model adds a new version alongside the old one.</li>
-            </ul>
-
-            <h3>When predictions are made</h3>
-            <p>Predictions roll forward one match at a time. Only the next fixture is ever predicted, and only once every
-              earlier match has finished and its final scorecard has been loaded. When match N finishes, its runs are added to the
-              history, the retrained model is updated, and match N+1 is predicted using matches 1 to N. Nothing further ahead is
-              predicted. If a match's scorecard is not final before the next match starts, that next match gets no saved prediction and
-              is covered by the back-test instead. A match abandoned without a result stops blocking the queue {m.timing?.stale_hours} hours after its start.</p>
-
-            <h3>Versions</h3>
-            <ul>
-              {Object.entries(L.raw.pipelines || {}).map(([k, p]) => <li key={k}><b>{p.name} ({k})</b>: {p.description}</li>)}
-            </ul>
-
-            <h3>Back-test</h3>
-            <p>Season 5 matches played before the system was running had no saved prediction. They are replayed using only
-              data available before each match, including retraining the Retrained Model on the matches before it. These are
-              always labelled <i>back-test</i> and kept separate from genuine pre-match predictions.</p>
-
-            <h3>Limitations</h3>
-            <ul>
-              <li>Individual T20 scores are very noisy. Even the best model misses by about 15 runs per batter on average,
-                only slightly better than each player's own average.</li>
-              <li>Batters with no ILT20 innings yet cannot be predicted.</li>
-              <li>Whether a batter actually bats is not predicted; only batters who batted are scored.</li>
-              <li>The likely range comes from how actual scores spread around similar predictions in testing. It is a guide, not a guarantee.</li>
-            </ul>
+      <Section n={1} id="data" title="The data"
+        lede="Only ILT20 data is used. Seasons 1–4 teach the models; Season 5 is what they predict, and each finished Season 5 match is added to what they learn from.">
+        <div className="grid c2">
+          <div className="meth-card">
+            <h3>Seasons 1–4</h3>
+            <p className="muted">Ball-by-ball records from a public dataset, cleaned into one batting card per batter per innings.</p>
+            <dl className="meth-figs">
+              <div><dt>Matches</dt><dd>{fmt(d.s1_4_matches)}</dd></div>
+              <div><dt>Batter innings</dt><dd>{fmt(d.s1_4_innings)}</dd></div>
+              <div><dt>Runs</dt><dd>{fmt(d.s1_4_runs)}</dd></div>
+            </dl>
           </div>
-        </Panel>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <Panel title="Held-out test" csv={() => vrows} csvName="validation_test">
-            <p className="note" style={{ marginTop: 0 }}>{v.version_label}</p>
-            <table className="data">
-              <thead><tr><th>Model</th><th className="n">Avg miss</th><th className="n">R²</th></tr></thead>
-              <tbody>{vrows.map(r => (
-                <tr key={r.k}><td>{r.name}{r.base && <span className="muted"> (baseline)</span>}</td>
-                  <td className="n best">{n2(r.mae)}</td><td className="n">{r.r2?.toFixed(3)}</td></tr>
-              ))}</tbody>
-            </table>
-          </Panel>
-          <Panel title="Downloads">
-            <p className="note" style={{ marginTop: 0 }}>CSV files open in Excel. Charts across the dashboard also have a “Save image” button.</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
-              {ex.map(e => (
-                <a key={e.name} className="btn" style={{ textDecoration: 'none', textAlign: 'left' }} href={API + e.url} download>
-                  Download {e.name.replace('_', ' ')}<br /><span className="muted" style={{ fontWeight: 400, fontSize: 12.5 }}>{e.description}</span>
-                </a>
-              ))}
-            </div>
-          </Panel>
+          <div className="meth-card">
+            <h3>Season 5 ({season?.label || '2026/27'})</h3>
+            <p className="muted">The official ILT20 match feed: fixtures, squads, final scorecards and ball-by-ball with shot positions.</p>
+            <dl className="meth-figs">
+              <div><dt>Matches finished</dt><dd>{fmt(d.s5_matches_completed)}{season ? <small> of {season.fixtures}</small> : null}</dd></div>
+              <div><dt>Batter innings</dt><dd>{fmt(d.s5_innings)}</dd></div>
+              <div><dt>Players, all seasons</dt><dd>{fmt(d.players)}</dd></div>
+            </dl>
+          </div>
         </div>
-      </div>
+        <p className="note">Players appear under different names across sources (“JM Bairstow” in the dataset, “Jonny Bairstow” in the feed), so every name is matched to one player before anything is calculated.
+          {' '}The wagon wheel uses {fmt(d.wagon_shots)} tracked shots from all five seasons.</p>
+      </Section>
+
+      <Section n={2} id="inputs" title="What the models look at"
+        lede={`The target is ${(m.features?.target || 'the runs a batter scores in one innings').replace(/^./, c => c.toLowerCase())}. For each batter the models get ${all.length} inputs, every one calculated only from innings played before the match being predicted.`}>
+        <div className="meth-groups">
+          {groups.map(([t, s, fs]) => (
+            <div key={t} className="meth-card">
+              <h3>{t} <span className="meth-count">{fs.length}</span></h3>
+              {s && <p className="muted">{s}</p>}
+              <ul className="meth-list">{fs.map(f => <li key={f}>{labelOf(f)}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section n={3} id="models" title="The models"
+        lede="Three machine-learning algorithms predict runs. Each is judged against a baseline that uses no model at all: a model is only useful if it beats it.">
+        <div className="tablewrap">
+          <table className="data meth-models">
+            <thead><tr><th>Method</th><th>How it works</th></tr></thead>
+            <tbody>
+              {['linear_regression', 'random_forest', 'xgboost'].map(k => (
+                <tr key={k}>
+                  <td><i className="meth-key" style={{ background: MODEL_COLOR[k] }} />{L.model(k)}</td>
+                  <td>{desc(k)}</td>
+                </tr>
+              ))}
+              <tr>
+                <td><i className="meth-key" style={{ border: `2px dashed ${BASELINE_COLOR}` }} />{L.model('player_avg')} <span className="muted">(baseline)</span></td>
+                <td>{desc('player_avg')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="grid c2" style={{ marginTop: 18 }}>
+          {['static', 'expanding'].map(e => (
+            <div key={e} className="meth-card">
+              <h3>{L.experiment(e)}</h3>
+              <p>{L.experimentHelp(e)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="note">Each algorithm runs in both ways, so every innings gets six model predictions plus the baseline.
+          The scoring chances (under 20, 20–49, 50+) come from a separate {L.model('forest')}, checked against simple baselines in the same way.</p>
+      </Section>
+
+      <Section n={4} id="rolling" title="One match at a time"
+        lede="Predictions move through the season in order. Only the next match is ever predicted, from every match finished before it.">
+        <Season matches={matches} next={season?.next} />
+        <ol className="meth-flow">
+          <li><b>Match N finishes.</b> Its final scorecard is loaded; a match still in progress is ignored.</li>
+          <li><b>Predictions are scored.</b> Each saved prediction is compared with the runs actually made.</li>
+          <li><b>The Retrained Model learns.</b> Match N joins its training data.</li>
+          <li><b>Match N+1 is predicted</b> from matches 1 to N, and the predictions are saved before it starts.</li>
+        </ol>
+        <p className="note">If match N's scorecard is not final before match N+1 starts, N+1 gets no saved prediction and is covered by the back-test instead.
+          A match abandoned without a result stops blocking the queue {m.timing?.stale_hours} hours after its start.</p>
+      </Section>
+
+      <Section n={5} id="checking" title="How predictions are checked"
+        lede="Every stored prediction belongs to exactly one of three groups, and they are never mixed.">
+        <div className="grid c3">
+          <div className="meth-card meth-kind">
+            <div className="meth-big">{fmt(d.predictions)}</div>
+            <h3>Genuine</h3>
+            <p>Saved before the match under the one-match-at-a-time rule. The strongest evidence, and the default everywhere.</p>
+          </div>
+          <div className="meth-card meth-kind">
+            <div className="meth-big">{fmt(d.backtest_predictions)}</div>
+            <h3>Back-test</h3>
+            <p>Season 5 matches played before the system ran, replayed afterwards with only the data and models available before each one. Always labelled.</p>
+          </div>
+          <div className="meth-card meth-kind muted-kind">
+            <div className="meth-big">{fmt(d.early_predictions)}</div>
+            <h3>Early</h3>
+            <p>An early bulk run saved days ahead from one model, before the rule existed. Kept for the record, left out of every accuracy figure.</p>
+          </div>
+        </div>
+
+        <div className="meth-card" style={{ marginTop: 18 }}>
+          <h3>Before the season: held-out test</h3>
+          <p className="muted">Models were first tested on the latest 25% of Seasons 1–4 matches by date ({fmt(vrows[0]?.n)} innings), never on a random split. Lower average miss is better.</p>
+          <div className="meth-bars">
+            {vrows.map(r => (
+              <div key={r.k} className="meth-bar">
+                <span>{r.name}{r.base && <span className="muted"> (baseline)</span>}</span>
+                <span className="meth-bar-track"><span style={r.base
+                  ? { width: `${r.mae / vmax * 100}%`, border: `2px dashed ${BASELINE_COLOR}`, background: 'transparent' }
+                  : { width: `${r.mae / vmax * 100}%`, background: MODEL_COLOR[r.k] || BASELINE_COLOR }} /></span>
+                <b>{n2(r.mae)}</b>
+              </div>
+            ))}
+          </div>
+          <p className="note">{v.version_label}. Average miss in runs per innings.</p>
+        </div>
+      </Section>
+
+      <Section n={6} id="fair" title="Keeping the test fair">
+        <ul className="meth-checks">
+          <li><b>No peeking.</b> Inputs for a match never include that match, or any match played on the same day.</li>
+          <li><b>Tested on the future.</b> Models are tested on later matches than they learned from, never a random mix.</li>
+          <li><b>Finished matches only.</b> A live match is ignored until its final scorecard is in.</li>
+          <li><b>Never edited.</b> A prediction is saved once. A corrected model adds a new version beside the old one.</li>
+          <li><b>Same innings for everyone.</b> Models are compared only on innings every one of them predicted.</li>
+          <li><b>Always against a baseline.</b> Every accuracy figure sits next to the player's own average.</li>
+        </ul>
+        {Object.keys(L.raw.pipelines || {}).length > 0 && (
+          <p className="note">Versions: {Object.entries(L.raw.pipelines).map(([k, p]) => `${p.name} (${k}): ${p.description}`).join(' ')}</p>
+        )}
+      </Section>
+
+      <Section n={7} id="limits" title="Limitations">
+        <div className="meth-limits">
+          <ul>
+            <li>Individual T20 scores are very noisy. The best models miss by about {h?.accuracy ? Math.round(h.accuracy.model_mae) : 15} runs per batter on average, only a little better than each player's own average.</li>
+            <li>Point predictions stay close to the average, so big innings are under-predicted.</li>
+            <li>Batters with no ILT20 innings yet cannot be predicted.</li>
+            <li>Whether a batter actually bats is not predicted; only batters who batted are scored.</li>
+            <li>The likely range comes from how real scores spread around similar predictions in testing. It is a guide, not a guarantee.</li>
+            <li>The wagon wheel describes where shots went in the past. It does not predict future shots.</li>
+          </ul>
+        </div>
+      </Section>
+
+      <Section n={8} id="downloads" title="Downloads"
+        lede="CSV files that open in Excel, for the thesis tables. Every chart on the dashboard also has a Save image button.">
+        <div className="meth-dl">
+          {ex.map(e => (
+            <a key={e.name} href={API + e.url} download className="meth-dl-item">
+              <span className="meth-dl-tag">CSV</span>
+              <span><b>{EXPORT_TITLE[e.name] || e.name.replace(/_/g, ' ')}</b><small>{e.description}</small></span>
+              <span className="meth-dl-go">Download</span>
+            </a>
+          ))}
+        </div>
+      </Section>
     </div>
   );
 }
