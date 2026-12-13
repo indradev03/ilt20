@@ -148,8 +148,17 @@ Mongo must be running (`mongod` service already installed on this machine).
   `backtest_` version prefix; evaluation summaries exclude them unless
   `include_backtest=true`.
 - **Dashboard** (`frontend/`): broadcast-style theme in `app/globals.css`
-  (tokens on `:root`), team colours in `components/teams.js`, chart styling
-  in `components/theme.js`. Hash routes: `#match/<id>`, `#player/<KEY>` (full profile: statistics
+  (tokens on `:root`), team colours in `lib/teams.js`, chart styling
+  in `lib/theme.js`. Dark (default) and light themes: every colour is a
+  CSS variable on `:root`, overridden under `:root[data-theme='light']`;
+  never hard-code a theme colour in a component (use `var(--x)` or
+  `rgba(var(--x-rgb), a)`). The top-bar switch calls
+  `lib/colorMode.js` (`setColorMode`, saved in localStorage
+  `ilt20-theme`, applied before first paint by `app/layout.js`). Canvas
+  and computed colours (wagon wheel, heatmap ramp) read `useColorMode()`
+  / `cssVar()` and redraw on a switch; "Save image" writes resolved
+  colours into each exported SVG. Model and team colours are the same in
+  both themes. Hash routes: `#match/<id>`, `#player/<KEY>` (full profile: statistics
   only), `#prediction/<KEY>` (prediction analysis, same player list),
   `#wagon/<KEY>`. Recharts animations are off so "Save image" never
   captures a half-drawn chart.
