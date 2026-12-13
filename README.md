@@ -21,6 +21,9 @@ is over. A wagon-wheel module analyses historical shot directions.
   future ones.
 - **Dashboard**: a Next.js app with match centre, player profiles,
   prediction analysis, models and methodology pages, and CSV exports.
+  It has a dark theme (the default) and a light theme. The sun/moon switch
+  at the top right changes between them, and your choice is remembered.
+  Charts and saved chart images follow the theme on screen.
 
 ## Methodology safeguards
 
