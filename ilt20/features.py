@@ -332,7 +332,7 @@ def align_columns(X_train, X_pred):
 
 
 def feature_documentation():
-    """Human-readable feature documentation for the thesis write-up."""
+    """Human-readable feature documentation for the report write-up."""
     return {
         "target": "Total runs scored by a batter in a single innings",
         "leakage_policy": (

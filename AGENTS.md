@@ -1,6 +1,6 @@
 # ILT20 Individual Batting Score Prediction & Wagon Wheel Analysis
 
-Academic thesis project. Predicts individual batter runs in ILT20 Season 5
+Research project. Predicts individual batter runs in ILT20 Season 5
 (2026/27) using models trained on Seasons 1-4 ball-by-ball data, with a
 historical shot-direction (wagon wheel) analysis and automatic
 actual-vs-predicted evaluation.
@@ -100,7 +100,7 @@ The FastAPI service is API only (`/` returns links; docs at `/docs`).
 
 Mongo must be running (`mongod` service already installed on this machine).
 
-## Key invariants (thesis requirements)
+## Key invariants (methodology requirements)
 
 - **No leakage**: `FeatureBuilder` processes cards grouped by date;
   features for a target innings only see strictly earlier dates. Live

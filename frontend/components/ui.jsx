@@ -1,7 +1,7 @@
 'use client';
 import React, { useRef } from 'react';
 
-// ---------- downloads (thesis export) ----------
+// ---------- downloads (CSV / image export) ----------
 export function downloadCSV(rows, name) {
   if (!rows?.length) return;
   const cols = Array.from(rows.reduce((s, r) => { Object.keys(r).forEach(k => s.add(k)); return s; }, new Set()));

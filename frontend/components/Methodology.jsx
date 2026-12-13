@@ -1,6 +1,6 @@
 'use client';
 // Method & export: how the predictions are made and checked, in the order
-// the pipeline runs, with live figures and every CSV for the thesis.
+// the pipeline runs, with live figures and every CSV for the report.
 import React, { useEffect, useState } from 'react';
 import { api, API } from '../lib/api';
 import { Spinner, n2 } from './ui';
@@ -268,7 +268,7 @@ export default function Methodology() {
       </Section>
 
       <Section n={8} id="downloads" title="Downloads"
-        lede="CSV files that open in Excel, for the thesis tables. Every chart on the dashboard also has a Save image button.">
+        lede="CSV files that open in Excel, for report tables. Every chart on the dashboard also has a Save image button.">
         <div className="meth-dl">
           {ex.map(e => (
             <a key={e.name} href={API + e.url} download className="meth-dl-item">

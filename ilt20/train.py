@@ -106,7 +106,7 @@ def train_all(cards=None, test_frac=0.25, save=True, version=None):
         results[name] = metrics
         trained[name] = model
 
-    # naive reference points on the same test rows (thesis baselines)
+    # naive reference points on the same test rows (reference baselines)
     train_mean = float(y_train.mean())
     results_baseline = {
         "baseline_train_mean": evaluate(y_test, np.full(len(y_test), train_mean)),
@@ -261,7 +261,7 @@ def _register_model(artifact, path):
 
 
 # ----------------------------------------------------------------------
-# Model details for the dashboard / thesis (Models page)
+# Model details for the dashboard / report (Models page)
 # ----------------------------------------------------------------------
 # settings worth reporting per model (everything else is a library default)
 _SETTINGS = {

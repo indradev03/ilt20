@@ -1,5 +1,5 @@
 """Dashboard analytics: back-test, match preview, explanations, player
-profiles, season leaderboard and thesis exports.
+profiles, season leaderboard and CSV exports.
 
 Back-test
     Season-5 matches that had no genuine pre-match prediction are replayed
@@ -853,7 +853,7 @@ def leaderboard(include_backtest=True, pipeline=None):
 
 
 # ----------------------------------------------------------------------
-# Exports (CSV for the thesis)
+# Exports (CSV for reports)
 # ----------------------------------------------------------------------
 EXPORTS = {
     "predictions": "Every saved prediction (genuine and back-test; is_early flags pre-rule early ones)",

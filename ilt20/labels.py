@@ -1,7 +1,7 @@
 """Human-readable names for everything the system stores by code.
 
 Stored identifiers (model_name, experiment, model_version, feature names)
-never change - predictions are immutable and the thesis cites them - so
+never change - predictions are immutable and reports cite them - so
 this module is the single place that turns codes into display names.
 The API attaches these labels to its responses and serves the full set
 at GET /labels for the dashboard.

@@ -207,7 +207,7 @@ export default function Overview({ go }) {
         <div className="home-hero-text">
           <h1>How many runs will each batter score in their next innings?</h1>
           <p className="home-lede">
-            A thesis project on the International League T20 (ILT20), Season 5 (2026/27). Machine-learning models learn from four seasons
+            A research project on the International League T20 (ILT20), Season 5 (2026/27). Machine-learning models learn from four seasons
             of ball-by-ball data, predict every batter's runs one match at a time, and are checked against the real score after each match.
           </p>
           <div className="row-flex">
