@@ -156,7 +156,7 @@ export default function PlayerAccuracy({ k, model, exp, onPick, genuineOnly }) {
               <CartesianGrid {...grid} />
               <XAxis dataKey="x" {...axis} tickFormatter={(v, i) => (data[i] && !data[i].batted ? `${v} DNB` : v)} />
               <YAxis {...axis} domain={[0, top]} ticks={Array.from({ length: top / 25 + 1 }, (_, i) => i * 25)} label={{ value: 'Runs', angle: -90, position: 'insideLeft', offset: 18, fill: C.dim, fontSize: 12 }} />
-              <Tooltip content={<Tip rows={rows} />} cursor={{ fill: 'rgba(255,255,255,.04)' }} />
+              <Tooltip content={<Tip rows={rows} />} cursor={{ fill: 'rgba(var(--tint-rgb), .04)' }} />
               <Bar isAnimationActive={false} dataKey="span" barSize={4}>
                 {data.map(r => <Cell key={r.match_id} fill={r.error > 0 ? OVER : UNDER} />)}
               </Bar>

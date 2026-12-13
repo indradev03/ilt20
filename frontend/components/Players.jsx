@@ -9,7 +9,7 @@ import { axis, grid, tooltip } from '../lib/theme';
 
 const shortVenue = v => (v || '').replace(/ International Cricket Stadium| Cricket Stadium|,.*$/g, '') || '—';
 // ordered score bands: one hue, light to dark
-const BANDS = [['Under 10', 0, 10, '#3B4C9A'], ['10–29', 10, 30, '#5A72D6'], ['30–49', 30, 50, '#8AB6FF'], ['50+', 50, 1e9, '#E6F0FF']];
+const BANDS = [['Under 10', 0, 10, 'var(--band-1)'], ['10–29', 10, 30, 'var(--band-2)'], ['30–49', 30, 50, 'var(--band-3)'], ['50+', 50, 1e9, 'var(--band-4)']];
 
 function NextUp({ p, go }) {
   const [pr, setPr] = useState(null);
@@ -105,10 +105,10 @@ function Profile({ k, go }) {
 
       <Panel title="Form, innings by innings" kind="Bar chart" png csv={() => form} csvName={`form_${p.player_key}`} style={{ marginTop: 18 }}>
         <div className="range-legend" style={{ marginTop: 0 }}>
-          <span><i style={{ width: 12, height: 12, background: '#FFC72C' }} />{latest} (this season)</span>
+          <span><i style={{ width: 12, height: 12, background: 'var(--gold)' }} />{latest} (this season)</span>
           <span><i style={{ width: 12, height: 12, background: '#6F7FCF' }} />Earlier seasons</span>
-          <span><i style={{ width: 12, height: 12, border: '2px solid #C4CCF0', background: 'transparent' }} />Not out</span>
-          <span><svg width="22" height="10" aria-hidden><line x1="0" y1="5" x2="22" y2="5" stroke="#F4F6FF" strokeWidth="1.5" strokeDasharray="5 3" /></svg>Career runs per innings ({c.runs_per_innings})</span>
+          <span><i style={{ width: 12, height: 12, border: '2px solid var(--soft)', background: 'transparent' }} />Not out</span>
+          <span><svg width="22" height="10" aria-hidden><line x1="0" y1="5" x2="22" y2="5" stroke="var(--chalk)" strokeWidth="1.5" strokeDasharray="5 3" /></svg>Career runs per innings ({c.runs_per_innings})</span>
         </div>
         <div className="chart-box" style={{ height: 300 }}>
           <ResponsiveContainer>
@@ -116,12 +116,12 @@ function Profile({ k, go }) {
               <CartesianGrid {...grid} />
               <XAxis dataKey="n" {...axis} ticks={starts.map(f => f.n)} tickFormatter={n => form[n - 1]?.season || ''} interval={0} />
               <YAxis {...axis} domain={[0, yMax]} />
-              <Tooltip {...tooltip} cursor={{ fill: 'rgba(255,255,255,.05)' }} labelFormatter={n => form[n - 1]?.label} formatter={v => [v, 'Runs']} />
-              {starts.slice(1).map(f => <ReferenceLine key={f.n} x={f.n - 0.5} stroke="rgba(196,208,255,.22)" />)}
-              <ReferenceLine y={c.runs_per_innings} stroke="#F4F6FF" strokeWidth={1.5} strokeDasharray="5 3" />
+              <Tooltip {...tooltip} cursor={{ fill: 'rgba(var(--tint-rgb), .05)' }} labelFormatter={n => form[n - 1]?.label} formatter={v => [v, 'Runs']} />
+              {starts.slice(1).map(f => <ReferenceLine key={f.n} x={f.n - 0.5} stroke="var(--line-strong)" />)}
+              <ReferenceLine y={c.runs_per_innings} stroke="var(--chalk)" strokeWidth={1.5} strokeDasharray="5 3" />
               <Bar isAnimationActive={false} dataKey="runs" name="Runs scored" maxBarSize={18} radius={[3, 3, 0, 0]}>
                 {form.map((f, i) => {
-                  const col = f.season === latest ? '#FFC72C' : '#6F7FCF';
+                  const col = f.season === latest ? 'var(--gold)' : '#6F7FCF';
                   return <Cell key={i} fill={f.out ? col : 'rgba(0,0,0,0)'} stroke={f.out ? 'none' : col} strokeWidth={f.out ? 0 : 2} />;
                 })}
               </Bar>

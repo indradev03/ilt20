@@ -4,9 +4,9 @@ import { Panel } from './ui';
 import { team } from '../lib/teams';
 
 export const BAND = {
-  quiet: { label: 'Under 20', color: 'rgba(196,208,255,0.28)' },
-  solid: { label: '20 to 49', color: '#6FB7FF' },
-  big: { label: '50+', color: '#FFC72C' },
+  quiet: { label: 'Under 20', color: 'rgba(var(--tint-rgb), 0.22)' },
+  solid: { label: '20 to 49', color: 'var(--sky)' },
+  big: { label: '50+', color: 'var(--gold)' },
 };
 export const pc = v => (v == null ? '—' : `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`);
 

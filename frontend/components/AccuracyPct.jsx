@@ -20,9 +20,9 @@ const pc = v => (v == null ? '—' : `${Math.round(v)}%`);
 const short = e => (e === 'static' ? 'Fixed' : 'Retrained');
 const SAME = 2; // percentage points either side of the player average counted as "same"
 const PERF = {
-  good: { color: 'var(--teal)', bg: 'rgba(43,212,164,.14)', icon: '▲' },
-  same: { color: C.dim, bg: 'rgba(163,174,219,.14)', icon: '●' },
-  bad: { color: 'var(--red)', bg: 'rgba(255,84,104,.14)', icon: '▼' },
+  good: { color: 'var(--teal)', bg: 'rgba(var(--teal-rgb), .14)', icon: '▲' },
+  same: { color: C.dim, bg: 'rgba(var(--tint-rgb), .10)', icon: '●' },
+  bad: { color: 'var(--red)', bg: 'rgba(var(--red-rgb), .14)', icon: '▼' },
   ref: { color: C.dim, bg: 'transparent', icon: '' },
   none: { color: C.faint, bg: 'transparent', icon: '' },
 };
@@ -119,7 +119,7 @@ export default function AccuracyPct({ pair, L, scope, matches = { order: [], inf
                     <td style={{ textAlign: 'right' }}>{x.keys.length}</td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        <div style={{ flex: 1, maxWidth: 150, height: 10, background: 'rgba(255,255,255,.07)', position: 'relative' }}>
+                        <div style={{ flex: 1, maxWidth: 150, height: 10, background: 'rgba(var(--tint-rgb), .07)', position: 'relative' }}>
                           <div style={{ position: 'absolute', inset: 0, width: `${x.acc}%`, background: st.fill === 'none' ? 'transparent' : st.fill,
                             border: `2px ${st.dash ? 'dashed' : 'solid'} ${st.stroke}`, boxSizing: 'border-box' }} />
                         </div>

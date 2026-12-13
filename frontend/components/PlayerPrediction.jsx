@@ -103,14 +103,14 @@ function ModelSpread({ ex }) {
       {W > 0 && (
         <svg width={W} height={H} role="img" aria-label={`Expected runs. ${desc}. Likely range ${Math.round(lo)} to ${Math.round(up)}.`}>
           {ex.range && <>
-            <rect x={x(lo)} y={top - 4} width={x(up) - x(lo)} height={rows.length * rh + 4} fill="rgba(111,183,255,.10)" />
-            <line x1={x(lo)} x2={x(lo)} y1={top - 12} y2={top + rows.length * rh} stroke="rgba(111,183,255,.55)" />
-            <line x1={x(up)} x2={x(up)} y1={top - 12} y2={top + rows.length * rh} stroke="rgba(111,183,255,.55)" />
-            <line x1={x(lo)} x2={x(up)} y1={top - 12} y2={top - 12} stroke="rgba(111,183,255,.55)" />
+            <rect x={x(lo)} y={top - 4} width={x(up) - x(lo)} height={rows.length * rh + 4} fill="rgba(var(--sky-rgb), .10)" />
+            <line x1={x(lo)} x2={x(lo)} y1={top - 12} y2={top + rows.length * rh} stroke="rgba(var(--sky-rgb), .55)" />
+            <line x1={x(up)} x2={x(up)} y1={top - 12} y2={top + rows.length * rh} stroke="rgba(var(--sky-rgb), .55)" />
+            <line x1={x(lo)} x2={x(up)} y1={top - 12} y2={top - 12} stroke="rgba(var(--sky-rgb), .55)" />
             <text x={(x(lo) + x(up)) / 2} y={top - 17} textAnchor="middle" className="pp-svg-range">likely range {Math.round(lo)}–{Math.round(up)} runs</text>
           </>}
           {ticks.map(v => <g key={v}>
-            <line x1={x(v)} x2={x(v)} y1={top} y2={top + rows.length * rh} stroke="rgba(196,208,255,.08)" />
+            <line x1={x(v)} x2={x(v)} y1={top} y2={top + rows.length * rh} stroke="var(--grid)" />
             <text x={x(v)} y={H - 6} textAnchor="middle" className="pp-svg-dim">{v}</text>
           </g>)}
           <text x={W} y={top - 17} textAnchor="end" className="pp-svg-dim">Retrained · Fixed</text>
@@ -120,21 +120,21 @@ function ModelSpread({ ex }) {
             const head = r.m === 'random_forest';
             return (
               <g key={r.m}>
-                {i > 0 && <line x1={0} x2={W} y1={cy - rh / 2} y2={cy - rh / 2} stroke="rgba(196,208,255,.10)" />}
+                {i > 0 && <line x1={0} x2={W} y1={cy - rh / 2} y2={cy - rh / 2} stroke="var(--grid)" />}
                 {r.m !== 'baseline' && <circle cx={8} cy={cy} r={5} fill={col} />}
                 <text x={r.m === 'baseline' ? 0 : 20} y={cy + 5} className={`pp-svg-label${head ? ' head' : ''}`}>{name(r.m)}</text>
                 {r.m === 'baseline' ? (
                   r.ret != null && <>
                     <rect x={x(r.ret) - 6} y={cy - 6} width={12} height={12} transform={`rotate(45 ${x(r.ret)} ${cy})`}
-                      fill="#15215A" stroke={BASELINE_COLOR} strokeWidth={2} strokeDasharray="3 2" />
+                      fill="var(--board)" stroke={BASELINE_COLOR} strokeWidth={2} strokeDasharray="3 2" />
                     <text x={W} y={cy + 5} textAnchor="end" className="pp-svg-val">{n1(r.ret)}</text>
                   </>
                 ) : <>
                   {r.ret != null && r.fix != null && <line x1={x(r.fix)} x2={x(r.ret)} y1={cy} y2={cy} stroke={col} strokeWidth={3} strokeOpacity={0.45} />}
-                  {r.fix != null && <circle cx={x(r.fix)} cy={cy} r={6.5} fill="#15215A" stroke={col} strokeWidth={2.5}><title>{MODEL_NAME[r.m]}, Fixed: {n1(r.fix)}</title></circle>}
+                  {r.fix != null && <circle cx={x(r.fix)} cy={cy} r={6.5} fill="var(--board)" stroke={col} strokeWidth={2.5}><title>{MODEL_NAME[r.m]}, Fixed: {n1(r.fix)}</title></circle>}
                   {r.ret != null && <>
-                    {head && <circle cx={x(r.ret)} cy={cy} r={12} fill="none" stroke="#FFC72C" strokeWidth={2} />}
-                    <circle cx={x(r.ret)} cy={cy} r={7} fill={col} stroke="#15215A" strokeWidth={1.5}><title>{MODEL_NAME[r.m]}, Retrained: {n1(r.ret)}</title></circle>
+                    {head && <circle cx={x(r.ret)} cy={cy} r={12} fill="none" stroke="var(--gold)" strokeWidth={2} />}
+                    <circle cx={x(r.ret)} cy={cy} r={7} fill={col} stroke="var(--board)" strokeWidth={1.5}><title>{MODEL_NAME[r.m]}, Retrained: {n1(r.ret)}</title></circle>
                   </>}
                   <text x={W} y={cy + 5} textAnchor="end" className="pp-svg-val">
                     <tspan className={head ? 'head' : ''}>{n1(r.ret)}</tspan><tspan className="pp-svg-dim" dx="6">{n1(r.fix)}</tspan>
@@ -146,11 +146,11 @@ function ModelSpread({ ex }) {
         </svg>
       )}
       <div className="range-legend" style={{ marginTop: 6, marginBottom: 0 }}>
-        <span><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="5.5" fill="#C4CCF0" /></svg>Retrained Model</span>
-        <span><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="5" fill="none" stroke="#C4CCF0" strokeWidth="2" /></svg>Fixed Model</span>
+        <span><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="5.5" fill="var(--soft)" /></svg>Retrained Model</span>
+        <span><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="5" fill="none" stroke="var(--soft)" strokeWidth="2" /></svg>Fixed Model</span>
         <span><svg width="14" height="14" aria-hidden><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="none" stroke={BASELINE_COLOR} strokeWidth="2" strokeDasharray="3 2" /></svg>Player average</span>
-        <span><svg width="16" height="16" aria-hidden><circle cx="8" cy="8" r="6.5" fill="none" stroke="#FFC72C" strokeWidth="2" /></svg>Headline</span>
-        <span><i style={{ width: 16, height: 10, background: 'rgba(111,183,255,.18)', border: '1px solid rgba(111,183,255,.55)' }} />Likely range</span>
+        <span><svg width="16" height="16" aria-hidden><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--gold)" strokeWidth="2" /></svg>Headline</span>
+        <span><i style={{ width: 16, height: 10, background: 'rgba(var(--sky-rgb), .18)', border: '1px solid rgba(var(--sky-rgb), .55)' }} />Likely range</span>
       </div>
     </div>
   );
@@ -166,7 +166,7 @@ function Chances({ n }) {
   const lg = n.league_rates || {};
   const own = b.baseline_player || {};
   const ins = b.insights || {};
-  const rows = [['big', '50+', '#FFC72C'], ['solid', '20 to 49', '#6FB7FF'], ['quiet', 'Under 20', '#8E9BD6']];
+  const rows = [['big', '50+', 'var(--gold)'], ['solid', '20 to 49', 'var(--sky)'], ['quiet', 'Under 20', '#8E9BD6']];
   const vs = lg.big != null ? (b.chance_50 > lg.big * 1.25 ? 'well above' : b.chance_50 < lg.big * 0.8 ? 'below' : 'close to') : null;
   return (
     <>
@@ -187,9 +187,9 @@ function Chances({ n }) {
         ))}
       </div>
       <div className="range-legend" style={{ marginTop: 8 }}>
-        <span><i style={{ width: 14, height: 10, background: '#6FB7FF' }} />This match ({n.band_model || 'model'})</span>
-        <span><i style={{ width: 2, height: 14, background: '#F4F6FF' }} />League rate</span>
-        <span><i style={{ width: 0, height: 14, borderLeft: '2px dashed #FF8A5B' }} />Own ILT20 history</span>
+        <span><i style={{ width: 14, height: 10, background: 'var(--sky)' }} />This match ({n.band_model || 'model'})</span>
+        <span><i style={{ width: 2, height: 14, background: 'var(--chalk)' }} />League rate</span>
+        <span><i style={{ width: 0, height: 14, borderLeft: '2px dashed var(--coral)' }} />Own ILT20 history</span>
       </div>
       {ins.last5?.length > 0 && (
         <div className="pp-last5">
@@ -270,7 +270,7 @@ function Record({ perf, sel, onPick, genuineOnly, setGenuineOnly }) {
             </table>
           </div>
           <div className="range-legend" style={{ marginTop: 8 }}>
-            <span><i style={{ width: 2, height: 14, background: '#F4F6FF' }} />Player average baseline: {n1(bmae)} runs average miss</span>
+            <span><i style={{ width: 2, height: 14, background: 'var(--chalk)' }} />Player average baseline: {n1(bmae)} runs average miss</span>
             <span className="muted">Lowest miss in gold. Pick a cell to chart that model below.</span>
           </div>
           <p className="note">Average miss = how far each prediction was from the runs scored, averaged over the {s(scored[0]).n} innings this player batted.

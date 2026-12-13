@@ -7,6 +7,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import { Panel } from './ui';
 import { team } from '../lib/teams';
+import { cssVar, useColorMode } from '../lib/colorMode';
 
 const GOLD = '255,199,44', BLUE = '111,183,255', CHALK = '244,246,255';
 // sides get their own hues: gold and blue already mean six and four here
@@ -20,8 +21,12 @@ const wedge = (s, hand) => {
   return hand === 'L' ? [180 - hi, 180 - lo] : [lo, hi];
 };
 
+// The field, rope and shots sit on green grass and keep one look in both
+// themes; only what is drawn on the page background (stands, sector names,
+// percentages) takes the theme's colours.
 function draw(cv, shots, summary, view) {
   if (!cv) return;
+  const page = { tint: cssVar('--tint-rgb'), dim: cssVar('--dim'), chalk: cssVar('--chalk'), gold: cssVar('--gold') };
   const dpr = window.devicePixelRatio || 1;
   const W = cv.clientWidth, H = Math.max(360, Math.min(640, W));
   cv.style.height = `${H}px`;
@@ -37,7 +42,7 @@ function draw(cv, shots, summary, view) {
   const rad = d => d * Math.PI / 180;
 
   // stands and field
-  ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.beginPath(); ctx.arc(cx, cy, R + (small ? 30 : 46), 0, 7); ctx.fill();
+  ctx.fillStyle = `rgba(${page.tint},.06)`; ctx.beginPath(); ctx.arc(cx, cy, R + (small ? 30 : 46), 0, 7); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
   for (let x = cx - R, i = 0; x < cx + R; x += R / 6, i++) {
     ctx.fillStyle = i % 2 ? '#1C6E4C' : '#19643F'; ctx.fillRect(x, cy - R, R / 6 + 1, 2 * R);
@@ -112,8 +117,8 @@ function draw(cv, shots, summary, view) {
     const half = ctx.measureText(name).width / 2 + 4;
     const lx = Math.min(W - half, Math.max(half, cx + Math.cos(a) * (R + off)));
     const ly = cy - Math.sin(a) * (R + off);
-    ctx.fillStyle = '#A3AEDB'; ctx.fillText(name, lx, ly - 4);
-    ctx.fillStyle = top && s.sector === top.sector ? '#FFC72C' : '#F4F6FF';
+    ctx.fillStyle = page.dim; ctx.fillText(name, lx, ly - 4);
+    ctx.fillStyle = top && s.sector === top.sector ? page.gold : page.chalk;
     ctx.font = `800 ${small ? 15 : 18}px "Big Shoulders Display", sans-serif`;
     ctx.fillText(`${Math.round(pct[s.sector] || 0)}%`, lx, ly + (small ? 12 : 15));
   });
@@ -133,6 +138,7 @@ function draw(cv, shots, summary, view) {
 }
 
 export default function WagonWheel({ arg, go }) {
+  const mode = useColorMode(); // redraw the canvas on a theme switch
   const [players, setPlayers] = useState([]);
   const [opts, setOpts] = useState({ seasons: [], venues: [], oppositions: [] });
   const [key, setKey] = useState(arg || '');
@@ -173,7 +179,7 @@ export default function WagonWheel({ arg, go }) {
     run();
     window.addEventListener('resize', run);
     return () => window.removeEventListener('resize', run);
-  }, [shots, summary, view]);
+  }, [shots, summary, view, mode]);
 
   const player = players.find(p => p.player_key === key);
   const byName = useMemo(() => Object.fromEntries(players.map(p => [p.name.toLowerCase(), p.player_key])), [players]);
@@ -235,7 +241,7 @@ export default function WagonWheel({ arg, go }) {
             {view === 'shots' ? (<>
               <span><svg width="22" height="12" aria-hidden><path d="M1 11 Q11 -3 21 9" fill="none" stroke="#FFC72C" strokeWidth="2.2" /><circle cx="21" cy="9" r="2.4" fill="#FFC72C" /></svg>Six (curve shows the ball in the air)</span>
               <span><i style={{ width: 18, height: 3, background: '#6FB7FF' }} />Four</span>
-              <span><i style={{ width: 18, height: 2, background: 'rgba(244,246,255,.5)' }} />1s, 2s and 3s</span>
+              <span><i style={{ width: 18, height: 2, background: '#B9C1E0' }} />1s, 2s and 3s</span>
             </>) : (
               <span><i style={{ width: 54, height: 10, background: 'linear-gradient(90deg, rgba(255,199,44,.08), rgba(255,199,44,.7))' }} />Fewer runs to more runs</span>
             )}

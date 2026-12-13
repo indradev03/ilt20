@@ -1,25 +1,35 @@
 'use client';
 // Model x match heatmap: does one model win consistently, or does the match
 // decide? Rows = model versions + the no-model baseline, columns = matches in
-// date order. Single-hue scale where BRIGHTER IS ALWAYS BETTER (higher
-// accuracy, or smaller average miss), so the toggle never flips the meaning.
+// date order. Single-hue scale where MORE CONTRAST WITH THE PLATE IS ALWAYS
+// BETTER (higher accuracy, or smaller average miss), so the toggle never flips
+// the meaning: brighter on the dark theme, deeper blue on the light theme.
 import React, { useMemo, useState } from 'react';
 import { Panel } from './ui';
 import { C, MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
 import { perMatch } from '../lib/compare';
+import { useColorMode } from '../lib/colorMode';
 import { team } from '../lib/teams';
 
-// Single-hue blue ramp, dark -> near white (validated as an ordinal ramp on
-// #15215A: monotone lightness, ΔL >= 0.06 per step, darkest step 2.08:1).
-const RAMP = ['#3150B0', '#3B6FDC', '#5A93F4', '#8AB6FF', '#BAD5FF', '#E6F0FF'];
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const STOPS = RAMP.map(rgb);
-const mix = t => {
-  const x = Math.max(0, Math.min(1, t)) * (STOPS.length - 1);
-  const i = Math.min(STOPS.length - 2, Math.floor(x)), f = x - i;
-  return `rgb(${STOPS[i].map((a, k) => Math.round(a + (STOPS[i + 1][k] - a) * f)).join(',')})`;
+// Single-hue blue ramps, worst -> best. Dark theme: dark -> near white
+// (validated as an ordinal ramp on #15215A: monotone lightness, ΔL >= 0.06
+// per step, darkest step 2.08:1). Light theme: the same hue, pale -> deep,
+// so the best cells stand out from the white plate.
+const RAMPS = {
+  dark: ['#3150B0', '#3B6FDC', '#5A93F4', '#8AB6FF', '#BAD5FF', '#E6F0FF'],
+  light: ['#DCE8FB', '#B3CDF5', '#7FA9EC', '#4F84DE', '#2F62C4', '#1C3F94'],
 };
-const HIGHLIGHT = '#FFC72C'; // gold: best-in-match outline, a hue the ramp never uses
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const STOPS = { dark: RAMPS.dark.map(rgb), light: RAMPS.light.map(rgb) };
+const mixer = mode => t => {
+  const st = STOPS[mode];
+  const x = Math.max(0, Math.min(1, t)) * (st.length - 1);
+  const i = Math.min(st.length - 2, Math.floor(x)), f = x - i;
+  return `rgb(${st[i].map((a, k) => Math.round(a + (st[i + 1][k] - a) * f)).join(',')})`;
+};
+// cell text: dark ink on pale cells, white on deep ones
+const ink = (mode, t) => (mode === 'dark' ? (t > 0.4 ? '#0B1440' : C.chalk) : (t > 0.5 ? '#FFFFFF' : '#0B1440'));
+const HIGHLIGHT = 'var(--gold)'; // best-in-match outline, a hue the ramp never uses
 
 const CELL_W = 36, CELL_H = 30, LABEL_W = 190, SUM_W = 66, HEAD_H = 30, GAP = 2;
 
@@ -34,6 +44,8 @@ function Seg({ value, options, onChange, label }) {
 export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
   const [metric, setMetric] = useState('acc');
   const [hover, setHover] = useState(null);
+  const mode = useColorMode();
+  const mix = mixer(mode), RAMP = RAMPS[mode];
 
   const data = useMemo(() => {
     const ids = (matches.order.length ? matches.order : pair.matches).filter(m => pair.matches.includes(m));
@@ -95,8 +107,8 @@ export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
         options={[['acc', `Accuracy ±${tol}`], ['mae', 'Average miss']]} />}>
       <p className="note" style={{ marginTop: 0 }}>
         Each cell is one model in one match: {metric === 'mae' ? 'the average miss in runs' : `the % of batters predicted within ±${tol} runs`}.
-        <b> Brighter = better.</b> A gold outline marks the best version in that match.
-        If one model were truly better, its row would be bright all the way across; if the match decides, whole columns turn bright or dark together.
+        <b> {mode === 'dark' ? 'Brighter' : 'Deeper blue'} = better.</b> A gold outline marks the best version in that match.
+        If one model were truly better, its row would be {mode === 'dark' ? 'bright' : 'deep'} all the way across; if the match decides, whole columns turn {mode === 'dark' ? 'bright or dark' : 'deep or pale'} together.
       </p>
       <div style={{ overflowX: 'auto' }} onMouseLeave={() => setHover(null)}>
         <svg width={W} height={H} role="img" aria-label="Heatmap of accuracy per model per match" style={{ display: 'block', fontFamily: 'var(--body)' }}>
@@ -131,7 +143,7 @@ export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
                       <rect x={x + GAP / 2} y={y + GAP / 2} width={CELL_W - GAP} height={CELL_H - GAP} fill={mix(t)}
                         stroke={isBest ? HIGHLIGHT : (hover?.r === r && hover?.c === c ? C.chalk : 'none')} strokeWidth={isBest ? 2.5 : 1.5} />
                       <text x={x + CELL_W / 2} y={y + CELL_H / 2 + 4} textAnchor="middle" fontSize={11}
-                        fill={t > 0.4 ? '#0B1440' : C.chalk} fontWeight={isBest ? 700 : 400}>{fmt(cell.v)}</text>
+                        fill={ink(mode, t)} fontWeight={isBest ? 700 : 400}>{fmt(cell.v)}</text>
                     </g>
                   );
                 })}
@@ -143,7 +155,7 @@ export default function MatchHeatmap({ rows, pair, matches, tol, L, scope }) {
               </g>
             );
           })}
-          {/* legend: gradient, brighter = better */}
+          {/* legend: gradient, worse -> better */}
           <g transform={`translate(${LABEL_W},${HEAD_H + grid.length * CELL_H + 22})`}>
             <defs>
               <linearGradient id="hm-grad" x1="0" x2="1" y1="0" y2="0">

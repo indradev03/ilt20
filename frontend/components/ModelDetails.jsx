@@ -78,7 +78,7 @@ export function FeatureImportance({ d, L, source }) {
           }} />
           {/* alternating row bands: each feature's three dots read as one group */}
           {shown.map((f, i) => (i % 2 === 0 ? <ReferenceArea key={f} x1={lo} x2={hi} y1={i - 0.5} y2={i + 0.5}
-            fill="#FFFFFF" fillOpacity={0.045} stroke="none" ifOverflow="hidden" /> : null))}
+            fill="var(--chalk)" fillOpacity={0.045} stroke="none" ifOverflow="hidden" /> : null))}
           <ReferenceLine x={0} stroke={C.faint} />
           <Scatter isAnimationActive={false} data={points} shape={<Dot />}>
             <ErrorBar dataKey="err" direction="x" width={0} stroke={C.dim} strokeWidth={1.5} />

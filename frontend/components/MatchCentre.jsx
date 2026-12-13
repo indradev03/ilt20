@@ -291,7 +291,7 @@ export default function MatchCentre({ arg, go }) {
                     : pv.is_backtest ? <span>back-test, replayed with pre-match data</span> : null}</p>
               <div className="range-legend">
                 <span><i style={{ width: 4, height: 14, background: 'var(--gold)' }} />Prediction</span>
-                <span><i style={{ width: 22, height: 10, background: 'rgba(111,183,255,.35)', border: '1px solid rgba(111,183,255,.6)' }} />Middle half of actual scores for similar predictions</span>
+                <span><i style={{ width: 22, height: 10, background: 'rgba(var(--sky-rgb), .35)', border: '1px solid rgba(var(--sky-rgb), .6)' }} />Middle half of actual scores for similar predictions</span>
                 {m.status !== 'scheduled' && <span><i style={{ width: 11, height: 11, borderRadius: '50%', background: 'var(--teal)' }} />Actual runs</span>}
                 <span className="muted">Bar runs from 0 to {scaleFor(pv.teams)}. Click a batter to see why.</span>
               </div>

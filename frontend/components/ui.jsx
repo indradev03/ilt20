@@ -23,6 +23,17 @@ const SKIP = el => el.closest?.('.actions, button, select, input, [data-export="
 function svgImage(svg) {
   const { width, height } = svg.getBoundingClientRect();
   const clone = svg.cloneNode(true);
+  // the standalone image has no stylesheet: write the theme's resolved
+  // colours (CSS variables, class rules) onto the copy
+  const src = [svg, ...svg.querySelectorAll('*')], dst = [clone, ...clone.querySelectorAll('*')];
+  src.forEach((el, i) => {
+    const out = dst[i];
+    const themed = a => /var\(/.test(el.getAttribute(a) || '');
+    if (!el.getAttribute('class') && !['fill', 'stroke', 'stop-color', 'style'].some(themed)) return;
+    const cs = getComputedStyle(el);
+    out.style.fill = cs.fill; out.style.stroke = cs.stroke;
+    if (el.tagName.toLowerCase() === 'stop') out.style.stopColor = cs.stopColor;
+  });
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   clone.setAttribute('width', width); clone.setAttribute('height', height);
   const font = getComputedStyle(svg).fontFamily;
