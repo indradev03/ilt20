@@ -46,10 +46,10 @@ is over. A wagon-wheel module analyses historical shot directions.
 - MongoDB running at `mongodb://localhost:27017` (database `ilt20`)
 - Internet access with IPv4 for the official ILT20 feeds
 
-Python packages:
+Python packages (versions pinned so the saved models load):
 
 ```bash
-pip install pandas numpy scikit-learn xgboost joblib pymongo fastapi uvicorn apscheduler requests
+pip install -r requirements.txt
 ```
 
 Dashboard packages:
@@ -120,6 +120,7 @@ ilt20/              Python package
 frontend/           Next.js 14 dashboard (Recharts)
 scripts/            service launcher, one-shot sync, v2 data migration
 data/raw/           Kaggle Season 1-4 CSVs
+requirements.txt    pinned Python packages
 artifacts/models/   trained model files
 ```
 

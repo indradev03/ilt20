@@ -74,6 +74,8 @@ data/
                    feed sample (format reference; not read by code)
   backups/         local Mongo backups (git-ignored)
 artifacts/models/  trained model .pkl files
+requirements.txt   pinned Python deps (match the versions that trained
+                   the .pkl artifacts)
 ```
 
 ## Run
