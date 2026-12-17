@@ -8,7 +8,6 @@ pre-match predictions). The HTTP server starts immediately so the
 dashboard is usable while the sync runs.
 """
 import logging
-import os
 import sys
 import threading
 from pathlib import Path
@@ -39,14 +38,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(name)s %(levelname)s %(message)s")
-    from ilt20 import config
     scheduler.start()
-    # the start-up cycle writes predictions too: only where jobs are enabled
-    if config.SCHEDULER_ENABLED:
-        threading.Thread(target=_initial_sync, daemon=True).start()
-    else:
-        logging.getLogger("ilt20.startup").info("scheduler disabled: no sync, read-only API")
-    # local default 127.0.0.1:8000; a host such as Render sets HOST=0.0.0.0
-    # and assigns PORT
-    uvicorn.run("ilt20.service:app", host=os.environ.get("HOST", "127.0.0.1"),
-                port=int(os.environ.get("PORT", "8000")), reload=False)
+    threading.Thread(target=_initial_sync, daemon=True).start()
+    uvicorn.run("ilt20.service:app", host="127.0.0.1", port=8000,
+                reload=False)

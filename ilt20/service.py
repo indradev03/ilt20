@@ -18,16 +18,11 @@ from . import config, db, evaluate, features as feat, history, ingest, \
     predict, train, wagon
 
 API_KEY = os.environ.get("ILT20_API_KEY", "")
-# Sites allowed to call the API from a browser: comma-separated origins,
-# e.g. "https://inningscast.cv,https://www.inningscast.cv". Unset = any
-# site (local development).
-CORS_ORIGINS = [o.strip() for o in os.environ.get("ILT20_CORS_ORIGINS", "*").split(",")
-                if o.strip()]
 
 app = FastAPI(title="ILT20 Score Prediction & Wagon Wheel", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
