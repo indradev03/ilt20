@@ -9,8 +9,29 @@ DATA_DIR = BASE_DIR / "data"
 HIST_BALLS_CSV = DATA_DIR / "raw" / "ilt20_season1-4_ball_by_ball.csv"
 HIST_MATCHES_CSV = DATA_DIR / "raw" / "ilt20_season1-4_matches.csv"
 ARTIFACT_DIR = BASE_DIR / "artifacts"
-MODEL_DIR = ARTIFACT_DIR / "models"
+REPO_MODEL_DIR = ARTIFACT_DIR / "models"
+# Where model files are read and written. Default: artifacts/models in the
+# repository. On a host whose code folder is wiped on every deploy (Render),
+# point ILT20_MODEL_DIR at a persistent disk; the models committed to the
+# repository are copied there on start-up (missing files only, never
+# overwriting), so every retrained version is kept.
+MODEL_DIR = Path(os.environ.get("ILT20_MODEL_DIR") or REPO_MODEL_DIR)
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _seed_model_dir():
+    if MODEL_DIR.resolve() == REPO_MODEL_DIR.resolve() or not REPO_MODEL_DIR.is_dir():
+        return
+    import shutil
+    for src in REPO_MODEL_DIR.iterdir():
+        dst = MODEL_DIR / src.name
+        if src.is_file() and src.suffix in (".pkl", ".json") and not dst.exists():
+            tmp = dst.with_name(dst.name + ".part")   # never leave a half-copied model
+            shutil.copy2(src, tmp)
+            tmp.replace(dst)
+
+
+_seed_model_dir()
 
 # --- MongoDB ---
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
