@@ -14,6 +14,7 @@ import {
 import { BandAccuracy } from './Forecast';
 import { team } from '../lib/teams';
 import AccuracyPct from './AccuracyPct';
+import ActualPredicted from './ActualPredicted';
 
 const HEADLINE = seriesKey('expanding', 'random_forest');
 const f1 = v => (v == null ? '—' : v.toFixed(1));
@@ -131,7 +132,6 @@ export default function Evaluation() {
   const counts = Array(10).fill(0);
   headRows.forEach(e => counts[Math.min(9, Math.floor(Math.abs(e.predicted_runs - e.actual_runs) / 5))]++);
   const hist = counts.map((c, i) => ({ label: i === 9 ? '45+' : `${i * 5}–${i * 5 + 5}`, count: c }));
-  const maxV = Math.ceil(Math.max(10, ...headRows.map(p => Math.max(p.actual_runs, p.predicted_runs))) / 20) * 20;
   const rowsTicks = MODEL_ORDER.map((_, i) => i);
   const tickName = i => L.model(MODEL_ORDER[i]) || '';
 
@@ -272,36 +272,22 @@ export default function Evaluation() {
 
       <AccuracyPct pair={pair} L={L} scope={scope} matches={{ order, info: matchInfo }} />
 
-      <div className="grid c2" style={{ marginBottom: 16 }}>
-        <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Histogram" png>
-          <p className="note" style={{ marginTop: 0 }}>The headline model shown on match pages. Innings per size of miss (runs).</p>
-          <div className="chart-box"><ResponsiveContainer>
-            <BarChart data={hist} margin={{ top: 10, right: 10, bottom: 8, left: 0 }}>
-              <CartesianGrid {...grid} />
-              <XAxis dataKey="label" {...axis} interval={0} tick={{ ...axis.tick, fontSize: 11 }} />
-              <YAxis {...axis} allowDecimals={false} />
-              <Tooltip {...tooltip} formatter={v => [v, 'Innings']} labelFormatter={l => `Missed by ${l} runs`} />
-              <Bar isAnimationActive={false} dataKey="count" fill={MODEL_COLOR.random_forest} radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer></div>
-        </Panel>
-        <Panel title={`Actual v predicted, ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Scatter plot" png>
-          <p className="note" style={{ marginTop: 0 }}>Dots on the dashed line would be perfect predictions.</p>
-          <div className="chart-box"><ResponsiveContainer>
-            <ScatterChart margin={{ left: 0, right: 20, top: 10, bottom: 8 }}>
-              <CartesianGrid {...grid} vertical />
-              <XAxis type="number" dataKey="actual_runs" name="Actual" domain={[0, maxV]} {...axis}
-                label={{ value: 'Actual runs', position: 'insideBottom', offset: -2, fill: C.dim, fontSize: 12 }} />
-              <YAxis type="number" dataKey="predicted_runs" name="Predicted" domain={[0, maxV]} {...axis}
-                label={{ value: 'Predicted', angle: -90, position: 'insideLeft', fill: C.dim, fontSize: 12 }} />
-              <Tooltip {...tooltip} cursor={{ strokeDasharray: '3 3', stroke: C.faint }} />
-              <ReferenceLine segment={[{ x: 0, y: 0 }, { x: maxV, y: maxV }]} stroke={BASELINE_COLOR} strokeDasharray="5 4" />
-              <Scatter isAnimationActive={false} data={headRows.map(p => ({ actual_runs: p.actual_runs, predicted_runs: +p.predicted_runs.toFixed(1) }))}
-                fill={MODEL_COLOR.random_forest} fillOpacity={0.55} />
-            </ScatterChart>
-          </ResponsiveContainer></div>
-        </Panel>
-      </div>
+      <ActualPredicted pair={pair} headKey={HEADLINE}
+        title={`Actual v predicted runs, ${L.model('random_forest')}, ${L.experiment('expanding')}`}
+        scopeLabel={scope === 'backtest' ? 'back-test replays (pre-match data only)' : 'genuine pre-match predictions'} />
+
+      <Panel title={`How far off? ${L.model('random_forest')}, ${L.experiment('expanding')}`} kind="Histogram" png style={{ marginBottom: 16 }}>
+        <p className="note" style={{ marginTop: 0 }}>The headline model shown on match pages. Innings per size of miss (runs).</p>
+        <div className="chart-box" style={{ height: 260 }}><ResponsiveContainer>
+          <BarChart data={hist} margin={{ top: 10, right: 10, bottom: 8, left: 0 }}>
+            <CartesianGrid {...grid} />
+            <XAxis dataKey="label" {...axis} interval={0} tick={{ ...axis.tick, fontSize: 11 }} />
+            <YAxis {...axis} allowDecimals={false} />
+            <Tooltip {...tooltip} formatter={v => [v, 'Innings']} labelFormatter={l => `Missed by ${l} runs`} />
+            <Bar isAnimationActive={false} dataKey="count" fill={MODEL_COLOR.random_forest} radius={[4, 4, 0, 0]} maxBarSize={64} />
+          </BarChart>
+        </ResponsiveContainer></div>
+      </Panel>
 
       <BandAccuracy />
       <p className="note" style={{ marginTop: 18 }}>
