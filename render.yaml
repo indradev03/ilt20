@@ -42,5 +42,8 @@ services:
         sync: false          # paste the Atlas connection string when asked
       - key: MONGO_DB
         value: ilt20
+      # Asked for on creation, then managed in the Render dashboard. Enter 0
+      # (read-only API, no jobs) until the database has been copied to Atlas
+      # and the scheduler on your PC is stopped; then set it to 1.
       - key: SCHEDULER_ENABLED
-        value: "1"
+        sync: false
