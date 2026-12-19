@@ -410,7 +410,8 @@ def profile(player_key):
     m = _next_team_match(team)
     if m:
         upcoming = {"match": {k: m.get(k) for k in ("source_match_id", "team_a", "team_b",
-                                                    "venue", "date", "status", "match_no")}}
+                                                    "venue", "date", "status", "match_no",
+                                                    "match_number")}}
     return {"player_key": player_key,
             "display_name": history.display_name(player_key, (sq or {}).get("display_name")),
             "team": team, "role": (sq or {}).get("role"),
@@ -503,6 +504,7 @@ def player_accuracy(player_key, model="random_forest", experiment="expanding"):
         pred = float(p["predicted_runs"])
         rows.append({
             "match_id": mid, "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+            "match_number": m.get("match_number"),
             "date": m["date"], "team": p.get("team"), "opposition": opp,
             "venue": m.get("venue"),
             "predicted": round(pred, 2),
@@ -601,6 +603,7 @@ def home_summary():
             rows.append({
                 "match_id": mid,
                 "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+                "match_number": m.get("match_number"),
                 "team_a": m.get("team_a"), "team_b": m.get("team_b"), "innings": len(ks),
                 "genuine": all(not model[k].get("is_backtest") for k in ks),
                 "model_mae": round(float(np.mean([model[k]["abs_error"] for k in ks])), 1),
@@ -611,7 +614,7 @@ def home_summary():
                  "wagon_shots": d.wagon_shots.estimated_document_count(),
                  "players": int(cards["player_key"].nunique())},
         "season": {"label": config.SEASON5_LABEL, "fixtures": len(season), "completed": len(done),
-                   "next": nxt and {k: nxt.get(k) for k in ("source_match_id", "match_no", "team_a",
+                   "next": nxt and {k: nxt.get(k) for k in ("source_match_id", "match_no", "match_number", "team_a",
                                                              "team_b", "date", "status", "venue")}},
         "accuracy": acc,
     }
@@ -687,6 +690,7 @@ def prediction_history(kind="genuine", experiment="expanding", player=None, matc
         out.append({
             "match_id": mid, "model_version": ver, "version_label": lbl.version_label(ver),
             "match_no": int(m["match_no"]) if str(m.get("match_no", "")).isdigit() else None,
+            "match_number": m.get("match_number"),
             "team_a": m.get("team_a"), "team_b": m.get("team_b"), "venue": m.get("venue"),
             "start": m.get("date"), "saved_at": saved,
             "lead_hours": None if start is None else round((start - pd.Timestamp(saved)).total_seconds() / 3600, 1),
