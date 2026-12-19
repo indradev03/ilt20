@@ -5,7 +5,7 @@ import {
   ScatterChart, Scatter, LineChart, Line, ReferenceLine, ErrorBar,
 } from 'recharts';
 import { api } from '../lib/api';
-import { Panel, StatCard, ExpBadge } from './ui';
+import { Panel, StatCard, ExpBadge, Skeleton } from './ui';
 import { useLabels } from '../lib/labels';
 import { C, axis, grid, tooltip, legend, MODEL_COLOR, BASELINE_COLOR, MODEL_ORDER } from '../lib/theme';
 import {
@@ -66,13 +66,15 @@ function Tip({ active, payload, rows }) {
 export default function Evaluation() {
   const L = useLabels();
   const [evals, setEvals] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [order, setOrder] = useState([]);
   const [matchInfo, setMatchInfo] = useState({});
   const [scope, setScope] = useState('genuine');
   const [lineExp, setLineExp] = useState('expanding');
 
   useEffect(() => {
-    api('/evaluations?limit=20000&include_backtest=true').then(r => setEvals(r.evaluations || [])).catch(() => {});
+    api('/evaluations?limit=20000&include_backtest=true').then(r => setEvals(r.evaluations || [])).catch(() => {})
+      .finally(() => setLoaded(true));
     api('/matches?limit=200').then(r => {
       const ms = (r.matches || []).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
       setOrder(ms.map(m => String(m.source_match_id)));
@@ -139,6 +141,16 @@ export default function Evaluation() {
     mae: f2(r.mae), rmse: f2(r.rmse), r2: r.r2?.toFixed(3), within_10_runs: (r.within10 * 100).toFixed(1),
     vs_player_avg_pct: r.imp ? r.imp.pct.toFixed(2) : '', ci95_low: r.imp?.lo != null ? r.imp.lo.toFixed(2) : '',
     ci95_high: r.imp?.hi != null ? r.imp.hi.toFixed(2) : '', chance_better: r.imp?.pBetter != null ? r.imp.pBetter.toFixed(3) : '' }));
+
+  if (!loaded) return (
+    <div>
+      <h1>Accuracy</h1>
+      <p className="sub">Every saved prediction is scored automatically once the match ends. All models below are compared on exactly the same innings.</p>
+      <Skeleton variant="stats" text="Loading accuracy…" />
+      <div className="grid c2" style={{ margin: '16px 0' }}><Skeleton variant="chart" /><Skeleton variant="chart" /></div>
+      <Skeleton variant="table" />
+    </div>
+  );
 
   return (
     <div>

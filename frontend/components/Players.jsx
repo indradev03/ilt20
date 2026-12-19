@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell, ReferenceLine } from 'recharts';
 import { api } from '../lib/api';
-import { Panel, Spinner, fmtDate } from './ui';
+import { Panel, Spinner, Bone, fmtDate } from './ui';
 import PlayerPrediction from './PlayerPrediction';
 import { team, TEAMS, TeamChip } from '../lib/teams';
 import { axis, grid, tooltip } from '../lib/theme';
@@ -36,7 +36,7 @@ function NextUp({ p, go }) {
           <b>{Math.round(ex.headline)}</b>
           <span>expected runs{ex.range ? <>, likely {Math.round(ex.range.low)}–{Math.round(ex.range.high)}</> : null}</span>
         </div>
-      ) : <span className="muted" style={{ fontSize: 13 }}>{pr ? 'No prediction saved yet' : 'Loading…'}</span>}
+      ) : <span className="muted" style={{ fontSize: 13 }}>{pr ? 'No prediction saved yet' : <Bone w={140} h={22} className="sk-inline" />}</span>}
       <button className="btn gold" onClick={() => go('prediction', p.player_key)}>See the prediction</button>
     </div>
   );
@@ -167,13 +167,14 @@ function Profile({ k, go }) {
 export default function Players({ arg, go, view }) {
   const mode = view === 'prediction' ? 'prediction' : 'player';
   const [players, setPlayers] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [q, setQ] = useState('');
   const [tm, setTm] = useState('');
   const [current, setCurrent] = useState(true);
 
   const [recent, setRecent] = useState(null);
 
-  useEffect(() => { api('/players?limit=500').then(r => setPlayers(r.players || [])).catch(() => {}); }, []);
+  useEffect(() => { api('/players?limit=500').then(r => setPlayers(r.players || [])).catch(() => {}).finally(() => setLoaded(true)); }, []);
   // next / last match batters; refetched so the list moves on by itself
   // once a match completes and the next one is predicted
   useEffect(() => {
@@ -234,6 +235,7 @@ export default function Players({ arg, go, view }) {
             <label className="toggle"><input type="checkbox" checked={current} onChange={e => setCurrent(e.target.checked)} />Season 5 squads only</label>
           </div>
           <div className="player-list">
+            {!loaded && !recent && <Spinner variant="list" rows={8} text="Loading players…" />}
             {recent?.next && (
               <>
                 <div className="plist-head"><b>Next match</b><span>{tag(recent.next)} · {nextNote(recent.next)}</span></div>
@@ -253,10 +255,10 @@ export default function Players({ arg, go, view }) {
             )}
             {recent && (nextP.length > 0 || lastP.length > 0) && <div className="plist-head"><b>All players</b><span>by ILT20 runs</span></div>}
             {rest.map(p => row(p, <small>{team(p.team).abbr}</small>, `${p.innings} innings, ${p.runs} runs`))}
-            {!shown.length && !nextP.length && !lastP.length && <div className="empty">No players match.</div>}
+            {loaded && !shown.length && !nextP.length && !lastP.length && <div className="empty">No players match.</div>}
           </div>
         </Panel>
-        <div style={{ minWidth: 0 }}>{!k ? <Spinner /> : mode === 'prediction' ? <PlayerPrediction k={k} go={go} /> : <Profile k={k} go={go} />}</div>
+        <div style={{ minWidth: 0 }}>{!k ? (loaded ? <div className="empty">No player to show.</div> : <Spinner text="Loading player…" />) : mode === 'prediction' ? <PlayerPrediction k={k} go={go} /> : <Profile k={k} go={go} />}</div>
       </div>
     </div>
   );

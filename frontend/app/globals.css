@@ -808,6 +808,11 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
 .sk-stat { display: grid; gap: 8px; background: var(--board); border: 1px solid var(--line); padding: 14px; }
 .sk-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .sk-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.sk-inline { display: inline-block; vertical-align: middle; max-width: 100%; }
+.player-list .skeleton, .panel .skeleton { min-height: 0; }
+.ww-canvas { position: relative; }
+.ww-canvas-sk { position: absolute; top: 50%; left: 50%; z-index: 1; width: auto !important; height: 72% !important;
+  aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; }
 .btn, .seg button, .tabs button, .linklike, .pp-cell, .hist-kinds button {
   transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .08s ease; }
 .btn:active, .seg button:active, .tabs button:active, .pp-cell:active { transform: translateY(1px) scale(.98); }

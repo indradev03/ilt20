@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { Panel } from './ui';
+import { Panel, Skeleton } from './ui';
 import { team } from '../lib/teams';
 
 export const BAND = {
@@ -133,7 +133,7 @@ export function BandAccuracy() {
   React.useEffect(() => {
     import('../lib/api').then(({ api }) => api(`/bands/summary?include_backtest=${withBt}`).then(setS).catch(() => setS({ n: 0 })));
   }, [withBt]);
-  if (!s) return null;
+  if (!s) return <section style={{ marginTop: 26 }}><Skeleton variant="panel" text="Loading score-band accuracy…" /></section>;
   const val = s.validation;
   const cal = (s.calibration || []).map(c => ({ band: `${Math.round(c.lo * 100)}–${Math.round(Math.min(c.hi, 1) * 100)}%`, predicted: +(c.predicted * 100).toFixed(1), actual: +(c.actual * 100).toFixed(1), n: c.n }));
   return (

@@ -183,10 +183,14 @@ export function BacktestBadge() {
 // shimmer. `text` is read out to screen readers only.
 //   variant: page   hero + stat row + two panels (whole views)
 //            panel  one panel: heading + chart block + lines
+//            chart  one panel: heading + tall chart block
 //            table  heading + rows
+//            list   rows only (inside an open panel or list)
+//            stats  a row of four stat boxes
 //            lines  a few text lines (inside an open panel)
-const Bone = ({ w = '100%', h = 12, style, className = '' }) =>
-  <span className={`sk ${className}`} style={{ width: w, height: h, ...style }} />;
+//   Bone: one inline bar, for a value inside a line of text.
+export const Bone = ({ w = '100%', h = 12, style, className = '' }) =>
+  <span className={`sk ${className}`} style={{ width: w, height: h, ...style }} aria-hidden />;
 
 function SkLines({ n = 3 }) {
   const widths = ['92%', '78%', '85%', '64%', '88%'];
@@ -201,33 +205,37 @@ function SkPanel({ chart = true, lines = 3 }) {
     </div>
   );
 }
-function SkTable({ rows = 6 }) {
-  return (
-    <div className="sk-panel">
-      <Bone w="32%" h={18} />
-      {Array.from({ length: rows }, (_, i) => (
-        <div className="sk-row" key={i}>
-          <Bone w={28} h={28} className="sk-round" />
-          <Bone w={`${55 - (i % 3) * 8}%`} />
-          <Bone w={48} style={{ marginLeft: 'auto' }} />
-        </div>
-      ))}
+function SkRows({ rows = 6 }) {
+  return Array.from({ length: rows }, (_, i) => (
+    <div className="sk-row" key={i}>
+      <Bone w={28} h={28} className="sk-round" />
+      <Bone w={`${55 - (i % 3) * 8}%`} />
+      <Bone w={48} style={{ marginLeft: 'auto' }} />
     </div>
-  );
+  ));
+}
+function SkTable({ rows = 6 }) {
+  return <div className="sk-panel"><Bone w="32%" h={18} /><SkRows rows={rows} /></div>;
+}
+function SkStats() {
+  return <div className="sk-stats">{[0, 1, 2, 3].map(i => <div className="sk-stat" key={i}><Bone w="50%" h={26} /><Bone w="70%" h={10} /></div>)}</div>;
 }
 
-export function Skeleton({ variant = 'page', text = 'Loading…' }) {
+export function Skeleton({ variant = 'page', text = 'Loading…', rows }) {
   let body;
   if (variant === 'lines') body = <SkLines n={4} />;
-  else if (variant === 'table') body = <SkTable />;
+  else if (variant === 'table') body = <SkTable rows={rows} />;
+  else if (variant === 'list') body = <div><SkRows rows={rows} /></div>;
+  else if (variant === 'stats') body = <SkStats />;
   else if (variant === 'panel') body = <SkPanel />;
+  else if (variant === 'chart') body = <div className="sk-panel"><Bone w="38%" h={18} /><Bone h={300} className="sk-block" /></div>;
   else body = (
     <>
       <div className="sk-hero">
         <Bone w={64} h={64} className="sk-round" />
         <div className="sk-lines" style={{ flex: 1 }}><Bone w="45%" h={26} /><Bone w="30%" /></div>
       </div>
-      <div className="sk-stats">{[0, 1, 2, 3].map(i => <div className="sk-stat" key={i}><Bone w="50%" h={26} /><Bone w="70%" h={10} /></div>)}</div>
+      <SkStats />
       <div className="sk-grid"><SkPanel /><SkPanel lines={4} /></div>
     </>
   );

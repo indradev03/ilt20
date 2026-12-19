@@ -3,7 +3,7 @@
 // the held-out Seasons 1-4 test, what they rely on, and every saved version.
 import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import { Panel } from './ui';
+import { Panel, Skeleton } from './ui';
 import { useLabels } from '../lib/labels';
 import { validationRows, currentValidation } from '../lib/validation';
 import { C, MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
@@ -143,6 +143,7 @@ export default function Models({ go }) {
       <p className="sub">Three machine-learning models predict each batter's runs. This page shows how they were chosen and tested before Season 5,
         what they rely on, and every saved version. How they are doing in Season 5 is on the Accuracy page.</p>
 
+      {!data && <Skeleton variant="stats" text="Loading models…" />}
       {head && (
         <section className="mdl-hero">
           <div className="mdl-hero-main">
@@ -166,6 +167,12 @@ export default function Models({ go }) {
 
       {rows.length > 0 && <Compare rows={rows} playerAvg={playerAvg} />}
 
+      {!details && (
+        <div style={{ marginTop: 18 }}>
+          <Skeleton variant="chart" text="Loading feature importance…" />
+          <div className="grid c2" style={{ margin: '18px 0' }}><Skeleton variant="panel" /><Skeleton variant="table" rows={5} /></div>
+        </div>
+      )}
       {d && (<>
         <div style={{ marginTop: 18 }}><FeatureImportance d={d} L={L} /></div>
         <div className="grid c2" style={{ marginBottom: 18 }}>

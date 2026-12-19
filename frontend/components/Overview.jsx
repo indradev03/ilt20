@@ -218,6 +218,12 @@ export default function Overview({ go }) {
         <Answer pv={next || (matches && !upcoming.length ? last : null)} go={go} />
       </section>
 
+      {!h && (
+        <section className="home-section" id="how">
+          <h2>How it works</h2>
+          <Spinner variant="stats" text="Loading the season summary…" />
+        </section>
+      )}
       {h && !h.error && (
         <>
           <section className="home-section" id="how">
@@ -244,6 +250,7 @@ export default function Overview({ go }) {
       <section className="home-section">
         <h2>This season</h2>
         <div className="grid c2" style={{ alignItems: 'start' }}>
+          {!last && (!matches || matches.some(x => x.status === 'completed')) && <Spinner variant="table" rows={4} text="Loading the last result…" />}
           {last && (
             <Panel title={`Last result: ${team(last.match.team_a).abbr} v ${team(last.match.team_b).abbr}`}>
               <p className="note" style={{ marginTop: 0 }}>Highest predictions against what actually happened.{last.is_backtest && ' These are back-test numbers.'}</p>
@@ -267,6 +274,7 @@ export default function Overview({ go }) {
             </Panel>
           )}
           <Panel title="Coming up">
+            {!matches && <Spinner variant="list" rows={4} text="Loading fixtures…" />}
             <div className="tablewrap">
               <table className="data">
                 <tbody>{upcoming.map(m => (

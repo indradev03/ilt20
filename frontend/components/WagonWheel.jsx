@@ -5,7 +5,7 @@
 // agree. History only: this does not predict future shots.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
-import { Panel } from './ui';
+import { Panel, Skeleton, Bone } from './ui';
 import { team } from '../lib/teams';
 import { cssVar, useColorMode } from '../lib/colorMode';
 
@@ -227,7 +227,7 @@ export default function WagonWheel({ arg, go }) {
               <h2>{player?.name || 'Choose a batter'}</h2>
               <p className="muted">
                 {s ? <>{s.hand === 'L' ? 'Left-handed' : 'Right-handed'} batter{teams.length ? <>, {teams.map(t => team(t).abbr).join(' / ')}</> : null}
-                  {' · '}{s.shots.toLocaleString('en-GB')} tracked balls{filtered ? ' (filtered)' : ''}</> : loading ? 'Loading…' : 'No tracked shots for this selection.'}
+                  {' · '}{s.shots.toLocaleString('en-GB')} tracked balls{filtered ? ' (filtered)' : ''}</> : loading || !key ? <Bone w={260} h={13} className="sk-inline" /> : 'No tracked shots for this selection.'}
               </p>
             </div>
             <div className="seg" role="group" aria-label="Wheel view">
@@ -235,8 +235,11 @@ export default function WagonWheel({ arg, go }) {
               <button aria-pressed={view === 'zones'} onClick={() => setView('zones')}>Zones</button>
             </div>
           </header>
+          <div className={`ww-canvas fade-swap${loading ? ' busy' : ''}`} aria-busy={loading}>
+          {loading && !s && <Bone h="100%" className="ww-canvas-sk" />}
           <canvas ref={cv} role="img" aria-label={top ? `Wagon wheel: most runs through ${nice(top.sector)}, ${Math.round(top.run_pct)}% of runs` : 'Wagon wheel'}
             style={{ width: '100%', display: 'block' }} />
+          </div>
           <div className="range-legend" style={{ padding: '6px 4px 0' }}>
             {view === 'shots' ? (<>
               <span><svg width="22" height="12" aria-hidden><path d="M1 11 Q11 -3 21 9" fill="none" stroke="#FFC72C" strokeWidth="2.2" /><circle cx="21" cy="9" r="2.4" fill="#FFC72C" /></svg>Six (curve shows the ball in the air)</span>
@@ -250,6 +253,11 @@ export default function WagonWheel({ arg, go }) {
         </section>
 
         <div className="ww-side">
+          {!s && (loading || !key) && (<>
+            <div className="ww-stats">{[0, 1, 2, 3, 4, 5].map(i => <div key={i}><Bone w="60%" h={10} /><Bone w="45%" h={24} style={{ marginTop: 8 }} /></div>)}</div>
+            <Skeleton variant="lines" text="Loading shots…" />
+            <Skeleton variant="table" rows={8} />
+          </>)}
           {s && (<>
             <div className="ww-stats">
               <div><dt>Runs</dt><dd>{s.total_runs.toLocaleString('en-GB')}</dd></div>
