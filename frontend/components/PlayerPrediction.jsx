@@ -12,6 +12,7 @@ import { team, TeamChip } from '../lib/teams';
 import { MODEL_COLOR, BASELINE_COLOR, MODEL_ORDER } from '../lib/theme';
 import { pc } from './Forecast';
 import PlayerAccuracy from './PlayerAccuracy';
+import { matchName } from '../lib/matches';
 
 const MODEL_NAME = { linear_regression: 'Linear Regression', random_forest: 'Random Forest', xgboost: 'XGBoost' };
 const APPROACH = [['expanding', 'Retrained'], ['static', 'Fixed']];
@@ -37,7 +38,7 @@ function Hero({ d, go }) {
         </div>
         {m ? (
           <p className="pp-fixture">
-            <b>{m.status === 'live' ? 'Live now' : `Next innings: match ${m.match_no}`}</b> v <TeamChip name={n.opposition} abbr /><br />
+            <b>{m.status === 'live' ? 'Live now' : `Next innings: ${matchName(m, true)}`}</b> v <TeamChip name={n.opposition} abbr /><br />
             <span className="muted">{fmtDate(m.date)} UAE, {m.venue}</span>
           </p>
         ) : (

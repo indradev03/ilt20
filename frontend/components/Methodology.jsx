@@ -7,6 +7,7 @@ import { Spinner, n2 } from './ui';
 import { useLabels } from '../lib/labels';
 import { team } from '../lib/teams';
 import { MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
+import { stageName } from '../lib/matches';
 
 const fmt = v => (v == null ? '—' : Number(v).toLocaleString('en-GB'));
 
@@ -57,7 +58,7 @@ function Season({ matches, next }) {
       <div className="meth-strip" role="list" aria-label="Season 5 fixtures">
         {matches.map((m, i) => {
           const s = state(m);
-          const t = `Match ${m.match_no || i + 1}: ${team(m.team_a).abbr} v ${team(m.team_b).abbr}, `
+          const t = `${stageName(m) || `Match ${m.match_no || i + 1}`}: ${team(m.team_a).abbr} v ${team(m.team_b).abbr}, `
             + (s === 'done' ? 'played and scored' : s === 'next' ? 'predicted now' : 'not predicted yet');
           return <span key={m.source_match_id} role="listitem" className={`meth-chip ${s}`} title={t} aria-label={t}>{m.match_no || i + 1}</span>;
         })}

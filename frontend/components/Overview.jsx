@@ -12,6 +12,7 @@ import { team, TeamChip } from '../lib/teams';
 import { MODEL_COLOR, BASELINE_COLOR, C, axis, grid, tooltip } from '../lib/theme';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { Countdown } from './Ticker';
+import { matchName, matchShort } from '../lib/matches';
 
 const SECTIONS = [
   ['match', 'Match centre', 'Expected runs and 50+ chances for every batter in a match, then the real scores once it is played.'],
@@ -37,7 +38,7 @@ function Answer({ pv, go }) {
           <span style={{ color: A.color }}>{A.abbr}</span> v <span style={{ color: B.color }}>{B.abbr}</span>
         </span>
         <span className="muted">
-          Match {m.match_no}, {m.status === 'live' ? 'live now' : played ? fmtDate(m.date, false) : <>starts <Countdown date={m.date} /></>}
+          {matchName(m)}, {m.status === 'live' ? 'live now' : played ? fmtDate(m.date, false) : <>starts <Countdown date={m.date} /></>}
         </span>
       </div>
       <ol className="home-answer-list">
@@ -67,7 +68,7 @@ function Steps({ h }) {
     ['Learn from history', `Models are trained on Seasons 1–4: ${d.s1_4_matches} matches and ${d.s1_4_innings.toLocaleString()} batter innings, ball by ball.`,
       `${d.s1_4_matches} matches`],
     ['Predict the next match only', 'Before a match, every batter in both squads gets an expected score, using only matches already played. Nothing further ahead is predicted.',
-      s.next ? `Next: match ${s.next.match_no}` : 'Season complete'],
+      s.next ? `Next: ${matchName(s.next, true)}` : 'Season complete'],
     ['Check against the real score', 'After the match, each prediction is compared with the runs actually scored. Saved predictions are never edited.',
       `${s.completed} of ${s.fixtures} matches scored`],
     ['Retrain and move on', 'The finished match joins the history, the model is retrained on it, and the following match is predicted.',
@@ -95,7 +96,7 @@ function SeasonTip({ active, payload }) {
   const d = r.model_mae - r.baseline_mae;
   return (
     <div style={{ ...tooltip.contentStyle, padding: '8px 10px', lineHeight: 1.5 }}>
-      <b>Match {r.match_no}, {team(r.team_a).abbr} v {team(r.team_b).abbr}</b><br />
+      <b>{matchName(r)}, {team(r.team_a).abbr} v {team(r.team_b).abbr}</b><br />
       Random Forest misses by <b>{n1(r.model_mae)}</b> runs<br />
       Player's own average misses by <b>{n1(r.baseline_mae)}</b><br />
       <span style={{ color: C.dim }}>
@@ -115,7 +116,7 @@ function SeasonDot({ cx, cy, payload }) {
 // Average miss per match across the season: the model against the
 // player's-own-average baseline, on the same innings of each match.
 function SeasonChart({ rows }) {
-  const data = rows.filter(r => r.match_no != null).map(r => ({ ...r, x: `M${r.match_no}` }));
+  const data = rows.filter(r => r.match_no != null).map(r => ({ ...r, x: matchShort(r) }));
   if (data.length < 2) return null;
   const top = Math.ceil(Math.max(...data.map(r => Math.max(r.model_mae, r.baseline_mae))) / 10) * 10;
   const ticks = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10);

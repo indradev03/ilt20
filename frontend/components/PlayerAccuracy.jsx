@@ -13,6 +13,7 @@ import { Panel, Spinner, BacktestBadge, fmtDate, n1, pct } from './ui';
 import { team, TeamChip } from '../lib/teams';
 import { C, axis, grid, tooltip, MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
 import { useLabels } from '../lib/labels';
+import { matchName, matchShort, stageName } from '../lib/matches';
 
 // truth: neutral chalk; error polarity: warm = over, cool = under
 // (validated on #15215A: all checks pass, normal ΔE 25.6, CVD ΔE 17.6)
@@ -47,7 +48,7 @@ function Tip({ active, payload, rows }) {
   const r = rows.find(x => x.match_id === payload[0].payload.match_id) || payload[0].payload;
   return (
     <div style={{ ...tooltip.contentStyle, padding: '8px 10px', lineHeight: 1.55 }}>
-      <b>Match {r.match_no} v {team(r.opposition).abbr}</b> <span style={{ color: C.dim }}>{fmtDate(r.date, false)}</span><br />
+      <b>{matchName(r)} v {team(r.opposition).abbr}</b> <span style={{ color: C.dim }}>{fmtDate(r.date, false)}</span><br />
       Predicted <b>{n1(r.predicted)}</b>, scored <b>{r.batted ? `${r.actual}${r.not_out ? '*' : ''}` : 'did not bat'}</b><br />
       {r.batted && <>Missed by <b>{n1(r.abs_error)}</b> ({r.error > 0 ? 'predicted too high' : r.error < 0 ? 'predicted too low' : 'exact'})<br /></>}
       <span style={{ color: C.dim }}>Player average said {n1(r.player_average)}. {r.is_backtest ? 'Back-test.' : 'Saved before the match.'}</span>
@@ -105,7 +106,7 @@ export default function PlayerAccuracy({ k, model, exp, onPick, genuineOnly }) {
   const name = `${L.model(d.model || model)}, ${L.experiment(d.experiment || exp)}`;
   const fade = `pp-fade${busy ? ' busy' : ''}`;
   const data = rows.map(r => ({
-    ...r, x: `M${r.match_no}`,
+    ...r, x: matchShort(r),
     span: r.batted ? [Math.min(r.predicted, r.actual), Math.max(r.predicted, r.actual)] : null,
   }));
   const hi = Math.max(10, ...rows.flatMap(r => [r.actual || 0, r.predicted || 0, r.player_average || 0]));
@@ -182,7 +183,7 @@ export default function PlayerAccuracy({ k, model, exp, onPick, genuineOnly }) {
             <tbody>
               {rows.slice().reverse().map(r => (
                 <tr key={r.match_id}>
-                  <td className="nowrap">{r.match_no} <span className="muted">{fmtDate(r.date, false)}</span></td>
+                  <td className="nowrap">{stageName(r) || r.match_no} <span className="muted">{fmtDate(r.date, false)}</span></td>
                   <td><TeamChip name={r.opposition} abbr /></td>
                   <td className="n best">{n1(r.predicted)}</td>
                   <td className="n muted">{n1(r.player_average)}</td>

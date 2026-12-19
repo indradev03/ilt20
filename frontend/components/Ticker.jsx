@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { TeamChip } from '../lib/teams';
 import { fmtDate } from './ui';
+import { stageName } from '../lib/matches';
 
 // fixture times are UAE local (UTC+4) without a zone marker
 export function uaeTime(d) {
@@ -57,7 +58,7 @@ export default function Ticker({ go }) {
     <div className="ticker">
       <div className="ticker-inner">
         {m.status === 'live' ? <span className="live-dot" aria-hidden /> : null}
-        <b>{m.status === 'live' ? 'Live' : 'Next match'}</b>
+        <b>{m.status === 'live' ? (stageName(m) ? `Live: ${stageName(m)}` : 'Live') : (stageName(m) || 'Next match')}</b>
         <TeamChip name={m.team_a} abbr /> <span>v</span> <TeamChip name={m.team_b} abbr />
         <span>{m.venue}</span>
         <span>{fmtDate(m.date)} UAE {m.status !== 'live' && <>(<Countdown date={m.date} />)</>}</span>

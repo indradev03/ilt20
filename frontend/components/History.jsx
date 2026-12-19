@@ -8,6 +8,7 @@ import { Spinner, downloadCSV } from './ui';
 import { useLabels } from '../lib/labels';
 import { team } from '../lib/teams';
 import { MODEL_COLOR, BASELINE_COLOR } from '../lib/theme';
+import { matchName, matchShort } from '../lib/matches';
 
 const KINDS = [
   ['genuine', 'Genuine', 'Saved before the match, one match at a time. These are the predictions the accuracy figures are built on.'],
@@ -50,7 +51,7 @@ function Batch({ b, L, open, onToggle }) {
   return (
     <article className={`hist-batch${open ? ' open' : ''}`}>
       <button className="hist-head" aria-expanded={open} onClick={onToggle}>
-        <span className="hist-no">{b.match_no ? `M${b.match_no}` : '—'}</span>
+        <span className="hist-no">{b.match_no ? matchShort(b) : '—'}</span>
         <span className="hist-title">
           <b><i style={{ background: a.color }} />{a.abbr} v <i style={{ background: t2.color }} />{t2.abbr}</b>
           <small>{fmtWhen(b.start)}{b.venue ? `, ${b.venue}` : ''}</small>
@@ -167,7 +168,7 @@ export default function History() {
         </div>
         <select value={match} onChange={e => setMatch(e.target.value)} aria-label="Match">
           <option value="">All matches</option>
-          {matchOpts.map(b => <option key={b.match_id} value={b.match_id}>{b.match_no ? `Match ${b.match_no}` : b.match_id}: {team(b.team_a).abbr} v {team(b.team_b).abbr}</option>)}
+          {matchOpts.map(b => <option key={b.match_id} value={b.match_id}>{b.match_no ? matchName(b) : b.match_id}: {team(b.team_a).abbr} v {team(b.team_b).abbr}</option>)}
         </select>
         <input type="search" placeholder="Find a batter" aria-label="Find a batter" value={player} onChange={e => setPlayer(e.target.value)} />
         <span className="muted" style={{ fontSize: 13 }}>

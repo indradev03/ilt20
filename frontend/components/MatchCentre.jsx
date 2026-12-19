@@ -6,6 +6,7 @@ import { team, TeamChip } from '../lib/teams';
 import { useLabels } from '../lib/labels';
 import { Countdown } from './Ticker';
 import Forecast from './Forecast';
+import { stageName } from '../lib/matches';
 
 // range bars share one runs scale per match: at least 60, stretched so the
 // highest likely range or score always fits (a 72 is never clipped at 60)
@@ -222,7 +223,7 @@ export default function MatchCentre({ arg, go }) {
           <button key={x.source_match_id} className="fx" role="listitem" aria-pressed={x.source_match_id === mid}
             onClick={() => go('match', x.source_match_id)}>
             <span className="t"><TeamChip name={x.team_a} abbr /> v <TeamChip name={x.team_b} abbr /></span>
-            <span className="d">{fmtDate(x.date, false)} · <Pill status={x.status} /></span>
+            <span className="d">{stageName(x) && <b className="fx-stage">{stageName(x)} · </b>}{fmtDate(x.date, false)} · <Pill status={x.status} /></span>
           </button>
         ))}
       </div>

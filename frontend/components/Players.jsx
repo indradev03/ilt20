@@ -6,6 +6,7 @@ import { Panel, Spinner, Bone, fmtDate } from './ui';
 import PlayerPrediction from './PlayerPrediction';
 import { team, TEAMS, TeamChip } from '../lib/teams';
 import { axis, grid, tooltip } from '../lib/theme';
+import { matchName, matchShort } from '../lib/matches';
 
 const shortVenue = v => (v || '').replace(/ International Cricket Stadium| Cricket Stadium|,.*$/g, '') || '—';
 // ordered score bands: one hue, light to dark
@@ -30,7 +31,7 @@ function NextUp({ p, go }) {
   const ex = pr?.next?.expected;
   return (
     <div className="pf-next">
-      <span className="muted">Next: match {m.match_no} v {team(opp).abbr}, {fmtDate(m.date, false)}</span>
+      <span className="muted">Next: {matchName(m, true)} v {team(opp).abbr}, {fmtDate(m.date, false)}</span>
       {ex?.headline != null ? (
         <div className="pf-next-fig">
           <b>{Math.round(ex.headline)}</b>
@@ -196,7 +197,7 @@ export default function Players({ arg, go, view }) {
   const k = arg || (mode === 'prediction' ? nextP[0]?.player_key : null) || shown[0]?.player_key;
   const tag = g => {
     const m = g.match;
-    return `M${m.match_no} ${team(m.team_a).abbr} v ${team(m.team_b).abbr}`;
+    return `${matchShort(m)} ${team(m.team_a).abbr} v ${team(m.team_b).abbr}`;
   };
   const nextNote = g => g.match.status === 'live' ? 'live now'
     : g.source === 'saved' ? 'predictions saved' : g.source === 'provisional' ? 'provisional' : g.due_reason;
