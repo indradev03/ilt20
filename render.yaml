@@ -1,14 +1,18 @@
-# Render Blueprint: the API and scheduler (FastAPI) with a persistent disk
-# for model files. The dashboard runs on Vercel and the database on MongoDB
-# Atlas; step-by-step guide in DEPLOY.md.
+# Render Blueprint: the API (FastAPI) on the free plan. The dashboard runs
+# on Vercel and the database on MongoDB Atlas; guide in DEPLOY.md.
+#
+# Free plan: no persistent disk and the service sleeps after 15 minutes
+# without requests, so the scheduler does NOT run here (SCHEDULER_ENABLED=0).
+# Sync, predictions and retraining run on your PC against Atlas; the API
+# reads the models committed in artifacts/models.
 #
 # Render dashboard -> New -> Blueprint -> pick this repository.
 services:
   - type: web
-    name: ilt20-api
+    name: ilt20
     runtime: python
-    plan: starter            # always on: the free plan sleeps and stops the scheduler
-    region: frankfurt        # create the Atlas cluster in the same region (AWS eu-central-1)
+    plan: free
+    region: oregon
     branch: main
     autoDeploy: true
     # redeploy only when backend files change, not for dashboard-only pushes
@@ -23,17 +27,11 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: python -u scripts/run_service.py
     healthCheckPath: /health
-    disk:
-      name: models
-      mountPath: /var/data
-      sizeGB: 1              # ~17 MB of models per completed match
     envVars:
       - key: PYTHON_VERSION
         value: 3.10.13       # the pinned packages need Python 3.8 to 3.11
       - key: HOST
         value: 0.0.0.0
-      - key: ILT20_MODEL_DIR
-        value: /var/data/models
       - key: ILT20_API_KEY
         generateValue: true  # protects /admin/* and POST /predict/*
       - key: ILT20_CORS_ORIGINS
@@ -42,8 +40,5 @@ services:
         sync: false          # paste the Atlas connection string when asked
       - key: MONGO_DB
         value: ilt20
-      # Asked for on creation, then managed in the Render dashboard. Enter 0
-      # (read-only API, no jobs) until the database has been copied to Atlas
-      # and the scheduler on your PC is stopped; then set it to 1.
       - key: SCHEDULER_ENABLED
-        sync: false
+        value: "0"           # jobs run on your PC (free plan sleeps)

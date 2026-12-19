@@ -76,7 +76,7 @@ data/
                    feed sample (format reference; not read by code)
   backups/         local Mongo backups (git-ignored)
 artifacts/models/  trained model .pkl files
-render.yaml        Render blueprint (API + scheduler, Starter + model disk)
+render.yaml        Render blueprint (API only, free plan, scheduler off)
 DEPLOY.md          hosting guide: Atlas + Render (API) + Vercel (dashboard), DNS
 requirements.txt   pinned Python deps (match the versions that trained
                    the .pkl artifacts)
@@ -106,9 +106,10 @@ The FastAPI service is API only (`/` returns links; docs at `/docs`).
 
 Mongo must be running (`mongod` service already installed on this machine).
 
-Hosted (see `DEPLOY.md`): env vars `MONGO_URI`, `ILT20_MODEL_DIR` (persistent
-model dir, seeded from `artifacts/models`), `ILT20_CORS_ORIGINS`, `HOST`/`PORT`,
-`SCHEDULER_ENABLED` (only one machine may run the jobs), `ILT20_API_KEY`.
+Hosted (see `DEPLOY.md`): Render free plan serves the API read-only
+(`SCHEDULER_ENABLED=0`, models from the committed `artifacts/models`); the
+scheduler runs on the PC against Atlas. Env vars: `MONGO_URI`, `MONGO_DB`,
+`ILT20_CORS_ORIGINS`, `HOST`/`PORT`, `SCHEDULER_ENABLED`, `ILT20_API_KEY`.
 Local settings come from `.env` (git-ignored; template `.env.example`);
 `python scripts/test_db_connection.py` checks the configured database.
 
