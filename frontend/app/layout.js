@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'ILT20 Batting Forecast',
+  title: 'InningsCast',
   description: 'ILT20 Season 5 next-innings run predictions, accuracy tracking and historical shot analysis',
 };
 
