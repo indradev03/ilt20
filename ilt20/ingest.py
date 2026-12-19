@@ -229,6 +229,77 @@ def _aggregate_balls(ltball, match_ctx):
     return stats
 
 
+def _cards_from_balls(ltball, inn, match_ctx):
+    """Batting card rebuilt from ball-by-ball, for an innings whose
+    official card the feed left empty (seen: S5 Eliminator 55505, inn 2).
+    Matches the official card exactly where both exist (runs, balls,
+    4s, 6s). Batters who never reached the crease are absent (did not bat).
+    Tagged source 'ilt20_feed_balls'."""
+    stats, order = {}, []
+
+    def _slot(key, name):
+        if key not in stats:
+            stats[key] = {"name": name, "runs": 0.0, "balls": 0, "dots": 0,
+                          "fours": 0, "sixes": 0, "out": 0}
+            order.append(key)
+        elif name and not stats[key]["name"]:
+            stats[key]["name"] = name
+        return stats[key]
+
+    for b in ltball or []:
+        skey = names.canon_key(b.get("StrikerName"))
+        if not skey:
+            continue
+        s = _slot(skey, b.get("StrikerName"))
+        nkey = names.canon_key(b.get("NonStrikerName"))
+        if nkey:
+            _slot(nkey, b.get("NonStrikerName"))
+        bat_runs = pd.to_numeric(b.get("BatRuns"), errors="coerce") or 0
+        s["runs"] += float(bat_runs)
+        if "wide" not in str(b.get("ExtrasTypeName") or "").lower():
+            s["balls"] += 1
+            if bat_runs == 0:
+                s["dots"] += 1
+        s["fours"] += int(b.get("isfour") or 0)
+        s["sixes"] += int(b.get("issix") or 0)
+        if int(b.get("IsWicket") or 0):
+            dkey = names.canon_key(b.get("Dismissedplayer_name"))
+            if dkey in stats:
+                stats[dkey]["out"] = 1
+
+    inn_no = int(pd.to_numeric(inn.get("inningsno"), errors="coerce") or 0)
+    cards = []
+    for pos, key in enumerate(order, start=1):
+        s = stats[key]
+        cards.append({
+            "match_id": match_ctx["match_id"],
+            "innings_id": f"{match_ctx['match_id']}_{inn.get('inningsno')}",
+            "innings": inn_no,
+            "innings_no": inn_no,
+            "player_key": key,
+            "display_name": s["name"],
+            "player_id": None,
+            "batting_team": _norm_team(inn.get("batteam")),
+            "bowling_team": _norm_team(inn.get("bowlteam")),
+            "venue": match_ctx["venue"],
+            "season": config.SEASON5_LABEL,
+            "date": match_ctx["date"],
+            "runs": s["runs"],
+            "balls_faced": float(s["balls"]),
+            "dot_balls": s["dots"],
+            "fours": s["fours"],
+            "sixes": s["sixes"],
+            "boundaries": s["fours"] + s["sixes"],
+            "dismissals": s["out"],
+            "batting_pos": pos,
+            "innings_total_runs": pd.to_numeric(inn.get("totalruns"),
+                                                errors="coerce"),
+            "sr": round(100 * s["runs"] / s["balls"], 2) if s["balls"] else None,
+            "source": "ilt20_feed_balls",
+        })
+    return cards
+
+
 def ingest_match(match_id, comp_id=config.SEASON5_COMP_ID, match_ctx=None):
     """Fetch and store one match's data. Idempotent.
 
@@ -270,6 +341,9 @@ def ingest_match(match_id, comp_id=config.SEASON5_COMP_ID, match_ctx=None):
                 st = ball_stats.get(card["player_key"], {})
                 card["dot_balls"] = st.get("dots", 0)
             cards.append(card)
+        if not (inn.get("ltbattingcard") or []) and ltball:
+            # feed sent the deliveries but no batting card for this innings
+            cards.extend(_cards_from_balls(ltball, inn, match_ctx))
         for b in ltball:
             balls_docs.append(_ball_doc(b, match_id, inn_no))
             shot = _shot_doc(b, match_id, inn_no, match_ctx, inn)
