@@ -178,9 +178,67 @@ export function BacktestBadge() {
   return <span className="bt-badge" title="Replayed afterwards with data available before the match — not a genuine pre-match prediction">Back-test</span>;
 }
 
-export function Spinner({ text = 'Loading…' }) {
-  return <div className="loading">{text}</div>;
+// ---------- loading: wireframe (skeleton) placeholders ----------
+// Grey shapes in the layout of the content that is coming, with a soft
+// shimmer. `text` is read out to screen readers only.
+//   variant: page   hero + stat row + two panels (whole views)
+//            panel  one panel: heading + chart block + lines
+//            table  heading + rows
+//            lines  a few text lines (inside an open panel)
+const Bone = ({ w = '100%', h = 12, style, className = '' }) =>
+  <span className={`sk ${className}`} style={{ width: w, height: h, ...style }} />;
+
+function SkLines({ n = 3 }) {
+  const widths = ['92%', '78%', '85%', '64%', '88%'];
+  return <div className="sk-lines">{Array.from({ length: n }, (_, i) => <Bone key={i} w={widths[i % widths.length]} />)}</div>;
 }
+function SkPanel({ chart = true, lines = 3 }) {
+  return (
+    <div className="sk-panel">
+      <Bone w="38%" h={18} />
+      {chart && <Bone h={180} className="sk-block" />}
+      <SkLines n={lines} />
+    </div>
+  );
+}
+function SkTable({ rows = 6 }) {
+  return (
+    <div className="sk-panel">
+      <Bone w="32%" h={18} />
+      {Array.from({ length: rows }, (_, i) => (
+        <div className="sk-row" key={i}>
+          <Bone w={28} h={28} className="sk-round" />
+          <Bone w={`${55 - (i % 3) * 8}%`} />
+          <Bone w={48} style={{ marginLeft: 'auto' }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Skeleton({ variant = 'page', text = 'Loading…' }) {
+  let body;
+  if (variant === 'lines') body = <SkLines n={4} />;
+  else if (variant === 'table') body = <SkTable />;
+  else if (variant === 'panel') body = <SkPanel />;
+  else body = (
+    <>
+      <div className="sk-hero">
+        <Bone w={64} h={64} className="sk-round" />
+        <div className="sk-lines" style={{ flex: 1 }}><Bone w="45%" h={26} /><Bone w="30%" /></div>
+      </div>
+      <div className="sk-stats">{[0, 1, 2, 3].map(i => <div className="sk-stat" key={i}><Bone w="50%" h={26} /><Bone w="70%" h={10} /></div>)}</div>
+      <div className="sk-grid"><SkPanel /><SkPanel lines={4} /></div>
+    </>
+  );
+  return (
+    <div className={`skeleton sk-${variant}`} role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">{text}</span>
+      {body}
+    </div>
+  );
+}
+export const Spinner = Skeleton;
 
 export function fmtDate(d, withTime = true) {
   if (!d) return '';

@@ -785,6 +785,29 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
 @keyframes loading-in { from { opacity: 0; } }
 .panel, .pf-hero, .pp-hero, .hist-batch, .empty { animation: content-in .26s ease both; }
 .loading { min-height: 45vh; animation: loading-in .2s ease .15s both; }
+
+/* wireframe loading (components/ui.jsx Skeleton): grey bones in the shape
+   of the coming content, one shimmer sweep; colours from --tint-rgb so both
+   themes work */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skeleton { display: grid; gap: 18px; animation: loading-in .2s ease .1s both; }
+.skeleton.sk-page { min-height: 45vh; }
+.sk { display: block; position: relative; overflow: hidden; flex: none;
+  background: rgba(var(--tint-rgb), .07); border-radius: 3px; }
+.sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(var(--tint-rgb), .08), transparent);
+  animation: sk-shimmer 1.4s ease-in-out infinite; }
+@keyframes sk-shimmer { to { transform: translateX(100%); } }
+.sk-round { border-radius: 50%; }
+.sk-block { border-radius: 2px; }
+.sk-lines { display: grid; gap: 10px; }
+.sk-panel { display: grid; gap: 14px; background: var(--board); border: 1px solid var(--line); padding: 18px; }
+.panel .sk-panel { background: none; border: 0; padding: 4px 0 0; }
+.sk-hero { display: flex; align-items: center; gap: 16px; background: var(--board); border: 1px solid var(--line); padding: 18px; }
+.sk-stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.sk-stat { display: grid; gap: 8px; background: var(--board); border: 1px solid var(--line); padding: 14px; }
+.sk-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.sk-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
 .btn, .seg button, .tabs button, .linklike, .pp-cell, .hist-kinds button {
   transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .08s ease; }
 .btn:active, .seg button:active, .tabs button:active, .pp-cell:active { transform: translateY(1px) scale(.98); }
@@ -792,7 +815,8 @@ label.toggle input { accent-color: var(--gold); width: 16px; height: 16px; }
 .fade-swap.busy { opacity: .45; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  .panel, .pf-hero, .pp-hero, .hist-batch, .empty, .loading { animation: none; }
+  .panel, .pf-hero, .pp-hero, .hist-batch, .empty, .loading, .skeleton { animation: none; }
+  .sk::after { animation: none; display: none; }
   .btn, .seg button, .tabs button, .linklike, .pp-cell, .hist-kinds button, .fade-swap { transition: none; }
   .btn:active, .seg button:active, .tabs button:active, .pp-cell:active { transform: none; }
 }

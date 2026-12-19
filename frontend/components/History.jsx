@@ -176,7 +176,7 @@ export default function History() {
         {batches.length > 0 && <button className="btn small" style={{ marginLeft: 'auto' }} onClick={() => downloadCSV(allCsv(), `prediction_history_${kind}_${exp}`)}>Download CSV</button>}
       </div>
 
-      {!data && <Spinner />}
+      {!data && <Spinner variant="table" text="Loading history…" />}
       {data?.error && <div className="empty">Could not load the history. Restart the backend so it serves /history.</div>}
       {data && !data.error && !busy && !batches.length && (
         <div className="empty">No {k[1].toLowerCase()} predictions{q.trim() ? ` for “${q.trim()}”` : ''} with the {L.experiment(exp)}.</div>

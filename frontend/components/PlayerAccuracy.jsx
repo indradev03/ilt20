@@ -95,7 +95,7 @@ export default function PlayerAccuracy({ k, model, exp, onPick, genuineOnly }) {
   const title = 'Predicted v scored, match by match';
 
   if (err) return <Panel title={title} style={{ marginTop: 18 }}><p className="muted">Needs the API endpoint /players/…/accuracy (restart the backend after updating).</p></Panel>;
-  if (!d) return <Panel title={title} style={{ marginTop: 18 }}>{controls}<Spinner text="Loading predictions…" /></Panel>;
+  if (!d) return <Panel title={title} style={{ marginTop: 18 }}>{controls}<Spinner variant="panel" text="Loading predictions…" /></Panel>;
 
   const rows = d.rows.filter(r => !genuineOnly || !r.is_backtest);
   const played = rows.filter(r => r.batted);

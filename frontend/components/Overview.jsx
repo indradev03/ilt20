@@ -24,7 +24,7 @@ const SECTIONS = [
 ];
 
 function Answer({ pv, go }) {
-  if (!pv) return <div className="home-answer"><Spinner text="Loading the next match…" /></div>;
+  if (!pv) return <div className="home-answer"><Spinner variant="panel" text="Loading the next match…" /></div>;
   const m = pv.match;
   const A = team(m.team_a), B = team(m.team_b);
   const players = pv.teams.flatMap(t => t.players).filter(p => p.headline != null)

@@ -69,7 +69,7 @@ function Explain({ matchId, player, onClose, go }) {
       <button className="btn small" onClick={onClose}>Close</button>
     </>}>
       {err && <div className="empty">{err}</div>}
-      {!x && !err && <Spinner text="Working out the main factors…" />}
+      {!x && !err && <Spinner variant="lines" text="Working out the main factors…" />}
       {x && (
         <>
           <p className="note" style={{ marginTop: 0 }}>
@@ -137,7 +137,7 @@ function AllModels({ matchId }) {
     api(`/predictions/compare?match_id=${matchId}&version=${encodeURIComponent(version)}`)
       .then(setData).catch(() => setData({ rows: [], versions: [] }));
   }, [matchId, version]);
-  if (!data) return <Spinner />;
+  if (!data) return <Spinner variant="table" />;
   const keys = ['linear_regression', 'random_forest', 'xgboost'];
   return (
     <Panel title="Every model's numbers" csv={() => data.rows} csvName={`predictions_${matchId}`}
