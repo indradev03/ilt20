@@ -67,6 +67,8 @@ scripts/
   run_service.py        uvicorn + scheduler on :8000
   sync_and_predict.py   one-shot full sync cycle
   rebuild_v2.py         v2 data migration
+  copy_to_atlas.py      one-off copy of local Mongo -> Atlas (read-only on source)
+  test_db_connection.py ping + collections + write test on MONGO_URI
   windows/run_all.bat   double-click launcher (runs `npm run dev`)
 data/
   raw/             Kaggle S1-4 CSVs (ball-by-ball + matches)
@@ -74,6 +76,8 @@ data/
                    feed sample (format reference; not read by code)
   backups/         local Mongo backups (git-ignored)
 artifacts/models/  trained model .pkl files
+render.yaml        Render blueprint (API + scheduler, Starter + model disk)
+DEPLOY.md          hosting guide: Atlas + Render (API) + Vercel (dashboard), DNS
 requirements.txt   pinned Python deps (match the versions that trained
                    the .pkl artifacts)
 ```
@@ -101,6 +105,12 @@ API base URL: `NEXT_PUBLIC_API_URL` env or default `http://127.0.0.1:8000`.
 The FastAPI service is API only (`/` returns links; docs at `/docs`).
 
 Mongo must be running (`mongod` service already installed on this machine).
+
+Hosted (see `DEPLOY.md`): env vars `MONGO_URI`, `ILT20_MODEL_DIR` (persistent
+model dir, seeded from `artifacts/models`), `ILT20_CORS_ORIGINS`, `HOST`/`PORT`,
+`SCHEDULER_ENABLED` (only one machine may run the jobs), `ILT20_API_KEY`.
+Local settings come from `.env` (git-ignored; template `.env.example`);
+`python scripts/test_db_connection.py` checks the configured database.
 
 ## Key invariants (methodology requirements)
 
