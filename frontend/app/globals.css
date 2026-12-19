@@ -106,7 +106,6 @@ a { color: var(--gold); }
 .topbar-inner { max-width: 1320px; margin: 0 auto; display: flex; align-items: stretch; gap: 20px;
   padding: 0 20px; }
 .brandbug { display: flex; align-items: stretch; margin: 10px 0; flex: none; }
-.brandbug .logo { width: 44px; height: 44px; align-self: center; margin-right: 10px; flex: none; }
 .brandbug .mark { background: var(--gold); color: var(--gold-ink); font-family: var(--display);
   font-weight: 900; font-size: 22px; padding: 2px 18px 0 12px; display: flex; align-items: center;
   clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }

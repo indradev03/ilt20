@@ -84,7 +84,6 @@ export default function Page() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brandbug" href="#home" aria-label="ILT20 Batting Forecast home" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <img className="logo" src="/logo.png" alt="" width="44" height="44" />
             <span className="mark">ILT20</span>
             <span className="title"><b>Batting Forecast</b><span>Season 5, 2026/27</span></span>
           </a>
