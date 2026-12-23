@@ -3,7 +3,8 @@
 Research project (thesis). Predicts individual batter runs in ILT20 Season 5
 (2026/27) with models trained on Seasons 1-4 ball-by-ball data, scores each
 prediction after the match, and analyses historical shot directions (wagon
-wheel). README.md is a short overview; data details are in `docs/data.md`.
+wheel). README.md is a short overview; data details are in `docs/data.md`
+(local only: `docs/` is git-ignored).
 
 ## Stack
 
@@ -51,7 +52,7 @@ data/working/      pipeline working files (git-ignored, rebuildable)
 data/results/      clean_tables/ + reports/
 data/backups/      dated rollback copies (git-ignored)
 artifacts/models/  trained .pkl files
-docs/              data.md (pipeline, sources, licences) + thesis/
+docs/              data.md + thesis/ (git-ignored, local only)
 ```
 
 ## Run

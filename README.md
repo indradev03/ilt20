@@ -86,11 +86,10 @@ data/raw/           original inputs, never modified (Seasons 1-4 CSVs,
                     Cricsheet match files, player register, checksums)
 data/results/       cleaned tables and data-quality reports
 artifacts/models/   trained model files
-docs/               data notes (data.md) and thesis
+docs/               data notes and thesis (kept locally, not in git)
 ```
 
-More detail: `AGENTS.md` (technical notes), `DEPLOY.md` (hosting) and
-[docs/data.md](docs/data.md) (data pipeline, sources and verification).
+More detail: `AGENTS.md` (technical notes) and `DEPLOY.md` (hosting).
 
 ## Data
 
@@ -109,8 +108,7 @@ python scripts/data_pipeline/verify_csv.py        # quick check
 python scripts/data_pipeline/run_pipeline.py      # full pipeline (~15 s)
 ```
 
-Details of every check, cleaning rule and column are in
-[docs/data.md](docs/data.md).
+Each script prints its checks and writes a report to `data/results/reports/`.
 
 ## Credits
 

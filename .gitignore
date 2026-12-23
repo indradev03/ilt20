@@ -32,3 +32,6 @@ data/backups/
 
 # data pipeline working files (rebuilt from data/raw by scripts/data_pipeline)
 data/working/
+
+# docs (data notes, thesis): kept locally, not in git
+docs/
