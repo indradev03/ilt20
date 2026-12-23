@@ -1,6 +1,6 @@
 """Player-name standardisation.
 
-The historical Kaggle CSV and the ILT20 live feeds use different display
+The Seasons 1-4 CSV (Cricsheet names) and the ILT20 live feeds use different display
 conventions (e.g. "K Perera" vs "Kusal Perera", "Harmeet Singh (2)").
 All downstream code works on a canonical key produced here.
 """

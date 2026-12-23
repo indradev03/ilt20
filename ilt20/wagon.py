@@ -1,8 +1,9 @@
 """Historical Wagon Wheel / scoring-distribution analysis.
 
 Uses REAL shot coordinates only:
-  * Seasons 1-4: wagon_x / wagon_y / wagon_angle / shot_direction from the
-    Kaggle dataset (canvas ~363 units, centre ~181.5).
+  * Seasons 1-4: wagon_x / wagon_y / wagon_angle / shot_direction in the
+    Seasons 1-4 CSV, originally ESPNcricinfo tracking data (canvas ~363
+    units, centre ~181.5). Not in Cricsheet; see docs/data.md, Data sources.
   * Season 5:    WWX / WWY from the ILT20 match-data feed (canvas ~600,
     centre ~300). Stored with coord_space=600.
 

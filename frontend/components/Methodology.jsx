@@ -125,7 +125,7 @@ export default function Methodology() {
         <div className="grid c2">
           <div className="meth-card">
             <h3>Seasons 1–4</h3>
-            <p className="muted">Ball-by-ball records from a public dataset, cleaned into one batting card per batter per innings.</p>
+            <p className="muted">Ball-by-ball and match records that originate from Cricsheet, cleaned into one batting card per batter per innings. Every match and delivery was checked against Cricsheet's own ILT20 files and agrees with them, apart from the spelling of one ground's name. Shot positions and player profiles (batting hand, country, age) originate from ESPNcricinfo; the models do not use them.</p>
             <dl className="meth-figs">
               <div><dt>Matches</dt><dd>{fmt(d.s1_4_matches)}</dd></div>
               <div><dt>Batter innings</dt><dd>{fmt(d.s1_4_innings)}</dd></div>
@@ -142,8 +142,9 @@ export default function Methodology() {
             </dl>
           </div>
         </div>
-        <p className="note">Players appear under different names across sources (“JM Bairstow” in the dataset, “Jonny Bairstow” in the feed), so every name is matched to one player before anything is calculated.
+        <p className="note">Players appear under different names across sources (“JM Bairstow” in the Seasons 1–4 records, “Jonny Bairstow” in the feed), so every name is matched to one player before anything is calculated.
           {' '}The wagon wheel uses {fmt(d.wagon_shots)} tracked shots from all five seasons.</p>
+        <p className="note">Credits: ball-by-ball data from <a href="https://cricsheet.org" target="_blank" rel="noreferrer">Cricsheet</a>, used under the <a href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noreferrer">Open Data Commons Attribution License 1.0</a>. Seasons 1–4 shot positions and player profiles originally from ESPNcricinfo, used for non-commercial research. Season 5 data from the official ILT20 match feed.</p>
       </Section>
 
       <Section n={2} id="inputs" title="What the models look at"

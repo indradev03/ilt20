@@ -1,6 +1,8 @@
 """Historical Seasons 1-4 data pipeline.
 
-Loads the Kaggle ball-by-ball CSV, cleans it, standardises player names,
+Loads the Seasons 1-4 ball-by-ball CSV (ball/match records originate from
+Cricsheet; tracking and player-profile columns from ESPNcricinfo - see
+docs/data.md, Data sources), cleans it, standardises player names,
 derives innings identifiers and batting positions, aggregates to
 player-innings ("batting cards") and wagon-wheel shot records, and stores
 everything in MongoDB. Also exposes the same data as pandas DataFrames
