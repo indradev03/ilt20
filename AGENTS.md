@@ -21,8 +21,8 @@ wheel). README.md is a short overview.
   ESPNcricinfo-origin and unverifiable; the models use none of them.
   - Never claim the CSVs were downloaded from Cricsheet.
   - Docs and UI name only the providers (Cricsheet, ESPNcricinfo, official
-    ILT20 feeds), never the platform the compiled files came from; its
-    citation lives only in the thesis.
+    ILT20 feeds), never the platform the compiled files came from, not
+    even in the thesis (it credits Cricsheet and ESPNcricinfo).
 - **S5 official feeds** (CloudFront, **IPv4 required**: IPv6 resets TLS),
   Season 5 compId `3472`:
   - `ILT20/feeds/Comp/{compId}/fixtures.json`: fixtures, live, results
@@ -100,7 +100,7 @@ npm run dev:web        # dashboard only
 - **Labels**: stored codes never change; display names live only in
   `ilt20/labels.py`. One recorded exception: the S1-4 `source` code was
   renamed from its legacy code to `historical_s1_4` on 2026-12-23
-  (`config.S14_SOURCE`; backup in `data/backups/2026-12-23_source_rename/`).
+  (`config.S14_SOURCE`).
 - **Dashboard theme**: every colour is a CSS variable on `:root` (light
   overrides under `:root[data-theme='light']`); never hard-code a theme
   colour (use `var(--x)` / `rgba(var(--x-rgb), a)`). Canvas colours read
