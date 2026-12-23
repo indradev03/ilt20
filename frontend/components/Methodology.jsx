@@ -205,7 +205,7 @@ export default function Methodology() {
       </Section>
 
       <Section n={5} id="checking" title="How predictions are checked"
-        lede="Every stored prediction belongs to exactly one of three groups, and they are never mixed.">
+        lede="Every stored prediction belongs to exactly one of three groups. Genuine and back-test results are shown separately unless labelled as combined.">
         <div className="grid c3">
           <div className="meth-card meth-kind">
             <div className="meth-big">{fmt(d.predictions)}</div>
@@ -215,7 +215,7 @@ export default function Methodology() {
           <div className="meth-card meth-kind">
             <div className="meth-big">{fmt(d.backtest_predictions)}</div>
             <h3>Back-test</h3>
-            <p>Season 5 matches played before the system ran, replayed afterwards with only the data and models available before each one. Always labelled.</p>
+            <p>Season 5 matches played before the system ran, replayed afterwards with only the data and models available before each one. It also includes Match 29, replayed on 23 December. Always labelled.</p>
           </div>
           <div className="meth-card meth-kind muted-kind">
             <div className="meth-big">{fmt(d.early_predictions)}</div>
