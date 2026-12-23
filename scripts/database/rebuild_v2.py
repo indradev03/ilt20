@@ -25,12 +25,12 @@ from ilt20 import config, db, historical, ingest, names
 def rebuild_s14_cards(d):
     balls = historical.load_balls()
     cards = historical.build_batting_cards(balls)
-    d.batting_cards.delete_many({"source": "kaggle_s1_4"})
-    d.historical_innings.delete_many({"source": "kaggle_s1_4"})
+    d.batting_cards.delete_many({"source": config.S14_SOURCE})
+    d.historical_innings.delete_many({"source": config.S14_SOURCE})
     docs = []
     for rec in cards.to_dict("records"):
         rec["date"] = rec.pop("start_date")
-        rec["source"] = "kaggle_s1_4"
+        rec["source"] = config.S14_SOURCE
         rec["created_at"] = pd.Timestamp.utcnow()
         docs.append(rec)
     db.insert_many(d.batting_cards, docs)

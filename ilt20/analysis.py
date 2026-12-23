@@ -566,7 +566,7 @@ def home_summary():
     d = db.get_db()
     pipe = config.FEATURE_VERSION
     cards = history.get_all_cards()
-    s14 = cards[cards["source"] == "kaggle_s1_4"]
+    s14 = cards[cards["source"] == config.S14_SOURCE]
     season = _season_matches()
     done = [m for m in season if m["status"] == "completed" and m.get("data_final")]
     nxt = next((m for m in season if m["status"] in ("live", "scheduled")), None)

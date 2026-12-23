@@ -343,7 +343,7 @@ def methodology():
     """Live numbers for the methodology page."""
     database = db.get_db()
     cards = history.get_all_cards()
-    s14 = cards[cards["source"] == "kaggle_s1_4"]
+    s14 = cards[cards["source"] == config.S14_SOURCE]
     s5 = cards[cards["source"] == "ilt20_feed"]
     reg = analysis._validation_reg()
     early = evaluate.early_versions()

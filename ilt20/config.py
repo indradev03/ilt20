@@ -36,6 +36,10 @@ ILT20_MATCH_DATA_API = (
 SEASON5_COMP_ID = "3472"
 SEASON5_LABEL = "2026/27"
 HISTORICAL_SEASONS = ["2022/23", "2023/24", "2024/25", "2025/26"]
+# Stored `source` code of Seasons 1-4 records (batting_cards,
+# historical_innings, wagon_shots, matches). Renamed from a legacy code on
+# 2026-12-23 (backup: data/backups/2026-12-23_source_rename/).
+S14_SOURCE = "historical_s1_4"
 
 # --- HTTP ---
 HTTP_TIMEOUT = 30

@@ -104,10 +104,10 @@ FEATURES = {
 }
 
 # Stored `source` codes on batting cards / wagon shots / matches (internal;
-# the Seasons 1-4 code is a legacy name and is not a statement of origin -
 # see docs/data.md, Data sources). Exports show these display names instead.
+# The Seasons 1-4 code is config.S14_SOURCE (renamed on 2026-12-23).
 SOURCES = {
-    "kaggle_s1_4": "Seasons 1-4 records (Cricsheet-verified)",
+    "historical_s1_4": "Seasons 1-4 records (Cricsheet-verified)",
     "ilt20_feed": "Official ILT20 feed",
     "ilt20_feed_balls": "Official ILT20 feed (from ball-by-ball)",
 }

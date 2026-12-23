@@ -99,7 +99,9 @@ npm run dev:web        # dashboard only
   genuine prediction using only earlier data; `is_backtest: True`,
   `backtest_` version prefix, excluded unless `include_backtest=true`.
 - **Labels**: stored codes never change; display names live only in
-  `ilt20/labels.py`.
+  `ilt20/labels.py`. One recorded exception: the S1-4 `source` code was
+  renamed from its legacy code to `historical_s1_4` on 2026-12-23
+  (`config.S14_SOURCE`; backup in `data/backups/2026-12-23_source_rename/`).
 - **Dashboard theme**: every colour is a CSS variable on `:root` (light
   overrides under `:root[data-theme='light']`); never hard-code a theme
   colour (use `var(--x)` / `rgba(var(--x-rgb), a)`). Canvas colours read

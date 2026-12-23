@@ -163,7 +163,7 @@ def ingest_historical(balls=None, cards=None, wagon=None):
     for rec in cards.to_dict("records"):
         rec = dict(rec)
         rec["date"] = rec.pop("start_date")
-        rec["source"] = "kaggle_s1_4"
+        rec["source"] = config.S14_SOURCE
         rec["created_at"] = pd.Timestamp.utcnow()
         card_docs.append(rec)
         if db.insert_one(database.batting_cards, rec):
@@ -179,7 +179,7 @@ def ingest_historical(balls=None, cards=None, wagon=None):
     if len(wagon):
         docs = wagon.to_dict("records")
         for rec in docs:
-            rec["source"] = "kaggle_s1_4"
+            rec["source"] = config.S14_SOURCE
             rec["date"] = pd.to_datetime(rec.get("start_date"), errors="coerce")
         database.wagon_shots.insert_many(
             [{**r, "created_at": pd.Timestamp.utcnow()} for r in docs],
@@ -205,7 +205,7 @@ def ingest_historical(balls=None, cards=None, wagon=None):
                 "winner": rec.get("winner"),
                 "toss_winner": rec.get("toss_winner"),
                 "toss_decision": rec.get("toss_decision"),
-                "source": "kaggle_s1_4",
+                "source": config.S14_SOURCE,
                 "status": "completed",
             },
         )
