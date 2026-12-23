@@ -57,11 +57,55 @@ def likely_range(pred, model="random_forest"):
 # ----------------------------------------------------------------------
 # Back-test
 # ----------------------------------------------------------------------
-def backtest_season(rebuild=False, log=print):
-    """Replay every completed Season-5 match with the current pipeline.
+def has_genuine_prediction(match_id):
+    """True if the match has a genuine (not back-test, not early)
+    prediction from the current pipeline. Such matches are never
+    back-tested: the back-test only fills matches the rolling rule skipped."""
+    fv = config.FEATURE_VERSION
+    early = evaluate.early_versions()
+    for v in db.get_db().predictions.distinct(
+            "model_version", {"match_id": str(match_id), "is_backtest": {"$ne": True}}):
+        if (str(match_id), v) in early:
+            continue
+        if lbl.version_info(str(v)).get("pipeline") == fv:
+            return True
+    return False
+
+
+def backtest_cutoff(start, same_day=False):
+    """Latest data a back-test may see. same_day=True also leaves out every
+    match played earlier on the same calendar day (the stricter rule: a
+    double-header's first game is not final before the second starts)."""
+    start = pd.Timestamp(start)
+    return start.normalize() if same_day else start
+
+
+def _dry_run_scores(docs, actual):
+    """In-memory version of evaluate.evaluate_match for a dry run."""
+    rows = []
+    for p in docs:
+        if p["player_key"] not in actual:
+            continue  # did not bat
+        a, pr = actual[p["player_key"]], float(p["predicted_runs"])
+        row = {k: p.get(k) for k in ("match_id", "player_key", "display_name", "team",
+                                     "opposition", "model_name", "experiment",
+                                     "model_version", "training_cutoff", "is_backtest")}
+        row.update(predicted_runs=pr, actual_runs=a, abs_error=abs(pr - a),
+                   signed_error=pr - a, prediction_timestamp=p.get("created_at"),
+                   is_early=False)
+        rows.append(row)
+    return rows
+
+
+def backtest_season(rebuild=False, log=print, match_ids=None, dry_run=False,
+                    same_day_cutoff=False):
+    """Replay completed Season-5 matches that have no genuine prediction.
 
     Idempotent: matches already back-tested for this pipeline are skipped
-    unless rebuild=True.
+    unless rebuild=True; matches with a genuine current-pipeline prediction
+    are always skipped. match_ids limits the run to those matches.
+    dry_run=True stores nothing and returns the would-be predictions and
+    scores. same_day_cutoff: see backtest_cutoff().
     """
     d = db.get_db()
     fv = config.FEATURE_VERSION
@@ -71,41 +115,65 @@ def backtest_season(rebuild=False, log=print):
     static_art = predict._static_artifact()
     season = _season_matches()
     done = [m for m in season if m["status"] == "completed" and m.get("data_ingested")]
+    if match_ids is not None:
+        want = {str(x) for x in match_ids}
+        done = [m for m in done if str(m["source_match_id"]) in want]
     exp_cache = {}
     out = []
     for m in done:
         mid, start = m["source_match_id"], pd.Timestamp(m["date"])
+        if has_genuine_prediction(mid):
+            log(f"  {mid}: has a genuine prediction, not back-tested")
+            continue
         q = {"match_id": mid, "is_backtest": True,
              "model_version": {"$regex": f"^{BT_PREFIX}.*{fv}"}}
         if d.predictions.find_one(q) and not rebuild:
             continue
-        if rebuild:
+        if rebuild and not dry_run:
             d.predictions.delete_many(q)
             d.evaluations.delete_many(q)
-        hist = _cards_before(cards, start)
-        prior_s5 = s5_cards[s5_cards["date"] < start]["match_id"].nunique()
+        cutoff = backtest_cutoff(start, same_day_cutoff)
+        hist = _cards_before(cards, cutoff)
+        prior_s5 = s5_cards[s5_cards["date"] < cutoff]["match_id"].nunique()
         if prior_s5 not in exp_cache:
             log(f"  training Retrained Model on S1-4 + {prior_s5} S5 matches")
             exp_cache[prior_s5] = train.train_production(
                 cards=hist, version=f"s5_exp_{fv}_{prior_s5:02d}", save=False)
         fb = _fb(hist)
-        squad = lambda team: predict._batter_squad(team, before=start)
+        squad = lambda team: predict._batter_squad(team, before=cutoff)
+        note = ("Replayed with data from before the match day (earlier same-day "
+                "matches excluded)" if same_day_cutoff else
+                "Replayed with data available before the match")
         extra = {"status": "backtest", "is_backtest": True,
-                 "backtest_note": "Replayed with data available before the match; "
-                                  "not a genuine pre-match prediction."}
+                 "backtest_note": note + "; not a genuine pre-match prediction.",
+                 "backtest_data_cutoff": cutoff.to_pydatetime(),
+                 "backtest_run_at": pd.Timestamp.utcnow()}
         docs = predict.build_match_predictions(
             m, static_art, fb, "static", with_baseline=True, squad_fn=squad,
             version_prefix=BT_PREFIX, extra=extra)
         docs += predict.build_match_predictions(
             m, exp_cache[prior_s5], fb, "expanding", squad_fn=squad,
             version_prefix=BT_PREFIX, extra=extra)
+        info = {"match_id": mid, "predictions": len(docs), "data_cutoff": cutoff,
+                "prior_s5_matches": prior_s5, "training_rows": exp_cache[prior_s5].get("training_rows"),
+                "static_version": BT_PREFIX + static_art["version"],
+                "expanding_version": BT_PREFIX + exp_cache[prior_s5]["version"]}
+        if dry_run:
+            actual = {}
+            for c in d.batting_cards.find({"match_id": str(mid)}, {"player_key": 1, "runs": 1}):
+                actual[c["player_key"]] = max(actual.get(c["player_key"], 0.0),
+                                              float(c.get("runs") or 0))
+            info.update(docs=docs, scores=_dry_run_scores(docs, actual))
+            log(f"  DRY RUN {mid} {m['team_a']} v {m['team_b']}: {len(docs)} predictions, "
+                f"{len(info['scores'])} would be scored; nothing stored")
+            out.append(info)
+            continue
         for doc in docs:
             db.insert_one(d.predictions, doc)
         ev = evaluate.evaluate_match(mid)
         log(f"  {mid} {m['team_a']} v {m['team_b']}: {len(docs)} predictions, "
             f"{ev['evaluated']} scored")
-        out.append({"match_id": mid, "predictions": len(docs),
-                    "evaluated": ev["evaluated"]})
+        out.append({**info, "evaluated": ev["evaluated"]})
     return out
 
 
@@ -467,7 +535,7 @@ def player_accuracy(player_key, model="random_forest", experiment="expanding"):
            for e in d.evaluations.find({"player_key": player_key,
                                         "model_name": {"$in": [model, "player_avg"]}})}
     cards = {c["match_id"]: c for c in d.batting_cards.find(
-        {"player_key": player_key, "source": "ilt20_feed"},
+        {"player_key": player_key, "source": {"$in": list(config.S5_CARD_SOURCES)}},
         {"match_id": 1, "runs": 1, "balls_faced": 1, "dismissals": 1})}
 
     rows = []

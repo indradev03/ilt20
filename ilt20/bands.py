@@ -324,11 +324,10 @@ def save_match(match_id, dry_run=False):
             "model_version": art["version"]}
 
 
-def evaluate_match(match_id):
-    d = _ensure_indexes()
-    actual = {c["player_key"]: c["runs"] for c in d.batting_cards.find({"match_id": str(match_id)})}
-    n = 0
-    for p in d.band_predictions.find({"match_id": str(match_id)}):
+def _score_rows(preds, actual):
+    """Band evaluation rows for forecasts whose batter batted (nothing stored)."""
+    out = []
+    for p in preds:
         if p["player_key"] not in actual:
             continue
         yb = band_of(actual[p["player_key"]])
@@ -344,6 +343,19 @@ def evaluate_match(match_id):
             row[f"{key}_log_loss"] = s["log_loss"]
             row[f"{key}_brier"] = s["brier"]
             row[f"{key}_p_big"] = probs["big"]
+        out.append(row)
+    return out
+
+
+def _actual(d, match_id):
+    return {c["player_key"]: c["runs"] for c in d.batting_cards.find({"match_id": str(match_id)})}
+
+
+def evaluate_match(match_id):
+    d = _ensure_indexes()
+    n = 0
+    for row in _score_rows(d.band_predictions.find({"match_id": str(match_id)}),
+                           _actual(d, match_id)):
         if db.insert_one(d.band_evaluations, {**row, "evaluated_at": pd.Timestamp.utcnow()}):
             n += 1
     return n
@@ -360,13 +372,28 @@ def evaluate_all():
     return out
 
 
-def summary(include_backtest=True):
+SUMMARY_SCOPES = ("genuine", "backtest", "all")
+
+
+def summary(include_backtest=True, scope=None, extra_rows=None):
+    """Band accuracy. scope: 'genuine' (pre-match forecasts only),
+    'backtest' (replays only) or 'all' (both combined). Without scope the
+    old include_backtest flag decides ('all' or 'genuine').
+    extra_rows: unstored evaluation rows to add (dry runs only)."""
     d = _ensure_indexes()
-    q = {} if include_backtest else {"is_backtest": {"$ne": True}}
-    ev = pd.DataFrame(list(d.band_evaluations.find(q, {"_id": 0})))
+    scope = scope or ("all" if include_backtest else "genuine")
+    if scope not in SUMMARY_SCOPES:
+        raise ValueError(f"scope must be one of {SUMMARY_SCOPES}")
+    q = {"all": {}, "genuine": {"is_backtest": {"$ne": True}},
+         "backtest": {"is_backtest": True}}[scope]
+    rows = list(d.band_evaluations.find(q, {"_id": 0}))
+    for r in extra_rows or []:
+        if scope == "all" or bool(r.get("is_backtest")) == (scope == "backtest"):
+            rows.append(r)
+    ev = pd.DataFrame(rows)
     if ev.empty:
-        return {"n": 0}
-    out = {"n": int(len(ev)), "matches": int(ev["match_id"].nunique()),
+        return {"n": 0, "scope": scope}
+    out = {"n": int(len(ev)), "matches": int(ev["match_id"].nunique()), "scope": scope,
            "actual_rates": {b: float((ev["actual_band"] == b).mean()) for b in BANDS},
            "approaches": []}
     for key in ("model", "player", "overall"):
@@ -383,35 +410,60 @@ def summary(include_backtest=True):
 # ----------------------------------------------------------------------
 # back-test
 # ----------------------------------------------------------------------
-def backtest(rebuild=False, log=print):
+def backtest(rebuild=False, log=print, match_ids=None, dry_run=False,
+             same_day_cutoff=False):
+    """Replay band forecasts for completed matches with no genuine forecast.
+
+    Same rules as analysis.backtest_season(): matches with a genuine
+    current-pipeline forecast are skipped, match_ids limits the run,
+    dry_run=True stores nothing and returns {match_id: info} with the
+    would-be forecasts and scores, same_day_cutoff leaves out earlier
+    same-day matches. Otherwise returns the number of rows scored."""
+    from .analysis import backtest_cutoff
     d = _ensure_indexes()
     fv = config.FEATURE_VERSION
     cards = history.get_all_cards()
     cards["date"] = pd.to_datetime(cards["date"])
     s5 = cards[cards["source"] == "ilt20_feed"]
     model = _best_model_name()
-    cache, total = {}, 0
+    cache, total, dry = {}, 0, {}
+    want = None if match_ids is None else {str(x) for x in match_ids}
     for m in d.matches.find({"season": config.SEASON5_LABEL, "status": "completed",
                              "data_ingested": True}).sort("date", 1):
         mid, start = m["source_match_id"], pd.Timestamp(m["date"])
+        if want is not None and str(mid) not in want:
+            continue
+        if d.band_predictions.find_one({"match_id": mid, "is_backtest": {"$ne": True},
+                                        "model_version": {"$regex": f"_{fv}_"}}):
+            log(f"  {mid}: has a genuine band forecast, not back-tested")
+            continue
         q = {"match_id": mid, "is_backtest": True}
         if d.band_predictions.find_one(q) and not rebuild:
             continue
-        if rebuild:
+        if rebuild and not dry_run:
             d.band_predictions.delete_many(q)
             d.band_evaluations.delete_many(q)
-        before = cards[cards["date"] < start]
-        n = s5[s5["date"] < start]["match_id"].nunique()
+        cutoff = backtest_cutoff(start, same_day_cutoff)
+        before = cards[cards["date"] < cutoff]
+        n = s5[s5["date"] < cutoff]["match_id"].nunique()
         if n not in cache:
             cache[n] = train_bands(before, f"bands_{fv}_{n:02d}", model=model, save=False)
         fb = feat.FeatureBuilder().ingest(before)
-        squad = lambda team: predict._batter_squad(team, before=start)
+        squad = lambda team: predict._batter_squad(team, before=cutoff)
+        extra = {"is_backtest": True, "status": "backtest",
+                 "backtest_data_cutoff": cutoff.to_pydatetime(),
+                 "backtest_run_at": pd.Timestamp.utcnow()}
         docs, _ = forecast_match(m, cache[n], fb, before, squad_fn=squad,
-                                 version_prefix="backtest_",
-                                 extra={"is_backtest": True, "status": "backtest"})
+                                 version_prefix="backtest_", extra=extra)
+        if dry_run:
+            rows = _score_rows(docs, _actual(d, mid))
+            dry[mid] = {"version": "backtest_" + cache[n]["version"], "data_cutoff": cutoff,
+                        "prior_s5_matches": n, "forecasts": len(docs), "docs": docs, "scores": rows}
+            log(f"  DRY RUN {mid}: {len(docs)} forecasts, {len(rows)} would be scored; nothing stored")
+            continue
         for x in docs:
             db.insert_one(d.band_predictions, x)
         k = evaluate_match(mid)
         total += k
         log(f"  {mid}: {len(docs)} forecasts, {k} scored")
-    return total
+    return dry if dry_run else total
