@@ -229,9 +229,11 @@ def player_list():
         {"$sort": {"shots": -1}},
         {"$limit": 300},
     ]
-    spelt = _dataset_players()[1]
+    from . import history
+    # S1-4 shot docs carry no player_name, so $first is often empty: the
+    # shared helper prefers the S5 squad name, then the alias's full name.
     return [{"player_key": r["_id"],
-             "name": r.get("name") or spelt.get(r["_id"]) or r["_id"].title(),
+             "name": history.display_name(r["_id"], r.get("name")),
              "shots": r["shots"]} for r in database.wagon_shots.aggregate(pipeline)]
 
 

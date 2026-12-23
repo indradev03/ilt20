@@ -47,15 +47,39 @@ def get_completed_season5_cards():
 _DISPLAY = None
 
 
+_S5_NAMES = (0.0, {})  # (loaded at, {player_key: squad name})
+
+
+def _s5_names():
+    """Season-5 squad display names, re-read at most every 10 minutes."""
+    global _S5_NAMES
+    import time
+    if time.time() - _S5_NAMES[0] > 600:
+        names_ = {p["player_key"]: p["display_name"] for p in db.get_db().players.find(
+            {"season": config.SEASON5_LABEL, "display_name": {"$nin": [None, ""]}},
+            {"player_key": 1, "display_name": 1})}
+        _S5_NAMES = (time.time(), names_)
+    return _S5_NAMES[1]
+
+
 def display_name(player_key, current=None):
-    """Readable name: Season-5 feed name if known, else the S1-4 CSV
-    spelling (e.g. "AD Hales", not "Ad Hales")."""
+    """Readable name, in order: the name passed in (if properly cased), the
+    Season-5 squad name, the canonical full name for a player matched through
+    names.ALIASES (e.g. "James Vince", not the S1-4 "JM Vince"), else the
+    S1-4 CSV spelling (e.g. "AD Hales", not "Ad Hales")."""
     global _DISPLAY
+    from . import names
     if isinstance(current, str) and current and current.upper() != current:
         return current
+    s5 = _s5_names().get(player_key)
+    if s5:
+        return s5
     if _DISPLAY is None:
-        from . import config, names
         raw = pd.read_csv(config.HIST_BALLS_CSV, usecols=["striker"],
                           low_memory=False)["striker"].dropna().unique()
         _DISPLAY = {names.canon_key(n): n for n in raw}
-    return _DISPLAY.get(player_key) or (current if current else player_key.title())
+    csv = _DISPLAY.get(player_key)
+    if csv and player_key in names.ALIASES and names.canon_key(csv) == player_key \
+            and csv.upper() != player_key:
+        return player_key.title()  # spelling differs: an alias resolved it
+    return csv or (current if current else player_key.title())
