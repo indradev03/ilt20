@@ -71,8 +71,14 @@ npm run dev:web        # dashboard only
 
 ## Key invariants (methodology requirements)
 
-- **No leakage**: features for an innings see only strictly earlier dates;
-  live matches are excluded until completed.
+- **No leakage**: features for an innings see only matches that started
+  strictly earlier (S1-4 dates are days, S5 dates carry the start time);
+  live matches are excluded until completed. `backtest_season(...,
+  same_day_cutoff=True)` also drops earlier same-day matches.
+- **Timeline**: S5 began 21 Nov 2026; v1 built 2 Dec (after 14 matches,
+  had within-match leakage), v2 built 10 Dec (after 24). Nothing in the
+  project predates 21 Nov: never claim the model or rule was fixed
+  before Season 5.
 - **Immutable predictions**: `predictions` are insert-once (unique index on
   match/player/model/experiment/version).
 - **Chronological validation**: `train.train_all()` tests on the last ~25%

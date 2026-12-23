@@ -1,10 +1,12 @@
 """Leakage-safe feature engineering for next-innings run prediction.
 
 Design rules (academic requirement: no data leakage):
-  * Every feature for a target innings is computed ONLY from innings that
-    finished strictly before the target match date.
-  * Rows are processed in chronological order grouped by date, so matches
-    played on the same day can never see each other.
+  * Every feature for a target innings is computed ONLY from innings of
+    matches that started strictly before the target match.
+  * Rows are processed in chronological order grouped by `date`, so rows
+    sharing a timestamp can never see each other. Seasons 1-4 dates are
+    calendar days (same-day matches share a group); Season 5 dates carry
+    the start time, so a double-header's second game does see the first.
   * At prediction time the same FeatureBuilder is fed all completed
     historical + Season-5 innings, then queried for a hypothetical
     pre-match context. Nothing from the target match is ever included.
