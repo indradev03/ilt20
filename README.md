@@ -86,7 +86,6 @@ data/raw/           original inputs, never modified (Seasons 1-4 CSVs,
                     Cricsheet match files, player register, checksums)
 data/results/       cleaned tables and data-quality reports
 artifacts/models/   trained model files
-docs/               data notes and thesis (kept locally, not in git)
 ```
 
 More detail: `AGENTS.md` (technical notes) and `DEPLOY.md` (hosting).
