@@ -1,0 +1,203 @@
+match_id,innings_no,delivery_seq,seq,category,team,player_in,player_out,reason,role,team_std,player_in_id,player_in_std,player_out_id,player_out_std
+1346946,1,84,1,role,,TK Curran,SE Rutherford,injury,batter,,e86754b2,TK Curran,d014d5ac,SE Rutherford
+1406889,2,1,1,match,Sharjah Warriors,MJ Guptill,Qais Ahmad,impact_player,,Sharjah Warriorz,2be41edb,MJ Guptill,8d5d991e,Qais Ahmad
+1406889,2,1,2,match,Gulf Giants,RJ Gleeson,JM Cox,impact_player,,Gulf Giants,402f8494,RJ Gleeson,ff154ecd,JM Cox
+1406890,2,1,1,match,MI Emirates,Fazalhaq Farooqi,AT Rayudu,impact_player,,MI Emirates,e9c7f0d0,Fazalhaq Farooqi,70d205c9,AT Rayudu
+1406890,2,1,2,match,Dubai Capitals,J Fraser-McGurk,PA van Meekeren,impact_player,,Dubai Capitals,9b6e1b3f,J Fraser-McGurk,4557dc54,PA van Meekeren
+1406891,2,1,1,match,Desert Vipers,TS Mills,SE Rutherford,impact_player,,Desert Vipers,245c97cb,TS Mills,d014d5ac,SE Rutherford
+1406891,2,1,2,match,Abu Dhabi Knight Riders,SR Hain,Ali Khan,impact_player,,Abu Dhabi Knight Riders,67b9536c,SR Hain,b0eaaac6,Ali Khan
+1406892,2,1,1,match,MI Emirates,Waqar Salamkheil,AT Rayudu,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,70d205c9,AT Rayudu
+1406892,2,1,2,match,Gulf Giants,JM Cox,RJ Gleeson,impact_player,,Gulf Giants,ff154ecd,JM Cox,402f8494,RJ Gleeson
+1406893,2,1,1,match,Sharjah Warriors,MJ Guptill,D Madushanka,impact_player,,Sharjah Warriorz,2be41edb,MJ Guptill,de7d833e,D Madushanka
+1406893,2,26,1,match,Dubai Capitals,KW Richardson,J Fraser-McGurk,impact_player,,Dubai Capitals,dfc4d8b5,KW Richardson,9b6e1b3f,J Fraser-McGurk
+1406894,1,57,1,match,Abu Dhabi Knight Riders,RS Bopara,SR Hain,impact_player,,Abu Dhabi Knight Riders,7ca5e05d,RS Bopara,67b9536c,SR Hain
+1406895,2,1,1,match,Desert Vipers,SE Rutherford,TS Mills,impact_player,,Desert Vipers,d014d5ac,SE Rutherford,245c97cb,TS Mills
+1406895,2,1,2,match,Gulf Giants,RJ Gleeson,CA Lynn,impact_player,,Gulf Giants,402f8494,RJ Gleeson,45eda7c8,CA Lynn
+1406896,1,114,1,match,Dubai Capitals,J Fraser-McGurk,KW Richardson,impact_player,,Dubai Capitals,9b6e1b3f,J Fraser-McGurk,dfc4d8b5,KW Richardson
+1406896,2,1,1,match,Abu Dhabi Knight Riders,Ali Khan,SR Hain,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,67b9536c,SR Hain
+1406897,2,1,1,match,Sharjah Warriors,MJ Guptill,D Madushanka,impact_player,,Sharjah Warriorz,2be41edb,MJ Guptill,de7d833e,D Madushanka
+1406897,2,32,1,match,MI Emirates,Waqar Salamkheil,MDKJ Perera,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,f21043a5,MDKJ Perera
+1406898,2,1,1,match,Abu Dhabi Knight Riders,JM Clarke,Ali Khan,impact_player,,Abu Dhabi Knight Riders,2eca67f5,JM Clarke,b0eaaac6,Ali Khan
+1406898,2,1,2,match,Desert Vipers,TS Mills,AD Hales,impact_player,,Desert Vipers,245c97cb,TS Mills,92aeac25,AD Hales
+1406899,2,1,1,match,Dubai Capitals,KW Richardson,BR Dunk,impact_player,,Dubai Capitals,dfc4d8b5,KW Richardson,272d796e,BR Dunk
+1406899,2,6,1,match,Gulf Giants,CA Lynn,JL Smith,impact_player,,Gulf Giants,45eda7c8,CA Lynn,c834c290,JL Smith
+1406900,1,98,1,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1406900,2,7,1,match,Abu Dhabi Knight Riders,Ali Khan,JM Clarke,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,2eca67f5,JM Clarke
+1406901,2,1,1,match,Desert Vipers,AD Hales,M Pathirana,impact_player,,Desert Vipers,92aeac25,AD Hales,64839cb3,M Pathirana
+1406901,2,1,2,match,Sharjah Warriors,MRJ Watt,MJ Guptill,impact_player,,Sharjah Warriorz,1252f71a,MRJ Watt,2be41edb,MJ Guptill
+1406902,2,1,1,match,Dubai Capitals,PVD Chameera,BR Dunk,impact_player,,Dubai Capitals,327b58d3,PVD Chameera,272d796e,BR Dunk
+1406902,2,51,1,match,Sharjah Warriors,MJ Guptill,MRJ Watt,impact_player,,Sharjah Warriorz,2be41edb,MJ Guptill,1252f71a,MRJ Watt
+1406903,2,1,1,match,MI Emirates,Waqar Salamkheil,AT Rayudu,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,70d205c9,AT Rayudu
+1406903,2,75,1,match,Desert Vipers,SE Rutherford,M Pathirana,impact_player,,Desert Vipers,d014d5ac,SE Rutherford,64839cb3,M Pathirana
+1406904,2,1,1,match,Gulf Giants,RJ Gleeson,CA Lynn,impact_player,,Gulf Giants,402f8494,RJ Gleeson,45eda7c8,CA Lynn
+1406904,2,1,2,match,Abu Dhabi Knight Riders,JM Clarke,Ali Khan,impact_player,,Abu Dhabi Knight Riders,2eca67f5,JM Clarke,b0eaaac6,Ali Khan
+1406905,2,1,1,match,Desert Vipers,M Pathirana,SE Rutherford,impact_player,,Desert Vipers,64839cb3,M Pathirana,d014d5ac,SE Rutherford
+1406905,2,5,1,match,Dubai Capitals,BR Dunk,PVD Chameera,impact_player,,Dubai Capitals,272d796e,BR Dunk,327b58d3,PVD Chameera
+1406906,1,92,1,match,MI Emirates,AT Rayudu,Waqar Salamkheil,impact_player,,MI Emirates,70d205c9,AT Rayudu,3f1066d0,Waqar Salamkheil
+1406906,1,100,1,match,Sharjah Warriors,MRJ Watt,M Deyal,impact_player,,Sharjah Warriorz,1252f71a,MRJ Watt,7183799b,M Deyal
+1406907,2,1,1,match,Gulf Giants,CR Brathwaite,CA Lynn,impact_player,,Gulf Giants,e342e5fb,CR Brathwaite,45eda7c8,CA Lynn
+1406907,2,1,2,match,Desert Vipers,SE Rutherford,TS Mills,impact_player,,Desert Vipers,d014d5ac,SE Rutherford,245c97cb,TS Mills
+1406908,2,1,1,match,Abu Dhabi Knight Riders,Ali Khan,JM Clarke,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,2eca67f5,JM Clarke
+1406908,2,1,2,match,Dubai Capitals,BR Dunk,PVD Chameera,impact_player,,Dubai Capitals,272d796e,BR Dunk,327b58d3,PVD Chameera
+1406909,2,1,1,match,MI Emirates,Waqar Salamkheil,AT Rayudu,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,70d205c9,AT Rayudu
+1406909,2,45,1,match,Desert Vipers,SE Rutherford,NA Sowter,impact_player,,Desert Vipers,d014d5ac,SE Rutherford,ee0c05c0,NA Sowter
+1406910,2,1,1,match,Gulf Giants,B Muzarabani,CA Lynn,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,45eda7c8,CA Lynn
+1406910,2,43,1,match,Sharjah Warriors,L Gregory,JL Denly,impact_player,,Sharjah Warriorz,06c2de82,L Gregory,bdadf7da,JL Denly
+1406911,1,59,1,match,Sharjah Warriors,JK Fuller,J Charles,impact_player,,Sharjah Warriorz,dda5aae5,JK Fuller,09a9d073,J Charles
+1406911,2,1,1,match,Abu Dhabi Knight Riders,JM Clarke,Ali Khan,impact_player,,Abu Dhabi Knight Riders,2eca67f5,JM Clarke,b0eaaac6,Ali Khan
+1406912,2,1,1,match,Gulf Giants,B Muzarabani,CA Lynn,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,45eda7c8,CA Lynn
+1406912,2,18,1,match,Dubai Capitals,BR Dunk,KW Richardson,impact_player,,Dubai Capitals,272d796e,BR Dunk,dfc4d8b5,KW Richardson
+1406913,2,1,1,match,Abu Dhabi Knight Riders,JB Lintott,JM Clarke,impact_player,,Abu Dhabi Knight Riders,e5218454,JB Lintott,2eca67f5,JM Clarke
+1406913,2,34,1,match,Sharjah Warriors,MJ Guptill,T Kohler-Cadmore,impact_player,,Sharjah Warriorz,2be41edb,MJ Guptill,f836b33d,T Kohler-Cadmore
+1406914,1,109,1,match,MI Emirates,AT Rayudu,Waqar Salamkheil,impact_player,,MI Emirates,70d205c9,AT Rayudu,3f1066d0,Waqar Salamkheil
+1406914,2,1,1,match,Gulf Giants,B Muzarabani,CA Lynn,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,45eda7c8,CA Lynn
+1406915,2,1,1,match,Desert Vipers,M Pathirana,AD Hales,impact_player,,Desert Vipers,64839cb3,M Pathirana,92aeac25,AD Hales
+1406915,2,11,1,match,Dubai Capitals,BR Dunk,MDE Holden,impact_player,,Dubai Capitals,272d796e,BR Dunk,d34a2268,MDE Holden
+1406916,2,1,1,match,Gulf Giants,B Muzarabani,CA Lynn,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,45eda7c8,CA Lynn
+1406916,2,1,2,match,Abu Dhabi Knight Riders,JM Clarke,Ali Khan,impact_player,,Abu Dhabi Knight Riders,2eca67f5,JM Clarke,b0eaaac6,Ali Khan
+1406917,1,114,1,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1406917,2,41,1,match,Dubai Capitals,Zahir Khan,BR Dunk,impact_player,,Dubai Capitals,786b7fe8,Zahir Khan,272d796e,BR Dunk
+1406918,1,105,1,match,Sharjah Warriors,MRJ Watt,MJ Guptill,impact_player,,Sharjah Warriorz,1252f71a,MRJ Watt,2be41edb,MJ Guptill
+1406918,2,1,1,match,Desert Vipers,AD Hales,Mohammad Amir,impact_player,,Desert Vipers,92aeac25,AD Hales,e174dadd,Mohammad Amir
+1406919,2,1,1,match,MI Emirates,V Viyaskanth,MDKJ Perera,impact_player,,MI Emirates,03a83c50,V Viyaskanth,f21043a5,MDKJ Perera
+1406919,2,2,1,match,Gulf Giants,CA Lynn,B Muzarabani,impact_player,,Gulf Giants,45eda7c8,CA Lynn,449f4e3c,B Muzarabani
+1406920,2,4,1,match,Abu Dhabi Knight Riders,JM Clarke,J Little,impact_player,,Abu Dhabi Knight Riders,2eca67f5,JM Clarke,9061a703,J Little
+1406920,2,38,1,match,Dubai Capitals,Zahir Khan,MDE Holden,impact_player,,Dubai Capitals,786b7fe8,Zahir Khan,d34a2268,MDE Holden
+1406921,1,112,1,match,Dubai Capitals,T Banton,Zahir Khan,impact_player,,Dubai Capitals,25f7b7d6,T Banton,786b7fe8,Zahir Khan
+1406921,2,1,1,match,Gulf Giants,DJ Worrall,CA Lynn,impact_player,,Gulf Giants,208f22ea,DJ Worrall,45eda7c8,CA Lynn
+1406922,1,93,1,match,Dubai Capitals,T Banton,Zahir Khan,impact_player,,Dubai Capitals,25f7b7d6,T Banton,786b7fe8,Zahir Khan
+1406922,2,1,1,match,MI Emirates,V Viyaskanth,MDKJ Perera,impact_player,,MI Emirates,03a83c50,V Viyaskanth,f21043a5,MDKJ Perera
+1462173,1,104,1,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1462173,2,1,1,match,Dubai Capitals,Zahir Khan,AM Rossington,impact_player,,Dubai Capitals,786b7fe8,Zahir Khan,7bcde3fe,AM Rossington
+1462174,2,1,1,match,Abu Dhabi Knight Riders,Ali Khan,JM Clarke,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,2eca67f5,JM Clarke
+1462175,2,1,1,match,Gulf Giants,B Muzarabani,JM Cox,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,ff154ecd,JM Cox
+1462175,2,81,1,match,Sharjah Warriorz,PBB Rajapaksa,J Charles,impact_player,,Sharjah Warriorz,6c882e9a,PBB Rajapaksa,09a9d073,J Charles
+1462176,1,112,1,match,Dubai Capitals,BR Dunk,Zahir Khan,impact_player,,Dubai Capitals,272d796e,BR Dunk,786b7fe8,Zahir Khan
+1462176,2,1,1,match,MI Emirates,AM Ghazanfar,MDKJ Perera,impact_player,,MI Emirates,9ca68676,AM Ghazanfar,f21043a5,MDKJ Perera
+1462177,2,1,1,match,Gulf Giants,B Muzarabani,JM Cox,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,ff154ecd,JM Cox
+1462177,2,67,1,match,Desert Vipers,Azam Khan,Fakhar Zaman,impact_player,,Desert Vipers,ee8f1a6d,Azam Khan,1777c020,Fakhar Zaman
+1462178,2,1,1,match,Abu Dhabi Knight Riders,V Viyaskanth,AD Russell,impact_player,,Abu Dhabi Knight Riders,03a83c50,V Viyaskanth,bbd41817,AD Russell
+1462178,2,38,1,match,Sharjah Warriorz,PBB Rajapaksa,JJ Roy,impact_player,,Sharjah Warriorz,6c882e9a,PBB Rajapaksa,d1c36f5c,JJ Roy
+1462179,1,80,1,match,MI Emirates,DR Mousley,MDKJ Perera,impact_player,,MI Emirates,876dbe2d,DR Mousley,f21043a5,MDKJ Perera
+1462179,2,54,1,match,Desert Vipers,Azam Khan,AD Hales,impact_player,,Desert Vipers,ee8f1a6d,Azam Khan,92aeac25,AD Hales
+1462180,1,113,1,match,Sharjah Warriorz,WIA Fernando,T Mathew,impact_player,,Sharjah Warriorz,9550470d,WIA Fernando,c13e8df5,T Mathew
+1462180,2,1,1,match,Dubai Capitals,OC McCoy,SD Hope,impact_player,,Dubai Capitals,529eb9e0,OC McCoy,1fc6ef83,SD Hope
+1462181,2,1,1,match,Desert Vipers,L Wood,Azam Khan,impact_player,,Desert Vipers,65b6943c,L Wood,ee8f1a6d,Azam Khan
+1462181,2,1,2,match,Abu Dhabi Knight Riders,PD Salt,V Viyaskanth,impact_player,,Abu Dhabi Knight Riders,3d284ca3,PD Salt,03a83c50,V Viyaskanth
+1462182,1,90,1,match,Gulf Giants,A Lyth,Wahidullah Zadran,impact_player,,Gulf Giants,70b8fd28,A Lyth,c6cc27f4,Wahidullah Zadran
+1462182,2,1,1,match,Dubai Capitals,OC McCoy,BR Dunk,impact_player,,Dubai Capitals,529eb9e0,OC McCoy,272d796e,BR Dunk
+1462183,2,1,1,match,Sharjah Warriorz,T Mathew,WIA Fernando,impact_player,,Sharjah Warriorz,c13e8df5,T Mathew,9550470d,WIA Fernando
+1462183,2,1,2,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1462184,1,94,1,match,Gulf Giants,A Lyth,Wahidullah Zadran,impact_player,,Gulf Giants,70b8fd28,A Lyth,c6cc27f4,Wahidullah Zadran
+1462184,2,1,1,match,Abu Dhabi Knight Riders,Ali Khan,AD Russell,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,bbd41817,AD Russell
+1462185,1,111,1,match,Dubai Capitals,BR Dunk,Zahir Khan,impact_player,,Dubai Capitals,272d796e,BR Dunk,786b7fe8,Zahir Khan
+1462185,1,118,1,match,Desert Vipers,NA Sowter,Azam Khan,impact_player,,Desert Vipers,ee0c05c0,NA Sowter,ee8f1a6d,Azam Khan
+1462186,2,1,1,match,Abu Dhabi Knight Riders,AD Russell,Ali Khan,impact_player,,Abu Dhabi Knight Riders,bbd41817,AD Russell,b0eaaac6,Ali Khan
+1462186,2,32,1,match,MI Emirates,Waqar Salamkheil,MDKJ Perera,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,f21043a5,MDKJ Perera
+1462187,1,40,1,match,Sharjah Warriorz,JJ Roy,WIA Fernando,impact_player,,Sharjah Warriorz,d1c36f5c,JJ Roy,9550470d,WIA Fernando
+1462188,1,104,1,match,Dubai Capitals,BR Dunk,Zahir Khan,impact_player,,Dubai Capitals,272d796e,BR Dunk,786b7fe8,Zahir Khan
+1462188,2,1,1,match,Gulf Giants,MADI Hemantha,TP Alsop,impact_player,,Gulf Giants,58431ca0,MADI Hemantha,961b8ff1,TP Alsop
+1462189,1,103,1,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1462189,2,1,1,match,Abu Dhabi Knight Riders,Ali Khan,KIC Asalanka,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,732c038e,KIC Asalanka
+1462190,1,106,1,match,Sharjah Warriorz,LWP Wells,WIA Fernando,impact_player,,Sharjah Warriorz,1957c6b7,LWP Wells,9550470d,WIA Fernando
+1462190,2,1,1,match,Desert Vipers,AD Hales,Mohammad Amir,impact_player,,Desert Vipers,92aeac25,AD Hales,e174dadd,Mohammad Amir
+1462191,1,93,1,match,Gulf Giants,TP Alsop,DJ Worrall,impact_player,,Gulf Giants,961b8ff1,TP Alsop,208f22ea,DJ Worrall
+1462191,2,1,1,match,MI Emirates,Waqar Salamkheil,MDKJ Perera,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,f21043a5,MDKJ Perera
+1462192,2,1,1,match,Dubai Capitals,AM Rossington,Zahir Khan,impact_player,,Dubai Capitals,7bcde3fe,AM Rossington,786b7fe8,Zahir Khan
+1462192,2,1,2,match,Abu Dhabi Knight Riders,Ali Khan,KIC Asalanka,impact_player,,Abu Dhabi Knight Riders,b0eaaac6,Ali Khan,732c038e,KIC Asalanka
+1462193,1,77,1,match,Gulf Giants,TP Alsop,DJ Worrall,impact_player,,Gulf Giants,961b8ff1,TP Alsop,208f22ea,DJ Worrall
+1462193,2,1,1,match,Sharjah Warriorz,D Madushanka,J Charles,impact_player,,Sharjah Warriorz,de7d833e,D Madushanka,09a9d073,J Charles
+1462194,2,1,1,match,Desert Vipers,AD Hales,Mohammad Amir,impact_player,,Desert Vipers,92aeac25,AD Hales,e174dadd,Mohammad Amir
+1462194,2,31,1,match,MI Emirates,Waqar Salamkheil,MDKJ Perera,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,f21043a5,MDKJ Perera
+1462195,2,1,1,match,Dubai Capitals,Zahir Khan,AM Rossington,impact_player,,Dubai Capitals,786b7fe8,Zahir Khan,7bcde3fe,AM Rossington
+1462195,2,1,2,match,Sharjah Warriorz,J Charles,D Madushanka,impact_player,,Sharjah Warriorz,09a9d073,J Charles,de7d833e,D Madushanka
+1462196,2,1,1,match,Desert Vipers,AD Hales,Mohammad Amir,impact_player,,Desert Vipers,92aeac25,AD Hales,e174dadd,Mohammad Amir
+1462196,2,1,2,match,Gulf Giants,B Muzarabani,TH David,impact_player,,Gulf Giants,449f4e3c,B Muzarabani,f1f99156,TH David
+1462197,2,1,1,match,Sharjah Warriorz,J Charles,D Madushanka,impact_player,,Sharjah Warriorz,09a9d073,J Charles,de7d833e,D Madushanka
+1462197,2,1,2,match,Abu Dhabi Knight Riders,V Viyaskanth,AGS Gous,impact_player,,Abu Dhabi Knight Riders,03a83c50,V Viyaskanth,d1305df0,AGS Gous
+1462198,1,93,1,match,MI Emirates,MDKJ Perera,Waqar Salamkheil,impact_player,,MI Emirates,f21043a5,MDKJ Perera,3f1066d0,Waqar Salamkheil
+1462198,2,1,1,match,Gulf Giants,DJ Worrall,TH David,impact_player,,Gulf Giants,208f22ea,DJ Worrall,f1f99156,TH David
+1462199,1,50,1,match,Gulf Giants,TH David,DJ Worrall,impact_player,,Gulf Giants,f1f99156,TH David,208f22ea,DJ Worrall
+1462199,2,1,1,match,Abu Dhabi Knight Riders,T Hinds,AGS Gous,impact_player,,Abu Dhabi Knight Riders,45a62071,T Hinds,d1305df0,AGS Gous
+1462200,2,1,1,match,Sharjah Warriorz,J Charles,D Madushanka,impact_player,,Sharjah Warriorz,09a9d073,J Charles,de7d833e,D Madushanka
+1462200,2,44,1,match,MI Emirates,Waqar Salamkheil,MDKJ Perera,impact_player,,MI Emirates,3f1066d0,Waqar Salamkheil,f21043a5,MDKJ Perera
+1462201,2,1,1,match,Abu Dhabi Knight Riders,AGS Gous,Ali Khan,impact_player,,Abu Dhabi Knight Riders,d1305df0,AGS Gous,b0eaaac6,Ali Khan
+1462201,2,1,2,match,Dubai Capitals,OC McCoy,DA Warner,impact_player,,Dubai Capitals,529eb9e0,OC McCoy,dcce6f09,DA Warner
+1462202,2,1,1,match,Dubai Capitals,AM Rossington,OC McCoy,impact_player,,Dubai Capitals,7bcde3fe,AM Rossington,529eb9e0,OC McCoy
+1462202,2,1,2,match,Desert Vipers,DA Payne,SE Rutherford,impact_player,,Desert Vipers,6c79c098,DA Payne,d014d5ac,SE Rutherford
+1462203,2,1,1,match,Dubai Capitals,AM Rossington,OC McCoy,impact_player,,Dubai Capitals,7bcde3fe,AM Rossington,529eb9e0,OC McCoy
+1462203,2,1,2,match,Desert Vipers,DA Payne,SE Rutherford,impact_player,,Desert Vipers,6c79c098,DA Payne,d014d5ac,SE Rutherford
+1462203,2,122,1,role,,Mohammad Amir,LH Ferguson,injury,bowler,,e174dadd,Mohammad Amir,2f9d0389,LH Ferguson
+1462204,2,1,1,match,MI Emirates,Fazalhaq Farooqi,MDKJ Perera,impact_player,,MI Emirates,e9c7f0d0,Fazalhaq Farooqi,f21043a5,MDKJ Perera
+1462204,2,1,2,match,Sharjah Warriorz,J Charles,D Madushanka,impact_player,,Sharjah Warriorz,09a9d073,J Charles,de7d833e,D Madushanka
+1462205,2,1,1,match,Sharjah Warriorz,D Madushanka,J Charles,impact_player,,Sharjah Warriorz,de7d833e,D Madushanka,09a9d073,J Charles
+1462206,2,1,1,match,Dubai Capitals,DA Warner,OC McCoy,impact_player,,Dubai Capitals,dcce6f09,DA Warner,529eb9e0,OC McCoy
+1462206,2,1,2,match,Desert Vipers,Mohammad Amir,SE Rutherford,impact_player,,Desert Vipers,e174dadd,Mohammad Amir,d014d5ac,SE Rutherford
+1501318,1,115,1,match,Dubai Capitals,SW Currie,Sediqullah Atal,impact_player,,Dubai Capitals,c5f40e35,SW Currie,3c28853f,Sediqullah Atal
+1501318,2,1,1,match,Desert Vipers,MDE Holden,Noor Ahmad,impact_player,,Desert Vipers,d34a2268,MDE Holden,efc04be7,Noor Ahmad
+1501319,2,1,1,match,Sharjah Warriorz,J Charles,SN Netravalkar,impact_player,,Sharjah Warriorz,09a9d073,J Charles,c8a3f688,SN Netravalkar
+1501319,2,1,2,match,Abu Dhabi Knight Riders,PP Chawla,SE Rutherford,impact_player,,Abu Dhabi Knight Riders,98ae73b1,PP Chawla,d014d5ac,SE Rutherford
+1501320,1,97,1,match,Gulf Giants,TJ Moores,T Shamsi,impact_player,,Gulf Giants,85dcb721,TJ Moores,a03bba42,T Shamsi
+1501320,2,1,1,match,MI Emirates,Fazalhaq Farooqi,JM Bairstow,impact_player,,MI Emirates,e9c7f0d0,Fazalhaq Farooqi,abb83e27,JM Bairstow
+1501321,2,1,1,match,Abu Dhabi Knight Riders,PP Chawla,PD Salt,impact_player,,Abu Dhabi Knight Riders,98ae73b1,PP Chawla,3d284ca3,PD Salt
+1501321,2,16,1,match,Desert Vipers,MDE Holden,Matiullah Khan,impact_player,,Desert Vipers,d34a2268,MDE Holden,083e01d9,Matiullah Khan
+1501322,1,87,1,match,Dubai Capitals,JDS Neesham,Sediqullah Atal,impact_player,,Dubai Capitals,9219eff0,JDS Neesham,3c28853f,Sediqullah Atal
+1501322,2,1,1,match,Gulf Giants,JM Vince,N Thushara,impact_player,,Gulf Giants,a15618fe,JM Vince,ee1b6c27,N Thushara
+1501323,2,1,1,match,MI Emirates,Fazalhaq Farooqi,N Pooran,impact_player,,MI Emirates,e9c7f0d0,Fazalhaq Farooqi,3241e3fd,N Pooran
+1501323,2,1,2,match,Sharjah Warriorz,J Charles,M Theekshana,impact_player,,Sharjah Warriorz,09a9d073,J Charles,f24c6701,M Theekshana
+1501324,2,1,1,match,Abu Dhabi Knight Riders,PD Salt,PP Chawla,impact_player,,Abu Dhabi Knight Riders,3d284ca3,PD Salt,98ae73b1,PP Chawla
+1501324,2,1,2,match,Dubai Capitals,Mohammad Nabi,Sediqullah Atal,impact_player,,Dubai Capitals,62af8546,Mohammad Nabi,3c28853f,Sediqullah Atal
+1501325,1,107,1,match,Gulf Giants,TJ Moores,JM Vince,impact_player,,Gulf Giants,85dcb721,TJ Moores,a15618fe,JM Vince
+1501325,2,15,1,match,Desert Vipers,MDE Holden,Noor Ahmad,impact_player,,Desert Vipers,d34a2268,MDE Holden,efc04be7,Noor Ahmad
+1501326,2,1,1,match,Desert Vipers,DA Payne,Fakhar Zaman,impact_player,,Desert Vipers,6c79c098,DA Payne,1777c020,Fakhar Zaman
+1501326,2,1,2,match,MI Emirates,JM Bairstow,Fazalhaq Farooqi,impact_player,,MI Emirates,abb83e27,JM Bairstow,e9c7f0d0,Fazalhaq Farooqi
+1501327,1,91,1,match,Sharjah Warriorz,D Pretorius,J Charles,impact_player,,Sharjah Warriorz,11614d87,D Pretorius,09a9d073,J Charles
+1501327,2,1,1,match,Gulf Giants,SR Dickson,N Thushara,impact_player,,Gulf Giants,2344bdd1,SR Dickson,ee1b6c27,N Thushara
+1501328,2,1,1,match,MI Emirates,JM Bairstow,Fazalhaq Farooqi,impact_player,,MI Emirates,abb83e27,JM Bairstow,e9c7f0d0,Fazalhaq Farooqi
+1501328,2,1,2,match,Abu Dhabi Knight Riders,OP Stone,SE Rutherford,impact_player,,Abu Dhabi Knight Riders,3f659464,OP Stone,d014d5ac,SE Rutherford
+1501329,1,114,1,match,Desert Vipers,Fakhar Zaman,Noor Ahmad,impact_player,,Desert Vipers,1777c020,Fakhar Zaman,efc04be7,Noor Ahmad
+1501329,2,1,1,match,Gulf Giants,N Thushara,Azmatullah Omarzai,impact_player,,Gulf Giants,ee1b6c27,N Thushara,8f6dd463,Azmatullah Omarzai
+1501330,2,1,1,match,Dubai Capitals,Mohammad Nabi,TE Albert,impact_player,,Dubai Capitals,62af8546,Mohammad Nabi,a6c17509,TE Albert
+1501330,2,59,1,match,Abu Dhabi Knight Riders,A Sharafu,Ajay Kumar,impact_player,,Abu Dhabi Knight Riders,06cad4f0,A Sharafu,c80b4969,Ajay Kumar
+1501331,2,1,1,match,MI Emirates,JM Bairstow,Fazalhaq Farooqi,impact_player,,MI Emirates,abb83e27,JM Bairstow,e9c7f0d0,Fazalhaq Farooqi
+1501331,2,1,2,match,Sharjah Warriorz,M Theekshana,J Charles,impact_player,,Sharjah Warriorz,f24c6701,M Theekshana,09a9d073,J Charles
+1501332,1,105,1,match,Desert Vipers,Fakhar Zaman,Noor Ahmad,impact_player,,Desert Vipers,1777c020,Fakhar Zaman,efc04be7,Noor Ahmad
+1501332,2,29,1,match,Dubai Capitals,Waqar Salamkheil,JL du Plooy,impact_player,,Dubai Capitals,3f1066d0,Waqar Salamkheil,6e6fb538,JL du Plooy
+1501333,2,1,1,match,Gulf Giants,Azmatullah Omarzai,CP Wood,impact_player,,Gulf Giants,8f6dd463,Azmatullah Omarzai,1cfac535,CP Wood
+1501333,2,1,2,match,Sharjah Warriorz,M Pathirana,J Charles,impact_player,,Sharjah Warriorz,64839cb3,M Pathirana,09a9d073,J Charles
+1501334,1,109,1,match,Desert Vipers,Fakhar Zaman,Noor Ahmad,impact_player,,Desert Vipers,1777c020,Fakhar Zaman,efc04be7,Noor Ahmad
+1501334,2,1,1,match,Abu Dhabi Knight Riders,OP Stone,AD Hales,impact_player,,Abu Dhabi Knight Riders,3f659464,OP Stone,92aeac25,AD Hales
+1501335,2,55,1,match,Dubai Capitals,R Powell,Waqar Salamkheil,impact_player,,Dubai Capitals,650d5e49,R Powell,3f1066d0,Waqar Salamkheil
+1501335,2,88,1,match,MI Emirates,PHKD Mendis,JM Bairstow,impact_player,,MI Emirates,08548b13,PHKD Mendis,abb83e27,JM Bairstow
+1501336,1,101,1,match,Abu Dhabi Knight Riders,AD Hales,PP Chawla,impact_player,,Abu Dhabi Knight Riders,92aeac25,AD Hales,98ae73b1,PP Chawla
+1501336,2,1,1,match,Gulf Giants,T Shamsi,Azmatullah Omarzai,impact_player,,Gulf Giants,a03bba42,T Shamsi,8f6dd463,Azmatullah Omarzai
+1501337,1,83,1,match,Dubai Capitals,Mohammad Nabi,R Powell,impact_player,,Dubai Capitals,62af8546,Mohammad Nabi,650d5e49,R Powell
+1501337,2,1,1,match,Sharjah Warriorz,J Charles,Taskin Ahmed,impact_player,,Sharjah Warriorz,09a9d073,J Charles,ef18b66e,Taskin Ahmed
+1501338,1,112,1,match,Abu Dhabi Knight Riders,AD Hales,PP Chawla,impact_player,,Abu Dhabi Knight Riders,92aeac25,AD Hales,98ae73b1,PP Chawla
+1501338,2,44,1,match,MI Emirates,Arab Gul,JM Bairstow,impact_player,,MI Emirates,aed2b202,Arab Gul,abb83e27,JM Bairstow
+1501339,2,67,1,match,Desert Vipers,JJ Roy,Noor Ahmad,impact_player,,Desert Vipers,d1c36f5c,JJ Roy,efc04be7,Noor Ahmad
+1501339,2,83,1,match,Sharjah Warriorz,KD Karthik,J Charles,impact_player,,Sharjah Warriorz,c03f1114,KD Karthik,09a9d073,J Charles
+1501340,1,84,1,match,Gulf Giants,SR Dickson,L Tucker,impact_player,,Gulf Giants,2344bdd1,SR Dickson,3979b5e0,L Tucker
+1501340,2,61,1,match,Dubai Capitals,R Powell,Waqar Salamkheil,impact_player,,Dubai Capitals,650d5e49,R Powell,3f1066d0,Waqar Salamkheil
+1501341,1,104,1,match,MI Emirates,JM Bairstow,AM Ghazanfar,impact_player,,MI Emirates,abb83e27,JM Bairstow,9ca68676,AM Ghazanfar
+1501341,2,1,1,match,Desert Vipers,DA Payne,MDE Holden,impact_player,,Desert Vipers,6c79c098,DA Payne,d34a2268,MDE Holden
+1501341,2,54,1,role,,Fakhar Zaman,LH Ferguson,injury,bowler,,1777c020,Fakhar Zaman,2f9d0389,LH Ferguson
+1501342,1,61,1,match,Abu Dhabi Knight Riders,UBT Chand,AD Hales,impact_player,,Abu Dhabi Knight Riders,0c94f480,UBT Chand,92aeac25,AD Hales
+1501342,2,1,1,match,Sharjah Warriorz,J Charles,Taskin Ahmed,impact_player,,Sharjah Warriorz,09a9d073,J Charles,ef18b66e,Taskin Ahmed
+1501343,2,1,1,match,MI Emirates,JM Bairstow,Fazalhaq Farooqi,impact_player,,MI Emirates,abb83e27,JM Bairstow,e9c7f0d0,Fazalhaq Farooqi
+1501343,2,1,2,match,Gulf Giants,LA Dawson,L Tucker,impact_player,,Gulf Giants,4a461c24,LA Dawson,3979b5e0,L Tucker
+1501344,1,100,1,match,Sharjah Warriorz,Harmeet Singh (2),J Charles,impact_player,,Sharjah Warriorz,0bf15e52,Harmeet Singh,09a9d073,J Charles
+1501344,2,110,1,match,Dubai Capitals,R Powell,Shayan Jahangir,impact_player,,Dubai Capitals,650d5e49,R Powell,571e1d2a,Shayan Jahangir
+1501345,1,75,1,match,Sharjah Warriorz,RP Burl,J Charles,impact_player,,Sharjah Warriorz,b08252b8,RP Burl,09a9d073,J Charles
+1501345,2,1,1,match,Desert Vipers,Fakhar Zaman,DA Payne,impact_player,,Desert Vipers,1777c020,Fakhar Zaman,6c79c098,DA Payne
+1501346,2,1,1,match,MI Emirates,ADS Fletcher,Fazalhaq Farooqi,impact_player,,MI Emirates,1bae756b,ADS Fletcher,e9c7f0d0,Fazalhaq Farooqi
+1501346,2,1,2,match,Dubai Capitals,Waqar Salamkheil,R Powell,impact_player,,Dubai Capitals,3f1066d0,Waqar Salamkheil,650d5e49,R Powell
+1501347,1,119,1,match,Gulf Giants,SR Dickson,T Shamsi,impact_player,,Gulf Giants,2344bdd1,SR Dickson,a03bba42,T Shamsi
+1501347,2,1,1,match,Abu Dhabi Knight Riders,OP Stone,AD Hales,impact_player,,Abu Dhabi Knight Riders,3f659464,OP Stone,92aeac25,AD Hales
+1501348,1,114,1,match,MI Emirates,ADS Fletcher,Fazalhaq Farooqi,impact_player,,MI Emirates,1bae756b,ADS Fletcher,e9c7f0d0,Fazalhaq Farooqi
+1501348,2,1,1,match,Desert Vipers,Naseem Shah,Fakhar Zaman,impact_player,,Desert Vipers,9c9af282,Naseem Shah,1777c020,Fakhar Zaman
+1501349,1,106,1,match,Dubai Capitals,TE Albert,Waqar Salamkheil,impact_player,,Dubai Capitals,a6c17509,TE Albert,3f1066d0,Waqar Salamkheil
+1501349,2,1,1,match,Abu Dhabi Knight Riders,OP Stone,PD Salt,impact_player,,Abu Dhabi Knight Riders,3f659464,OP Stone,3d284ca3,PD Salt
+1501350,2,1,1,match,Abu Dhabi Knight Riders,OP Stone,AD Hales,impact_player,,Abu Dhabi Knight Riders,3f659464,OP Stone,92aeac25,AD Hales
+1501351,2,1,1,match,Desert Vipers,DA Payne,Fakhar Zaman,impact_player,,Desert Vipers,6c79c098,DA Payne,1777c020,Fakhar Zaman
+1501351,2,35,1,match,MI Emirates,SP Krishnamurthi,Fazalhaq Farooqi,impact_player,,MI Emirates,3b8e7647,SP Krishnamurthi,e9c7f0d0,Fazalhaq Farooqi

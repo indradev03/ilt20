@@ -1,0 +1,546 @@
+{
+  "checks": [
+    {
+      "check_id": "I01",
+      "area": "integrity",
+      "description": "match files unchanged since they were checked (SHA-256)",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "I02",
+      "area": "integrity",
+      "description": "no record removed between parsing and cleaning",
+      "severity": "error",
+      "records_checked": 10,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "I03",
+      "area": "integrity",
+      "description": "deliveries per match equal the count in the JSON",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "I04",
+      "area": "integrity",
+      "description": "innings per match equal the count in the JSON",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M01",
+      "area": "match",
+      "description": "match_id unique",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M02",
+      "area": "match",
+      "description": "season known; match date falls in the season's years",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M02b",
+      "area": "match",
+      "description": "one-day match (start date = end date)",
+      "severity": "warning",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M03",
+      "area": "match",
+      "description": "two different teams, both ILT20 franchises",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M04",
+      "area": "match",
+      "description": "toss winner is a team in the match; decision bat/field",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M05",
+      "area": "match",
+      "description": "outcome consistent (winner and one margin / tie with super-over winner / no result)",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M06",
+      "area": "match",
+      "description": "winning margin agrees with the innings totals",
+      "severity": "warning",
+      "records_checked": 132,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M07",
+      "area": "match",
+      "description": "target = previous innings runs + 1 (full overs)",
+      "severity": "error",
+      "records_checked": 133,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M07b",
+      "area": "match",
+      "description": "target with reduced overs differs from runs + 1",
+      "severity": "warning",
+      "records_checked": 133,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M09",
+      "area": "match",
+      "description": "player of the match is in one of the match squads",
+      "severity": "error",
+      "records_checked": 133,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M10",
+      "area": "match",
+      "description": "squad of 11, or 12 with exactly one impact-player replacement",
+      "severity": "error",
+      "records_checked": 268,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M11",
+      "area": "match",
+      "description": "two on-field umpires and one match referee",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M12",
+      "area": "match",
+      "description": "innings structure (2 innings, teams alternate; super overs only after a tie; 1 innings only with no result)",
+      "severity": "error",
+      "records_checked": 134,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "M13",
+      "area": "match",
+      "description": "season structure: equal league matches per team; four play-offs",
+      "severity": "warning",
+      "records_checked": 4,
+      "failures": 1,
+      "status": "WARN",
+      "note": "Season 2022/23 has 32 matches in Cricsheet: the season's two abandoned fixtures (16 and 18 in the official ILT20 fixture list) have no Cricsheet file, so three teams have fewer league matches."
+    },
+    {
+      "check_id": "D01",
+      "area": "delivery",
+      "description": "delivery key unique (match, innings, sequence)",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D02",
+      "area": "delivery",
+      "description": "total runs = runs off the bat + extras",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D03",
+      "area": "delivery",
+      "description": "extras = wides + no-balls + byes + leg-byes",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D04",
+      "area": "delivery",
+      "description": "extras combinations possible (no bat runs off a wide; not byes and leg-byes; not wide and no-ball)",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D05",
+      "area": "delivery",
+      "description": "overs numbered 0,1,2.. without gaps; at most 20 (super over 1)",
+      "severity": "error",
+      "records_checked": 269,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D06",
+      "area": "delivery",
+      "description": "six legal balls per over (except the innings' last over)",
+      "severity": "warning",
+      "records_checked": 5076,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D07",
+      "area": "delivery",
+      "description": "batters are in the batting squad, bowler in the bowling squad",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D08",
+      "area": "delivery",
+      "description": "striker and non-striker are different players",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D09",
+      "area": "delivery",
+      "description": "no bowler bowls two consecutive overs",
+      "severity": "warning",
+      "records_checked": 5076,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D09b",
+      "area": "delivery",
+      "description": "no bowler bowls more than 4 overs in an innings (part overs count)",
+      "severity": "error",
+      "records_checked": 1614,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D10",
+      "area": "delivery",
+      "description": "at most 10 dismissals per innings (2 in a super over)",
+      "severity": "error",
+      "records_checked": 269,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D11",
+      "area": "delivery",
+      "description": "player out is the striker or the non-striker",
+      "severity": "error",
+      "records_checked": 1646,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D12",
+      "area": "delivery",
+      "description": "a dismissed batter does not bat again in the innings (retired hurt may return)",
+      "severity": "error",
+      "records_checked": 31407,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D13",
+      "area": "delivery",
+      "description": "fielders are in the fielding squad, or marked as substitutes",
+      "severity": "error",
+      "records_checked": 1221,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D14",
+      "area": "delivery",
+      "description": "at most 120 legal balls per innings (6 in a super over)",
+      "severity": "error",
+      "records_checked": 269,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "D15",
+      "area": "delivery",
+      "description": "a chase ends on the ball that reaches the target",
+      "severity": "error",
+      "records_checked": 133,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P01",
+      "area": "player",
+      "description": "every person in the records has a Cricsheet registry id",
+      "severity": "error",
+      "records_checked": 104121,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P02",
+      "area": "player",
+      "description": "each registry id has one name across the archive",
+      "severity": "warning",
+      "records_checked": 295,
+      "failures": 1,
+      "status": "WARN",
+      "note": "One Cricsheet id with two spellings in the source files; the id makes the identity unambiguous and clean.py gives one display name (rule C8)."
+    },
+    {
+      "check_id": "P03",
+      "area": "player",
+      "description": "each name maps to one registry id (no two people share a name)",
+      "severity": "error",
+      "records_checked": 296,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P04",
+      "area": "player",
+      "description": "every registry id exists in the Cricsheet register (people.csv)",
+      "severity": "error",
+      "records_checked": 295,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P05",
+      "area": "player",
+      "description": "source spelling is a name the register lists for that id",
+      "severity": "warning",
+      "records_checked": 296,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P06",
+      "area": "player",
+      "description": "a player is in only one squad per match",
+      "severity": "error",
+      "records_checked": 3147,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "P07",
+      "area": "player",
+      "description": "a player plays for one franchise within a season",
+      "severity": "warning",
+      "records_checked": 501,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "T01",
+      "area": "team",
+      "description": "standardised team names are exactly the six franchises",
+      "severity": "error",
+      "records_checked": 7,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "T02",
+      "area": "team",
+      "description": "a franchise's two names never appear in the same season",
+      "severity": "error",
+      "records_checked": 4,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "T03",
+      "area": "venue",
+      "description": "venue name, registry id and city correspond one-to-one",
+      "severity": "error",
+      "records_checked": 3,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "Q01",
+      "area": "quality",
+      "description": "every empty cell has a documented reason",
+      "severity": "error",
+      "records_checked": 46,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "Q02",
+      "area": "quality",
+      "description": "no duplicate records (keys, whole rows, match files)",
+      "severity": "error",
+      "records_checked": 23,
+      "failures": 0,
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "coverage": [
+    {
+      "season": "2022/23",
+      "season_no": 1,
+      "matches": 32,
+      "results": "31 won, 0 tied, 1 no result",
+      "first": "2023-01-13",
+      "last": "2023-02-12",
+      "innings": 63,
+      "deliveries": 7395,
+      "legal_deliveries": 7061,
+      "runs": 9719,
+      "dismissals": 380,
+      "batters": 109,
+      "bowlers": 79
+    },
+    {
+      "season": "2023/24",
+      "season_no": 2,
+      "matches": 34,
+      "results": "34 won, 0 tied, 0 no result",
+      "first": "2024-01-19",
+      "last": "2024-02-17",
+      "innings": 68,
+      "deliveries": 7806,
+      "legal_deliveries": 7504,
+      "runs": 10158,
+      "dismissals": 440,
+      "batters": 112,
+      "bowlers": 81
+    },
+    {
+      "season": "2024/25",
+      "season_no": 3,
+      "matches": 34,
+      "results": "34 won, 0 tied, 0 no result",
+      "first": "2025-01-11",
+      "last": "2025-02-09",
+      "innings": 68,
+      "deliveries": 8040,
+      "legal_deliveries": 7767,
+      "runs": 10838,
+      "dismissals": 396,
+      "batters": 102,
+      "bowlers": 73
+    },
+    {
+      "season": "2025/26",
+      "season_no": 4,
+      "matches": 34,
+      "results": "33 won, 1 tied, 0 no result",
+      "first": "2025-12-02",
+      "last": "2026-01-04",
+      "innings": 70,
+      "deliveries": 8166,
+      "legal_deliveries": 7839,
+      "runs": 10624,
+      "dismissals": 426,
+      "batters": 106,
+      "bowlers": 80
+    },
+    {
+      "season": "all",
+      "season_no": "",
+      "matches": 134,
+      "results": "132 won, 1 tied, 1 no result",
+      "first": "2023-01-13",
+      "last": "2026-01-04",
+      "innings": 269,
+      "deliveries": 31407,
+      "legal_deliveries": 30171,
+      "runs": 41339,
+      "dismissals": 1642,
+      "batters": 250,
+      "bowlers": 177
+    }
+  ],
+  "missing_by_category": {
+    "not applicable": 487366,
+    "not recorded by source": 76,
+    "structural zero (filled with 0, rule C2/C3)": 156700
+  }
+}

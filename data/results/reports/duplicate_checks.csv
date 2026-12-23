@@ -1,0 +1,25 @@
+check,kind,table,key,records,duplicates,action,note
+primary key unique,integrity,matches,match_id,134,0,none removed,each record identified once
+identical rows,integrity,matches,all columns,134,0,none removed,exact copies of a whole row
+primary key unique,integrity,officials,match_id+role+seq,667,0,none removed,each record identified once
+identical rows,integrity,officials,all columns,667,0,none removed,exact copies of a whole row
+primary key unique,integrity,squads,match_id+team+seq,3147,0,none removed,each record identified once
+identical rows,integrity,squads,all columns,3147,0,none removed,exact copies of a whole row
+primary key unique,integrity,registry,match_id+name,3828,0,none removed,each record identified once
+identical rows,integrity,registry,all columns,3828,0,none removed,exact copies of a whole row
+primary key unique,integrity,innings,match_id+innings_no,269,0,none removed,each record identified once
+identical rows,integrity,innings,all columns,269,0,none removed,exact copies of a whole row
+primary key unique,integrity,powerplays,match_id+innings_no+seq,267,0,none removed,each record identified once
+identical rows,integrity,powerplays,all columns,267,0,none removed,exact copies of a whole row
+primary key unique,integrity,deliveries,match_id+innings_no+delivery_seq,31407,0,none removed,each record identified once
+identical rows,integrity,deliveries,all columns,31407,0,none removed,exact copies of a whole row
+primary key unique,integrity,wickets,match_id+innings_no+delivery_seq+wicket_seq,1646,0,none removed,each record identified once
+identical rows,integrity,wickets,all columns,1646,0,none removed,exact copies of a whole row
+primary key unique,integrity,fielders,match_id+innings_no+delivery_seq+wicket_seq+fielder_seq,1221,0,none removed,each record identified once
+identical rows,integrity,fielders,all columns,1221,0,none removed,exact copies of a whole row
+primary key unique,integrity,replacements,match_id+innings_no+delivery_seq+seq,202,0,none removed,each record identified once
+identical rows,integrity,replacements,all columns,202,0,none removed,exact copies of a whole row
+player listed once per match,integrity,squads,match_id+player_id,3147,0,none removed,no player in both squads or twice
+same date and teams,integrity,matches,start_date+teams,134,0,none removed,a second file for the same fixture would show here
+identical delivery sequence,integrity,matches,hash of all deliveries,134,0,none removed,a match file copied under another id would show here
+same content as previous delivery,informational,deliveries,"players+runs+extras, same over",31407,3743,none removed,LEGITIMATE: e.g. consecutive dot balls by the same bowler to the same batter; kept (delivery_seq tells them apart)

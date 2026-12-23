@@ -1,7 +1,7 @@
 """Copy the local MongoDB database to MongoDB Atlas (one-off migration).
 
-    python scripts/copy_to_atlas.py "mongodb+srv://USER:PASS@cluster.xxxx.mongodb.net/"
-    python scripts/copy_to_atlas.py "<atlas uri>" --replace   # overwrite a non-empty target
+    python scripts/database/copy_to_atlas.py "mongodb+srv://USER:PASS@cluster.xxxx.mongodb.net/"
+    python scripts/database/copy_to_atlas.py "<atlas uri>" --replace   # overwrite a non-empty target
 
 Source: local MongoDB (mongodb://localhost:27017, database ilt20), or
 --source-uri / --source-db. Never MONGO_URI: once .env points at Atlas
@@ -17,7 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # project root
 
 from pymongo import MongoClient  # noqa: E402
 

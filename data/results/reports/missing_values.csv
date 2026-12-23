@@ -1,0 +1,47 @@
+table,column,rows,missing_parsed,missing_clean,category,category_rows,pct_rows,handling,explanation
+matches,event_match_number,134,16,16,not applicable,16,11.94,kept empty (not imputed),play-off matches are identified by event_stage
+matches,event_stage,134,118,118,not applicable,118,88.06,kept empty (not imputed),league matches have no stage
+matches,outcome_winner,134,2,2,not applicable,2,1.49,kept empty (not imputed),tie or no result
+matches,outcome_by_runs,134,83,83,not applicable,83,61.94,kept empty (not imputed),"margin given in wickets, or tie / no result"
+matches,outcome_by_wickets,134,53,53,not applicable,53,39.55,kept empty (not imputed),"margin given in runs, or tie / no result"
+matches,outcome_result,134,132,132,not applicable,132,98.51,kept empty (not imputed),set only for a tie or no result
+matches,outcome_eliminator,134,133,133,not applicable,133,99.25,kept empty (not imputed),set only when a super over decided a tie
+matches,player_of_match,134,1,1,not recorded by source,1,0.75,kept empty (not imputed),no award in the no-result match
+matches,outcome_winner_std,134,,2,not applicable,2,1.49,kept empty (not imputed),tie or no result
+matches,outcome_eliminator_std,134,,133,not applicable,133,99.25,kept empty (not imputed),set only when a super over decided a tie
+matches,player_of_match_id,134,,1,not recorded by source,1,0.75,kept empty (not imputed),no award in the no-result match
+matches,player_of_match_std,134,,1,not recorded by source,1,0.75,kept empty (not imputed),no award in the no-result match
+matches,tv_umpire,134,,2,not recorded by source,2,1.49,kept empty (not imputed),official not listed in the source
+matches,reserve_umpire,134,,1,not recorded by source,1,0.75,kept empty (not imputed),official not listed in the source
+matches,margin_type,134,,1,not applicable,1,0.75,kept empty (not imputed),no result
+innings,super_over,269,267,0,"structural zero (filled with 0, rule C2/C3)",267,99.26,filled with 0,Cricsheet omits keys whose value is zero or false
+innings,target_runs,269,136,136,not applicable,136,50.56,kept empty (not imputed),the first innings has no target
+innings,target_overs,269,136,136,not applicable,136,50.56,kept empty (not imputed),the first innings has no target
+deliveries,extras_wides,31407,30267,0,"structural zero (filled with 0, rule C2/C3)",30267,96.37,filled with 0,Cricsheet omits keys whose value is zero or false
+deliveries,extras_noballs,31407,31311,0,"structural zero (filled with 0, rule C2/C3)",31311,99.69,filled with 0,Cricsheet omits keys whose value is zero or false
+deliveries,extras_byes,31407,31297,0,"structural zero (filled with 0, rule C2/C3)",31297,99.65,filled with 0,Cricsheet omits keys whose value is zero or false
+deliveries,extras_legbyes,31407,30949,0,"structural zero (filled with 0, rule C2/C3)",30949,98.54,filled with 0,Cricsheet omits keys whose value is zero or false
+deliveries,runs_non_boundary,31407,31406,0,"structural zero (filled with 0, rule C2/C3)",31406,100.0,filled with 0,Cricsheet omits keys whose value is zero or false
+deliveries,wicket_kind,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,player_out,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,player_out_id,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,player_out_std,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,fielder_1,31407,,30238,not applicable,30238,96.28,kept empty (not imputed),"no wicket, or a dismissal without a fielder"
+deliveries,fielder_1_id,31407,,30238,not applicable,30238,96.28,kept empty (not imputed),"no wicket, or a dismissal without a fielder"
+deliveries,fielder_1_std,31407,,30238,not applicable,30238,96.28,kept empty (not imputed),"no wicket, or a dismissal without a fielder"
+deliveries,fielder_1_substitute,31407,,30238,not applicable,30238,96.28,kept empty (not imputed),"no wicket, or a dismissal without a fielder"
+deliveries,player_out_runs,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,player_out_balls,31407,,29761,not applicable,29761,94.76,kept empty (not imputed),no wicket on the delivery
+deliveries,review_by,31407,31113,31113,not applicable,31113,99.06,kept empty (not imputed),no review on the delivery
+deliveries,review_umpire,31407,31114,31114,not applicable,31113,99.06,kept empty (not imputed),no review; or reviewed but umpire not named
+deliveries,review_umpire,31407,31114,31114,not recorded by source,1,0.0,kept empty (not imputed),no review; or reviewed but umpire not named
+deliveries,review_batter,31407,31113,31113,not applicable,31113,99.06,kept empty (not imputed),no review on the delivery
+deliveries,review_decision,31407,31113,31113,not applicable,31113,99.06,kept empty (not imputed),no review on the delivery
+deliveries,review_umpires_call,31407,31359,31113,not applicable,31113,99.06,kept empty (not imputed),no review on the delivery
+deliveries,review_type,31407,31182,31182,not applicable,31113,99.06,kept empty (not imputed),no review; or reviewed but review type not given
+deliveries,review_type,31407,31182,31182,not recorded by source,69,0.22,kept empty (not imputed),no review; or reviewed but review type not given
+fielders,substitute,1221,1203,0,"structural zero (filled with 0, rule C2/C3)",1203,98.53,filled with 0,Cricsheet omits keys whose value is zero or false
+replacements,team,202,3,3,not applicable,3,1.49,kept empty (not imputed),role replacements carry no team
+replacements,role,202,199,199,not applicable,199,98.51,kept empty (not imputed),match (impact player) replacements carry no role
+replacements,team_std,202,,3,not applicable,3,1.49,kept empty (not imputed),role replacements carry no team
+people,teams_std,295,,20,not applicable,20,6.78,kept empty (not imputed),"match officials, who are in no squad"

@@ -1,6 +1,6 @@
 """One-off data migration to feature pipeline v2 (audit of 2026-12-10).
 
-    python scripts/rebuild_v2.py
+    python scripts/database/rebuild_v2.py
 
 1. Rebuild Seasons 1-4 batting cards from the CSV with scorecard-exact
    logic (no-ball runs, wides not faced, full innings totals, correct
@@ -10,12 +10,12 @@
 3. Re-ingest completed Season-5 matches (official dot balls, not-outs).
 
 Predictions and evaluations are NOT modified (immutable). Back up first:
-data/backups/2026-12-10_*.json holds the pre-migration state.
+data/backups/2026-12-10_v2_migration/ holds the pre-migration state.
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # project root
 
 import pandas as pd
 

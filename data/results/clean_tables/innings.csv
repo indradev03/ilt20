@@ -1,0 +1,270 @@
+match_id,innings_no,team,super_over,target_runs,target_overs,n_overs,n_deliveries,n_powerplays,team_std,runs,wickets,legal_balls,extras,fours,sixes,overs_bowled
+1346916,1,Dubai Capitals,0,,,20,124,1,Dubai Capitals,187,6,120,6,11,11,20.0
+1346916,2,Abu Dhabi Knight Riders,0,188.0,20.0,20,122,1,Abu Dhabi Knight Riders,114,9,120,7,8,2,20.0
+1346917,1,MI Emirates,0,,,20,125,1,MI Emirates,204,5,120,17,14,13,20.0
+1346917,2,Sharjah Warriors,0,205.0,20.0,20,122,1,Sharjah Warriorz,155,9,120,7,19,3,20.0
+1346918,1,Abu Dhabi Knight Riders,0,,,20,126,1,Abu Dhabi Knight Riders,114,9,120,11,7,4,20.0
+1346918,2,Gulf Giants,0,115.0,20.0,15,90,1,Gulf Giants,115,4,86,5,7,5,14.2
+1346919,1,Sharjah Warriors,0,,,20,124,1,Sharjah Warriorz,145,5,120,11,10,4,20.0
+1346919,2,Desert Vipers,0,146.0,20.0,17,103,1,Desert Vipers,148,3,100,7,15,4,16.4
+1346920,1,Dubai Capitals,0,,,20,125,1,Dubai Capitals,182,8,120,10,14,8,20.0
+1346920,2,Gulf Giants,0,183.0,20.0,19,120,1,Gulf Giants,183,4,114,7,16,7,19.0
+1346921,1,Sharjah Warriors,0,,,20,125,1,Sharjah Warriorz,146,7,120,18,15,1,20.0
+1346921,2,MI Emirates,0,147.0,20.0,18,107,1,MI Emirates,147,4,103,5,13,7,17.1
+1346922,1,Abu Dhabi Knight Riders,0,,,20,124,1,Abu Dhabi Knight Riders,133,8,120,12,9,4,20.0
+1346922,2,Desert Vipers,0,134.0,20.0,16,95,1,Desert Vipers,135,3,94,1,14,2,15.4
+1346923,1,Gulf Giants,0,,,20,123,1,Gulf Giants,181,6,120,4,12,8,20.0
+1346923,2,Dubai Capitals,0,182.0,20.0,15,89,1,Dubai Capitals,80,10,87,8,10,0,14.3
+1346924,1,Desert Vipers,0,,,20,122,1,Desert Vipers,219,4,120,6,16,11,20.0
+1346924,2,Abu Dhabi Knight Riders,0,220.0,20.0,16,94,1,Abu Dhabi Knight Riders,108,10,91,7,10,7,15.1
+1346925,1,Dubai Capitals,0,,,20,124,1,Dubai Capitals,177,4,120,6,16,4,20.0
+1346925,2,Sharjah Warriors,0,178.0,20.0,15,93,1,Sharjah Warriorz,182,3,88,5,17,8,14.4
+1346926,1,Abu Dhabi Knight Riders,0,,,20,132,1,Abu Dhabi Knight Riders,170,7,120,23,15,6,20.0
+1346926,2,MI Emirates,0,171.0,20.0,20,128,1,MI Emirates,176,5,120,9,13,7,20.0
+1346927,1,Desert Vipers,0,,,20,120,1,Desert Vipers,195,4,120,4,18,10,20.0
+1346927,2,Gulf Giants,0,196.0,20.0,20,123,1,Gulf Giants,196,5,117,9,19,8,19.3
+1346928,1,Dubai Capitals,0,,,20,127,1,Dubai Capitals,222,3,120,16,13,14,20.0
+1346928,2,MI Emirates,0,223.0,20.0,20,129,1,MI Emirates,206,5,120,14,13,14,20.0
+1346929,1,Sharjah Warriors,0,,,20,120,1,Sharjah Warriorz,151,7,120,1,8,7,20.0
+1346929,2,Gulf Giants,0,152.0,20.0,20,129,1,Gulf Giants,130,10,118,20,8,3,19.4
+1346930,1,MI Emirates,0,,,20,129,1,MI Emirates,169,5,120,16,8,8,20.0
+1346930,2,Desert Vipers,0,170.0,20.0,17,106,1,Desert Vipers,170,3,99,9,14,8,16.3
+1346932,1,Dubai Capitals,0,,,5,32,1,Dubai Capitals,17,4,30,6,1,0,5.0
+1346934,1,Abu Dhabi Knight Riders,0,,,20,126,1,Abu Dhabi Knight Riders,149,4,120,14,10,5,20.0
+1346934,2,Sharjah Warriors,0,150.0,20.0,18,108,1,Sharjah Warriorz,150,6,102,15,11,6,17.0
+1346935,1,Desert Vipers,0,,,20,125,1,Desert Vipers,149,9,120,15,7,4,20.0
+1346935,2,Dubai Capitals,0,150.0,20.0,20,125,1,Dubai Capitals,137,5,120,6,6,8,20.0
+1346936,1,MI Emirates,0,,,20,132,1,MI Emirates,241,3,120,24,22,12,20.0
+1346936,2,Desert Vipers,0,242.0,20.0,13,78,1,Desert Vipers,84,10,73,14,11,0,12.1
+1346937,1,Abu Dhabi Knight Riders,0,,,20,130,1,Abu Dhabi Knight Riders,149,9,120,15,12,5,20.0
+1346937,2,Dubai Capitals,0,150.0,20.0,18,111,1,Dubai Capitals,150,3,106,5,12,6,17.4
+1346938,1,Desert Vipers,0,,,20,127,1,Desert Vipers,148,6,120,14,14,3,20.0
+1346938,2,Sharjah Warriors,0,149.0,20.0,20,124,1,Sharjah Warriorz,126,8,120,10,11,2,20.0
+1346939,1,MI Emirates,0,,,20,124,1,MI Emirates,139,10,119,20,10,7,19.5
+1346939,2,Gulf Giants,0,140.0,20.0,20,124,1,Gulf Giants,143,5,120,5,14,2,20.0
+1346940,1,Desert Vipers,0,,,20,122,1,Desert Vipers,182,7,120,6,8,12,20.0
+1346940,2,Dubai Capitals,0,183.0,20.0,20,128,1,Dubai Capitals,160,7,120,13,12,5,20.0
+1346941,1,MI Emirates,0,,,20,126,1,MI Emirates,180,4,120,11,10,11,20.0
+1346941,2,Abu Dhabi Knight Riders,0,181.0,20.0,20,127,1,Abu Dhabi Knight Riders,162,10,116,13,14,5,19.2
+1346942,1,Gulf Giants,0,,,20,130,1,Gulf Giants,180,6,120,20,10,7,20.0
+1346942,2,Desert Vipers,0,181.0,20.0,20,126,1,Desert Vipers,155,6,120,10,15,5,20.0
+1346943,1,Sharjah Warriors,0,,,20,123,1,Sharjah Warriorz,130,9,120,5,8,5,20.0
+1346943,2,Abu Dhabi Knight Riders,0,131.0,20.0,17,104,1,Abu Dhabi Knight Riders,133,5,100,6,13,4,16.4
+1346944,1,MI Emirates,0,,,20,128,1,MI Emirates,164,7,120,10,12,5,20.0
+1346944,2,Dubai Capitals,0,165.0,20.0,19,114,1,Dubai Capitals,166,3,109,9,12,10,18.1
+1346945,1,Sharjah Warriors,0,,,19,112,1,Sharjah Warriorz,107,10,111,4,12,2,18.3
+1346945,2,Gulf Giants,0,108.0,20.0,17,105,1,Gulf Giants,108,3,99,11,9,3,16.3
+1346946,1,Desert Vipers,0,,,20,125,1,Desert Vipers,178,7,120,10,12,10,20.0
+1346946,2,Gulf Giants,0,179.0,20.0,20,123,1,Gulf Giants,159,10,118,13,13,6,19.4
+1346947,1,Dubai Capitals,0,,,20,125,1,Dubai Capitals,151,5,120,14,12,4,20.0
+1346947,2,MI Emirates,0,152.0,20.0,17,106,1,MI Emirates,152,2,100,6,8,9,16.4
+1346948,1,MI Emirates,0,,,20,128,1,MI Emirates,167,5,120,16,9,10,20.0
+1346948,2,Gulf Giants,0,168.0,20.0,19,115,1,Gulf Giants,168,6,109,11,13,5,18.1
+1346949,1,Desert Vipers,0,,,20,126,1,Desert Vipers,146,8,120,6,13,2,20.0
+1346949,2,Gulf Giants,0,147.0,20.0,19,116,1,Gulf Giants,149,3,112,7,16,3,18.4
+1406889,1,Gulf Giants,0,,,20,126,1,Gulf Giants,198,7,120,13,14,10,20.0
+1406889,2,Sharjah Warriors,0,199.0,20.0,20,125,1,Sharjah Warriorz,167,7,120,9,18,6,20.0
+1406890,1,MI Emirates,0,,,20,125,1,MI Emirates,159,9,120,7,7,10,20.0
+1406890,2,Dubai Capitals,0,160.0,20.0,17,100,1,Dubai Capitals,160,3,96,4,12,8,16.0
+1406891,1,Desert Vipers,0,,,20,122,1,Desert Vipers,164,8,120,7,14,4,20.0
+1406891,2,Abu Dhabi Knight Riders,0,165.0,20.0,18,113,1,Abu Dhabi Knight Riders,166,4,106,8,14,8,17.4
+1406892,1,MI Emirates,0,,,20,131,1,MI Emirates,179,5,120,13,10,13,20.0
+1406892,2,Gulf Giants,0,180.0,20.0,20,124,1,Gulf Giants,161,9,120,8,12,7,20.0
+1406893,1,Dubai Capitals,0,,,20,121,1,Dubai Capitals,170,7,120,1,11,9,20.0
+1406893,2,Sharjah Warriors,0,171.0,20.0,19,119,1,Sharjah Warriorz,171,5,113,10,12,9,18.5
+1406894,1,Abu Dhabi Knight Riders,0,,,15,94,1,Abu Dhabi Knight Riders,95,10,85,15,8,4,14.1
+1406894,2,MI Emirates,0,96.0,20.0,9,53,1,MI Emirates,96,1,49,9,5,8,8.1
+1406895,1,Gulf Giants,0,,,20,127,1,Gulf Giants,160,6,120,11,13,6,20.0
+1406895,2,Desert Vipers,0,161.0,20.0,19,116,1,Desert Vipers,162,4,112,8,17,5,18.4
+1406896,1,Abu Dhabi Knight Riders,0,,,20,125,1,Abu Dhabi Knight Riders,183,4,120,13,17,4,20.0
+1406896,2,Dubai Capitals,0,184.0,20.0,17,103,1,Dubai Capitals,185,5,97,7,19,7,16.1
+1406897,1,MI Emirates,0,,,20,131,1,MI Emirates,180,7,120,22,12,8,20.0
+1406897,2,Sharjah Warriors,0,181.0,20.0,13,77,1,Sharjah Warriorz,74,10,73,9,7,0,12.1
+1406898,1,Desert Vipers,0,,,20,127,1,Desert Vipers,154,8,120,13,15,3,20.0
+1406898,2,Abu Dhabi Knight Riders,0,155.0,20.0,18,107,1,Abu Dhabi Knight Riders,160,4,104,10,14,8,17.2
+1406899,1,Dubai Capitals,0,,,20,123,1,Dubai Capitals,132,7,120,5,9,2,20.0
+1406899,2,Gulf Giants,0,133.0,20.0,19,116,1,Gulf Giants,133,7,112,4,12,5,18.4
+1406900,1,Abu Dhabi Knight Riders,0,,,20,123,1,Abu Dhabi Knight Riders,188,5,120,4,15,10,20.0
+1406900,2,MI Emirates,0,189.0,20.0,19,117,1,MI Emirates,189,2,114,3,15,9,19.0
+1406901,1,Sharjah Warriors,0,,,20,129,1,Sharjah Warriorz,174,7,120,19,8,10,20.0
+1406901,2,Desert Vipers,0,175.0,20.0,20,124,1,Desert Vipers,167,7,120,11,15,6,20.0
+1406902,1,Dubai Capitals,0,,,19,112,1,Dubai Capitals,104,10,110,4,6,4,18.2
+1406902,2,Sharjah Warriors,0,105.0,20.0,14,81,1,Sharjah Warriorz,105,1,79,2,13,2,13.1
+1406903,1,MI Emirates,0,,,20,124,1,MI Emirates,149,9,120,9,13,5,20.0
+1406903,2,Desert Vipers,0,150.0,20.0,20,124,1,Desert Vipers,150,8,120,7,17,2,20.0
+1406904,1,Gulf Giants,0,,,20,130,1,Gulf Giants,161,6,120,12,11,7,20.0
+1406904,2,Abu Dhabi Knight Riders,0,162.0,20.0,19,119,1,Abu Dhabi Knight Riders,164,4,110,27,12,6,18.2
+1406905,1,Desert Vipers,0,,,20,125,1,Desert Vipers,169,6,120,7,10,10,20.0
+1406905,2,Dubai Capitals,0,170.0,20.0,20,123,1,Dubai Capitals,170,6,120,8,14,4,20.0
+1406906,1,Sharjah Warriors,0,,,20,121,1,Sharjah Warriorz,129,10,120,3,10,5,20.0
+1406906,2,MI Emirates,0,130.0,20.0,12,70,1,MI Emirates,133,2,67,3,13,8,11.1
+1406907,1,Gulf Giants,0,,,20,130,1,Gulf Giants,160,7,120,11,18,3,20.0
+1406907,2,Desert Vipers,0,161.0,20.0,17,103,1,Desert Vipers,161,4,101,4,17,8,16.5
+1406908,1,Abu Dhabi Knight Riders,0,,,20,127,1,Abu Dhabi Knight Riders,183,10,120,8,21,6,20.0
+1406908,2,Dubai Capitals,0,184.0,20.0,20,127,1,Dubai Capitals,154,8,120,9,12,7,20.0
+1406909,1,MI Emirates,0,,,20,125,1,MI Emirates,188,5,120,19,18,7,20.0
+1406909,2,Desert Vipers,0,189.0,20.0,20,125,1,Desert Vipers,158,8,120,5,15,3,20.0
+1406910,1,Gulf Giants,0,,,20,126,1,Gulf Giants,187,6,120,10,14,8,20.0
+1406910,2,Sharjah Warriors,0,188.0,20.0,18,106,1,Sharjah Warriorz,108,10,105,1,6,5,17.3
+1406911,1,Sharjah Warriors,0,,,17,102,1,Sharjah Warriorz,75,10,102,1,5,1,17.0
+1406911,2,Abu Dhabi Knight Riders,0,76.0,20.0,11,65,1,Abu Dhabi Knight Riders,79,3,61,15,11,0,10.1
+1406912,1,Gulf Giants,0,,,20,123,1,Gulf Giants,126,9,120,4,12,3,20.0
+1406912,2,Dubai Capitals,0,127.0,20.0,19,115,1,Dubai Capitals,107,10,111,5,4,4,18.3
+1406913,1,Abu Dhabi Knight Riders,0,,,18,106,1,Abu Dhabi Knight Riders,94,10,103,5,10,1,17.1
+1406913,2,Sharjah Warriors,0,95.0,20.0,14,84,1,Sharjah Warriorz,95,3,83,3,5,5,13.5
+1406914,1,Gulf Giants,0,,,20,121,1,Gulf Giants,158,7,120,7,15,4,20.0
+1406914,2,MI Emirates,0,159.0,20.0,20,124,1,MI Emirates,153,7,120,10,14,3,20.0
+1406915,1,Desert Vipers,0,,,20,121,1,Desert Vipers,171,7,120,2,12,9,20.0
+1406915,2,Dubai Capitals,0,172.0,20.0,20,125,1,Dubai Capitals,172,5,120,14,15,4,20.0
+1406916,1,Gulf Giants,0,,,20,121,1,Gulf Giants,166,3,120,3,13,5,20.0
+1406916,2,Abu Dhabi Knight Riders,0,167.0,20.0,20,123,1,Abu Dhabi Knight Riders,163,9,120,9,16,4,20.0
+1406917,1,Dubai Capitals,0,,,20,125,1,Dubai Capitals,147,9,120,7,19,0,20.0
+1406917,2,MI Emirates,0,148.0,20.0,20,127,1,MI Emirates,128,8,120,16,5,3,20.0
+1406918,1,Sharjah Warriors,0,,,18,113,1,Sharjah Warriorz,121,9,108,8,7,2,18.0
+1406918,2,Desert Vipers,0,122.0,18.0,13,79,1,Desert Vipers,123,4,77,7,8,8,12.5
+1406919,1,MI Emirates,0,,,20,122,1,MI Emirates,163,7,120,7,15,5,20.0
+1406919,2,Gulf Giants,0,164.0,20.0,19,114,1,Gulf Giants,118,10,110,4,6,6,18.2
+1406920,1,Dubai Capitals,0,,,20,122,1,Dubai Capitals,188,5,120,7,22,3,20.0
+1406920,2,Abu Dhabi Knight Riders,0,189.0,20.0,17,106,1,Abu Dhabi Knight Riders,103,10,101,5,11,1,16.5
+1406921,1,Gulf Giants,0,,,20,123,1,Gulf Giants,138,6,120,7,10,5,20.0
+1406921,2,Dubai Capitals,0,139.0,20.0,16,101,1,Dubai Capitals,139,1,95,18,11,4,15.5
+1406922,1,MI Emirates,0,,,20,124,1,MI Emirates,208,3,120,8,15,13,20.0
+1406922,2,Dubai Capitals,0,209.0,20.0,20,124,1,Dubai Capitals,163,7,120,12,6,8,20.0
+1462173,1,Dubai Capitals,0,,,20,122,1,Dubai Capitals,133,8,120,5,9,5,20.0
+1462173,2,MI Emirates,0,134.0,20.0,20,122,1,MI Emirates,132,7,120,6,8,6,20.0
+1462174,1,Abu Dhabi Knight Riders,0,,,20,122,1,Abu Dhabi Knight Riders,166,5,120,5,13,8,20.0
+1462174,2,Desert Vipers,0,167.0,20.0,19,118,1,Desert Vipers,168,3,112,6,14,5,18.4
+1462175,1,Gulf Giants,0,,,20,122,1,Gulf Giants,174,7,120,4,18,7,20.0
+1462175,2,Sharjah Warriorz,0,175.0,20.0,20,126,1,Sharjah Warriorz,175,7,120,6,11,10,20.0
+1462176,1,MI Emirates,0,,,20,123,1,MI Emirates,187,7,120,4,17,10,20.0
+1462176,2,Dubai Capitals,0,188.0,20.0,20,127,1,Dubai Capitals,161,6,120,7,14,3,20.0
+1462177,1,Gulf Giants,0,,,20,124,1,Gulf Giants,119,9,120,10,7,3,20.0
+1462177,2,Desert Vipers,0,120.0,20.0,18,109,1,Desert Vipers,121,4,106,4,11,4,17.4
+1462178,1,Abu Dhabi Knight Riders,0,,,20,126,1,Abu Dhabi Knight Riders,159,5,120,9,13,6,20.0
+1462178,2,Sharjah Warriorz,0,160.0,20.0,20,125,1,Sharjah Warriorz,129,10,117,17,14,4,19.3
+1462179,1,MI Emirates,0,,,20,125,1,MI Emirates,159,6,120,7,10,8,20.0
+1462179,2,Desert Vipers,0,160.0,20.0,20,117,1,Desert Vipers,161,5,115,2,16,6,19.1
+1462180,1,Dubai Capitals,0,,,20,126,1,Dubai Capitals,201,5,120,10,11,12,20.0
+1462180,2,Sharjah Warriorz,0,202.0,20.0,19,115,1,Sharjah Warriorz,202,5,109,8,20,12,18.1
+1462181,1,Desert Vipers,0,,,20,124,1,Desert Vipers,193,5,120,12,9,10,20.0
+1462181,2,Abu Dhabi Knight Riders,0,194.0,20.0,18,106,1,Abu Dhabi Knight Riders,140,10,106,1,12,6,17.4
+1462182,1,Dubai Capitals,0,,,20,126,1,Dubai Capitals,165,7,120,7,13,8,20.0
+1462182,2,Gulf Giants,0,166.0,20.0,19,110,1,Gulf Giants,168,4,109,1,13,8,18.1
+1462183,1,Sharjah Warriorz,0,,,20,125,1,Sharjah Warriorz,176,9,120,11,13,10,20.0
+1462183,2,MI Emirates,0,177.0,20.0,18,109,1,MI Emirates,177,1,106,7,17,8,17.4
+1462184,1,Abu Dhabi Knight Riders,0,,,20,123,1,Abu Dhabi Knight Riders,176,9,120,5,13,7,20.0
+1462184,2,Gulf Giants,0,177.0,20.0,20,123,1,Gulf Giants,139,8,120,7,16,1,20.0
+1462185,1,Desert Vipers,0,,,20,121,1,Desert Vipers,139,10,119,4,8,9,19.5
+1462185,2,Dubai Capitals,0,140.0,20.0,18,109,1,Dubai Capitals,140,4,106,3,7,6,17.4
+1462186,1,MI Emirates,0,,,20,131,1,MI Emirates,186,6,120,16,16,8,20.0
+1462186,2,Abu Dhabi Knight Riders,0,187.0,20.0,20,130,1,Abu Dhabi Knight Riders,158,9,120,25,8,8,20.0
+1462187,1,Sharjah Warriorz,0,,,20,118,1,Sharjah Warriorz,91,10,115,3,7,0,19.1
+1462187,2,Desert Vipers,0,92.0,20.0,10,60,1,Desert Vipers,95,0,60,1,9,5,10.0
+1462188,1,Gulf Giants,0,,,20,123,1,Gulf Giants,153,5,120,7,11,2,20.0
+1462188,2,Dubai Capitals,0,154.0,20.0,19,114,1,Dubai Capitals,154,5,112,3,13,7,18.4
+1462189,1,Abu Dhabi Knight Riders,0,,,20,121,1,Abu Dhabi Knight Riders,182,7,120,8,18,8,20.0
+1462189,2,MI Emirates,0,183.0,20.0,20,126,1,MI Emirates,140,6,120,9,8,7,20.0
+1462190,1,Sharjah Warriorz,0,,,20,125,1,Sharjah Warriorz,151,8,120,8,12,7,20.0
+1462190,2,Desert Vipers,0,152.0,20.0,15,92,1,Desert Vipers,152,2,89,13,12,8,14.5
+1462191,1,MI Emirates,0,,,20,122,1,MI Emirates,151,6,120,4,13,7,20.0
+1462191,2,Gulf Giants,0,152.0,20.0,20,125,1,Gulf Giants,152,8,120,12,11,4,20.0
+1462192,1,Abu Dhabi Knight Riders,0,,,20,123,1,Abu Dhabi Knight Riders,203,4,120,7,22,8,20.0
+1462192,2,Dubai Capitals,0,204.0,20.0,20,130,1,Dubai Capitals,207,2,119,15,19,7,19.5
+1462193,1,Sharjah Warriorz,0,,,20,128,1,Sharjah Warriorz,171,6,120,12,17,4,20.0
+1462193,2,Gulf Giants,0,172.0,20.0,20,123,1,Gulf Giants,172,4,117,7,15,4,19.3
+1462194,1,MI Emirates,0,,,20,126,1,MI Emirates,228,2,120,8,20,12,20.0
+1462194,2,Desert Vipers,0,229.0,20.0,13,78,1,Desert Vipers,74,10,75,4,6,2,12.3
+1462195,1,Dubai Capitals,0,,,20,122,1,Dubai Capitals,131,9,120,3,10,4,20.0
+1462195,2,Sharjah Warriorz,0,132.0,20.0,12,73,1,Sharjah Warriorz,135,1,71,7,11,10,11.5
+1462196,1,Gulf Giants,0,,,20,123,1,Gulf Giants,129,8,120,3,15,2,20.0
+1462196,2,Desert Vipers,0,130.0,20.0,19,115,1,Desert Vipers,130,5,114,1,15,2,19.0
+1462197,1,Abu Dhabi Knight Riders,0,,,20,121,1,Abu Dhabi Knight Riders,161,8,120,4,15,6,20.0
+1462197,2,Sharjah Warriorz,0,162.0,20.0,20,122,1,Sharjah Warriorz,162,6,114,14,11,9,19.0
+1462198,1,Gulf Giants,0,,,20,124,1,Gulf Giants,173,6,120,7,20,2,20.0
+1462198,2,MI Emirates,0,174.0,20.0,20,118,1,MI Emirates,174,5,115,6,17,7,19.1
+1462199,1,Abu Dhabi Knight Riders,0,,,20,126,1,Abu Dhabi Knight Riders,123,7,120,8,10,5,20.0
+1462199,2,Gulf Giants,0,124.0,20.0,18,112,1,Gulf Giants,124,3,107,12,11,3,17.5
+1462200,1,MI Emirates,0,,,20,124,1,MI Emirates,173,5,120,15,13,7,20.0
+1462200,2,Sharjah Warriorz,0,174.0,20.0,18,108,1,Sharjah Warriorz,176,2,104,5,14,9,17.2
+1462201,1,Dubai Capitals,0,,,20,126,1,Dubai Capitals,217,4,120,6,22,8,20.0
+1462201,2,Abu Dhabi Knight Riders,0,218.0,20.0,20,123,1,Abu Dhabi Knight Riders,191,5,120,3,14,11,20.0
+1462202,1,Desert Vipers,0,,,20,122,1,Desert Vipers,137,10,118,7,8,6,19.4
+1462202,2,Dubai Capitals,0,138.0,20.0,18,106,1,Dubai Capitals,138,1,103,4,8,8,17.1
+1462203,1,Desert Vipers,0,,,20,122,1,Desert Vipers,189,7,120,4,14,9,20.0
+1462203,2,Dubai Capitals,0,190.0,20.0,20,122,1,Dubai Capitals,193,5,120,4,25,4,20.0
+1462204,1,MI Emirates,0,,,20,120,1,MI Emirates,146,8,120,5,16,2,20.0
+1462204,2,Sharjah Warriorz,0,147.0,20.0,19,115,1,Sharjah Warriorz,149,4,113,5,18,4,18.5
+1462205,1,Sharjah Warriorz,0,,,20,125,1,Sharjah Warriorz,162,7,120,7,12,7,20.0
+1462205,2,Desert Vipers,0,163.0,20.0,17,103,1,Desert Vipers,165,3,100,7,18,4,16.4
+1462206,1,Desert Vipers,0,,,20,122,1,Desert Vipers,189,5,120,4,22,4,20.0
+1462206,2,Dubai Capitals,0,190.0,20.0,20,126,1,Dubai Capitals,191,6,116,15,15,7,19.2
+1501318,1,Dubai Capitals,0,,,20,126,1,Dubai Capitals,150,8,120,14,13,5,20.0
+1501318,2,Desert Vipers,0,151.0,20.0,19,116,1,Desert Vipers,151,6,114,3,12,5,19.0
+1501319,1,Abu Dhabi Knight Riders,0,,,20,133,1,Abu Dhabi Knight Riders,233,4,120,14,13,16,20.0
+1501319,2,Sharjah Warriorz,0,234.0,20.0,20,126,1,Sharjah Warriorz,194,9,120,15,13,13,20.0
+1501320,1,MI Emirates,0,,,20,127,1,MI Emirates,163,6,120,10,8,8,20.0
+1501320,2,Gulf Giants,0,164.0,20.0,15,93,1,Gulf Giants,164,4,88,10,8,11,14.4
+1501321,1,Abu Dhabi Knight Riders,0,,,20,126,1,Abu Dhabi Knight Riders,171,6,120,13,10,9,20.0
+1501321,2,Desert Vipers,0,172.0,20.0,20,119,1,Desert Vipers,175,8,117,3,14,6,19.3
+1501322,1,Dubai Capitals,0,,,20,123,1,Dubai Capitals,160,6,120,4,11,8,20.0
+1501322,2,Gulf Giants,0,161.0,20.0,19,114,1,Gulf Giants,161,6,113,2,13,9,18.5
+1501323,1,MI Emirates,0,,,20,123,1,MI Emirates,185,8,120,3,11,11,20.0
+1501323,2,Sharjah Warriorz,0,186.0,20.0,20,127,1,Sharjah Warriorz,181,7,120,17,13,7,20.0
+1501324,1,Dubai Capitals,0,,,20,124,1,Dubai Capitals,186,4,120,8,14,6,20.0
+1501324,2,Abu Dhabi Knight Riders,0,187.0,20.0,16,96,1,Abu Dhabi Knight Riders,103,10,93,8,7,5,15.3
+1501325,1,Gulf Giants,0,,,20,125,1,Gulf Giants,179,5,120,9,10,9,20.0
+1501325,2,Desert Vipers,0,180.0,20.0,20,126,1,Desert Vipers,179,9,120,12,13,8,20.0
+1501325,3,Desert Vipers,1,,,1,6,0,Desert Vipers,13,1,6,1,0,1,1.0
+1501325,4,Gulf Giants,1,,,1,8,0,Gulf Giants,9,0,6,3,0,0,1.0
+1501326,1,Desert Vipers,0,,,20,126,1,Desert Vipers,159,4,120,11,13,2,20.0
+1501326,2,MI Emirates,0,160.0,20.0,20,126,1,MI Emirates,158,9,120,7,15,6,20.0
+1501327,1,Sharjah Warriorz,0,,,20,121,1,Sharjah Warriorz,157,6,120,4,12,4,20.0
+1501327,2,Gulf Giants,0,158.0,20.0,20,124,1,Gulf Giants,158,4,118,13,5,9,19.4
+1501328,1,Abu Dhabi Knight Riders,0,,,20,122,1,Abu Dhabi Knight Riders,122,10,117,7,9,4,19.3
+1501328,2,MI Emirates,0,123.0,20.0,14,87,1,MI Emirates,123,3,83,5,10,6,13.5
+1501329,1,Gulf Giants,0,,,20,125,1,Gulf Giants,157,7,120,7,8,9,20.0
+1501329,2,Desert Vipers,0,158.0,20.0,17,106,1,Desert Vipers,158,2,101,6,15,3,16.5
+1501330,1,Dubai Capitals,0,,,20,130,1,Dubai Capitals,196,5,120,16,15,9,20.0
+1501330,2,Abu Dhabi Knight Riders,0,197.0,20.0,20,128,1,Abu Dhabi Knight Riders,187,8,120,8,12,11,20.0
+1501331,1,Sharjah Warriorz,0,,,20,128,1,Sharjah Warriorz,174,3,120,14,12,6,20.0
+1501331,2,MI Emirates,0,175.0,20.0,20,126,1,MI Emirates,168,5,120,7,13,8,20.0
+1501332,1,Dubai Capitals,0,,,20,122,1,Dubai Capitals,166,4,120,6,17,4,20.0
+1501332,2,Desert Vipers,0,167.0,20.0,20,119,1,Desert Vipers,171,5,118,1,11,8,19.4
+1501333,1,Sharjah Warriorz,0,,,20,123,1,Sharjah Warriorz,174,6,120,4,15,6,20.0
+1501333,2,Gulf Giants,0,175.0,20.0,20,128,1,Gulf Giants,163,9,120,8,8,7,20.0
+1501334,1,Abu Dhabi Knight Riders,0,,,20,127,1,Abu Dhabi Knight Riders,181,5,120,11,11,10,20.0
+1501334,2,Desert Vipers,0,182.0,20.0,20,126,1,Desert Vipers,180,6,120,14,15,5,20.0
+1501335,1,MI Emirates,0,,,20,122,1,MI Emirates,137,8,120,3,12,4,20.0
+1501335,2,Dubai Capitals,0,138.0,20.0,20,123,1,Dubai Capitals,130,10,120,8,5,5,20.0
+1501336,1,Gulf Giants,0,,,20,124,1,Gulf Giants,165,7,120,6,10,7,20.0
+1501336,2,Abu Dhabi Knight Riders,0,166.0,20.0,20,121,1,Abu Dhabi Knight Riders,167,6,116,12,9,8,19.2
+1501337,1,Dubai Capitals,0,,,20,125,1,Dubai Capitals,180,6,120,9,13,6,20.0
+1501337,2,Sharjah Warriorz,0,181.0,20.0,17,105,1,Sharjah Warriorz,117,10,102,4,10,1,17.0
+1501338,1,MI Emirates,0,,,20,123,1,MI Emirates,187,4,120,5,14,8,20.0
+1501338,2,Abu Dhabi Knight Riders,0,188.0,20.0,20,130,1,Abu Dhabi Knight Riders,152,7,120,11,11,3,20.0
+1501339,1,Sharjah Warriorz,0,,,18,115,1,Sharjah Warriorz,90,10,107,13,6,0,17.5
+1501339,2,Desert Vipers,0,91.0,20.0,14,85,1,Desert Vipers,91,6,83,2,9,2,13.5
+1501340,1,Gulf Giants,0,,,20,121,1,Gulf Giants,156,10,119,5,11,8,19.5
+1501340,2,Dubai Capitals,0,157.0,20.0,20,126,1,Dubai Capitals,162,4,116,11,12,5,19.2
+1501341,1,Desert Vipers,0,,,20,123,1,Desert Vipers,124,7,120,8,7,2,20.0
+1501341,2,MI Emirates,0,125.0,20.0,18,112,1,MI Emirates,128,6,105,8,7,8,17.3
+1501342,1,Abu Dhabi Knight Riders,0,,,20,125,1,Abu Dhabi Knight Riders,134,9,120,6,10,5,20.0
+1501342,2,Sharjah Warriorz,0,135.0,20.0,20,125,1,Sharjah Warriorz,135,6,120,12,11,2,20.0
+1501343,1,Gulf Giants,0,,,20,126,1,Gulf Giants,141,6,120,9,11,5,20.0
+1501343,2,MI Emirates,0,142.0,20.0,17,102,1,MI Emirates,142,2,99,14,9,6,16.3
+1501344,1,Sharjah Warriorz,0,,,20,122,1,Sharjah Warriorz,134,8,120,6,10,5,20.0
+1501344,2,Dubai Capitals,0,135.0,20.0,20,119,1,Dubai Capitals,138,4,115,4,13,3,19.1
+1501345,1,Sharjah Warriorz,0,,,20,125,1,Sharjah Warriorz,140,7,120,13,11,5,20.0
+1501345,2,Desert Vipers,0,141.0,20.0,20,122,1,Desert Vipers,144,5,117,8,12,6,19.3
+1501346,1,Dubai Capitals,0,,,20,125,1,Dubai Capitals,122,8,120,11,9,1,20.0
+1501346,2,MI Emirates,0,123.0,20.0,17,104,1,MI Emirates,126,2,100,6,9,8,16.4
+1501347,1,Abu Dhabi Knight Riders,0,,,20,124,1,Abu Dhabi Knight Riders,179,1,120,6,9,8,20.0
+1501347,2,Gulf Giants,0,180.0,20.0,20,126,1,Gulf Giants,147,9,120,8,10,5,20.0
+1501348,1,Desert Vipers,0,,,20,124,1,Desert Vipers,233,1,120,6,14,15,20.0
+1501348,2,MI Emirates,0,234.0,20.0,20,123,1,MI Emirates,188,7,120,5,19,7,20.0
+1501349,1,Abu Dhabi Knight Riders,0,,,20,123,1,Abu Dhabi Knight Riders,158,7,120,9,11,6,20.0
+1501349,2,Dubai Capitals,0,159.0,20.0,17,101,1,Dubai Capitals,108,10,98,4,6,4,16.2
+1501350,1,Abu Dhabi Knight Riders,0,,,20,123,1,Abu Dhabi Knight Riders,120,8,120,10,7,4,20.0
+1501350,2,MI Emirates,0,121.0,20.0,17,100,1,MI Emirates,122,3,97,5,14,2,16.1
+1501351,1,Desert Vipers,0,,,20,127,1,Desert Vipers,182,4,120,13,15,5,20.0
+1501351,2,MI Emirates,0,183.0,20.0,19,113,1,MI Emirates,136,10,111,6,11,3,18.3

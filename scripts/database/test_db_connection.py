@@ -1,7 +1,7 @@
 """Check the MongoDB connection the app uses (local or Atlas).
 
-    python scripts/test_db_connection.py            # ping + collections + write test
-    python scripts/test_db_connection.py --no-write # read-only
+    python scripts/database/test_db_connection.py            # ping + collections + write test
+    python scripts/database/test_db_connection.py --no-write # read-only
 
 Reads MONGO_URI / MONGO_DB exactly as the app does (environment, then
 .env via ilt20.config) and connects through ilt20.db.get_db(), the same
@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # project root
 
 from ilt20 import config  # noqa: E402  (loads .env)
 

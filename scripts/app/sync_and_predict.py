@@ -1,12 +1,12 @@
 """One-shot Season-5 sync + prediction generation (no server needed).
 
-    python scripts/sync_and_predict.py
+    python scripts/app/sync_and_predict.py
 """
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))   # project root
 
 from ilt20 import evaluate, ingest, predict
 

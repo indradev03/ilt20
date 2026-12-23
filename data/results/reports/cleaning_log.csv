@@ -1,0 +1,63 @@
+rule,table,column,rows_affected,action,reason
+C1,matches,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,officials,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,squads,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,registry,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,innings,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,powerplays,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,deliveries,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,wickets,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,fielders,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C1,replacements,all text columns,0,normalised in place,"Unicode NFC, trimmed, single spaces (0 = source already clean)"
+C2,innings,super_over,2,"true->1, absent->0",Cricsheet writes super_over only on super-over innings
+C2,deliveries,runs_non_boundary,1,"true->1, absent->0","set only when 4 or 6 runs were run, not a boundary"
+C2,deliveries,review_umpires_call,294,"true->1, absent->0 on reviewed deliveries; empty when no review",key present only on umpire's-call reviews
+C2,fielders,substitute,18,"true->1, absent->0",key present only for substitute fielders
+C3,deliveries,extras_wides,30267,absent -> 0,"Cricsheet omits extras keys whose value is zero (structural zero, not unknown)"
+C3,deliveries,extras_noballs,31311,absent -> 0,"Cricsheet omits extras keys whose value is zero (structural zero, not unknown)"
+C3,deliveries,extras_byes,31297,absent -> 0,"Cricsheet omits extras keys whose value is zero (structural zero, not unknown)"
+C3,deliveries,extras_legbyes,30949,absent -> 0,"Cricsheet omits extras keys whose value is zero (structural zero, not unknown)"
+C4,matches,"start_date, end_date",134,new columns,"from the JSON dates list, parsed strictly as YYYY-MM-DD"
+C5,matches,season_no,134,new column,2022/23 = 1 ... 2025/26 = 4
+C6,matches,team_1_std,9,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,matches,team_2_std,11,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,matches,toss_winner_std,9,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,matches,outcome_winner_std,7,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,matches,outcome_eliminator_std,0,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,innings,team_std,19,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,squads,team_std,230,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C6,replacements,team_std,10,new column (source column kept),franchise renamed Sharjah Warriors -> Sharjah Warriorz (one franchise)
+C7,matches,venue_std,44,new column (source column kept),"ground's current name (official ILT20 feeds, existing CSVs)"
+C8,deliveries,batter_id,31407,new column,Cricsheet registry id from the match's info.registry.people
+C8,deliveries,batter_std,13,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,deliveries,non_striker_id,31407,new column,Cricsheet registry id from the match's info.registry.people
+C8,deliveries,non_striker_std,6,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,deliveries,bowler_id,31407,new column,Cricsheet registry id from the match's info.registry.people
+C8,deliveries,bowler_std,24,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,wickets,player_out_id,1646,new column,Cricsheet registry id from the match's info.registry.people
+C8,wickets,player_out_std,1,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,fielders,name_id,1221,new column,Cricsheet registry id from the match's info.registry.people
+C8,fielders,name_std,0,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,squads,player_id,3147,new column,Cricsheet registry id from the match's info.registry.people
+C8,squads,player_std,1,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,officials,name_id,667,new column,Cricsheet registry id from the match's info.registry.people
+C8,officials,name_std,0,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,replacements,player_in_id,202,new column,Cricsheet registry id from the match's info.registry.people
+C8,replacements,player_in_std,1,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,replacements,player_out_id,202,new column,Cricsheet registry id from the match's info.registry.people
+C8,replacements,player_out_std,0,new column (source column kept),one display name per id (rows where it differs from the source name)
+C8,matches,player_of_match_id,133,new column,Cricsheet registry id from the match's info.registry.people
+C8,matches,player_of_match_std,0,new column (source column kept),one display name per id (rows where it differs from the source name)
+C9,deliveries,derived columns,31407,new columns,"match context, teams, is_legal_delivery (no wide/no-ball), phase, boundary flags (4/6 off the bat, not run), first wicket and fielder, is_dismissal (not retired hurt), running batter runs/balls (wides not counted as balls faced)"
+C10,matches,"officials, result_type, margin_type, is_playoff",134,new columns,officials pivoted from officials.csv; result and margin from outcome
+C11,innings,"runs, wickets, legal_balls, extras, fours, sixes, overs_bowled",269,new columns,summed from deliveries (wickets exclude retired hurt)
+-,matches,(rows),0,rows removed: 0,"134 parsed rows, 134 clean rows"
+-,officials,(rows),0,rows removed: 0,"667 parsed rows, 667 clean rows"
+-,squads,(rows),0,rows removed: 0,"3147 parsed rows, 3147 clean rows"
+-,registry,(rows),0,rows removed: 0,"3828 parsed rows, 3828 clean rows"
+-,innings,(rows),0,rows removed: 0,"269 parsed rows, 269 clean rows"
+-,powerplays,(rows),0,rows removed: 0,"267 parsed rows, 267 clean rows"
+-,deliveries,(rows),0,rows removed: 0,"31407 parsed rows, 31407 clean rows"
+-,wickets,(rows),0,rows removed: 0,"1646 parsed rows, 1646 clean rows"
+-,fielders,(rows),0,rows removed: 0,"1221 parsed rows, 1221 clean rows"
+-,replacements,(rows),0,rows removed: 0,"202 parsed rows, 202 clean rows"

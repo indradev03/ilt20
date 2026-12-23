@@ -1,0 +1,1647 @@
+match_id,innings_no,delivery_seq,wicket_seq,player_out,kind,n_fielders,player_out_id,player_out_std
+1346916,1,35,1,JE Root,caught,1,a343262c,JE Root
+1346916,1,51,1,PBB Rajapaksa,caught,1,6c882e9a,PBB Rajapaksa
+1346916,1,73,1,RV Uthappa,bowled,0,1c17e270,RV Uthappa
+1346916,1,102,1,R Powell,caught,1,650d5e49,R Powell
+1346916,1,116,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1346916,1,119,1,YK Pathan,caught,1,3c6ffae8,YK Pathan
+1346916,2,6,1,CA Ingram,caught,1,c995d726,CA Ingram
+1346916,2,27,1,BA King,caught,1,7fca84b7,BA King
+1346916,2,62,1,Zawar Farid,caught,1,d07dbc28,Zawar Farid
+1346916,2,73,1,PR Stirling,caught,1,cf494ffe,PR Stirling
+1346916,2,77,1,SP Narine,caught,1,9d430b40,SP Narine
+1346916,2,91,1,C Esterhuizen,caught,1,ef9acbcc,C Esterhuizen
+1346916,2,94,1,AD Russell,caught,1,bbd41817,AD Russell
+1346916,2,99,1,AJ Hosein,caught,1,4d7f517e,AJ Hosein
+1346916,2,102,1,Fahad Nawaz,bowled,0,5d68fe4f,Fahad Nawaz
+1346917,1,16,1,WCF Smeed,caught,1,4e18e961,WCF Smeed
+1346917,1,50,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1346917,1,91,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346917,1,104,1,N Pooran,caught,1,3241e3fd,N Pooran
+1346917,1,105,1,Najibullah Zadran,caught,1,1212cbec,Najibullah Zadran
+1346917,2,9,1,E Lewis,bowled,0,0ebfb1ad,E Lewis
+1346917,2,10,1,DJ Malan,lbw,0,ad9c32a2,DJ Malan
+1346917,2,48,1,MM Ali,caught,1,bb351c23,MM Ali
+1346917,2,58,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1346917,2,70,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1346917,2,81,1,JL Denly,caught,1,bdadf7da,JL Denly
+1346917,2,85,1,Mohammad Nabi,caught,1,62af8546,Mohammad Nabi
+1346917,2,97,1,Junaid Siddique,caught,1,84dc72db,Junaid Siddique
+1346917,2,122,1,CR Woakes,caught,1,4c5d73db,CR Woakes
+1346918,1,19,1,CA Ingram,bowled,0,c995d726,CA Ingram
+1346918,1,31,1,BA King,caught,1,7fca84b7,BA King
+1346918,1,32,1,C Esterhuizen,caught,1,ef9acbcc,C Esterhuizen
+1346918,1,47,1,PR Stirling,caught,1,cf494ffe,PR Stirling
+1346918,1,63,1,AJ Hosein,lbw,0,4d7f517e,AJ Hosein
+1346918,1,72,1,AD Russell,bowled,0,bbd41817,AD Russell
+1346918,1,82,1,SP Narine,caught,1,9d430b40,SP Narine
+1346918,1,108,1,Ali Khan,bowled,0,b0eaaac6,Ali Khan
+1346918,1,123,1,Zawar Farid,caught,1,d07dbc28,Zawar Farid
+1346918,2,17,1,Rehan Ahmed,caught,1,0ecb4de6,Rehan Ahmed
+1346918,2,73,1,JM Vince,bowled,0,a15618fe,JM Vince
+1346918,2,75,1,OJ Pope,bowled,0,e94bc520,OJ Pope
+1346918,2,76,1,MG Erasmus,stumped,1,95a5e066,MG Erasmus
+1346919,1,14,1,E Lewis,caught,1,0ebfb1ad,E Lewis
+1346919,1,21,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346919,1,34,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1346919,1,61,1,MM Ali,caught,1,bb351c23,MM Ali
+1346919,1,67,1,DJ Malan,caught,1,ad9c32a2,DJ Malan
+1346919,2,6,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346919,2,12,1,C Munro,caught,1,af2c687b,C Munro
+1346919,2,100,1,SW Billings,caught,1,c16d4035,SW Billings
+1346920,1,45,1,JE Root,run out,1,a343262c,JE Root
+1346920,1,74,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346920,1,94,1,R Powell,bowled,0,650d5e49,R Powell
+1346920,1,101,1,PBB Rajapaksa,caught,1,6c882e9a,PBB Rajapaksa
+1346920,1,108,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1346920,1,111,1,RS Bopara,caught,1,7ca5e05d,RS Bopara
+1346920,1,122,1,I Udana,caught,1,ac5ae4af,I Udana
+1346920,1,125,1,Hazrat Luqman,bowled,0,fdc1ac0f,Hazrat Luqman
+1346920,2,36,1,Rehan Ahmed,bowled,0,0ecb4de6,Rehan Ahmed
+1346920,2,38,1,OJ Pope,lbw,0,e94bc520,OJ Pope
+1346920,2,99,1,MG Erasmus,run out,1,95a5e066,MG Erasmus
+1346920,2,109,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346921,1,18,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346921,1,64,1,DJ Malan,caught,1,ad9c32a2,DJ Malan
+1346921,1,70,1,MM Ali,caught,1,bb351c23,MM Ali
+1346921,1,83,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1346921,1,90,1,Mohammad Nabi,bowled,0,62af8546,Mohammad Nabi
+1346921,1,92,1,JL Denly,bowled,0,bdadf7da,JL Denly
+1346921,1,106,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1346921,2,30,1,WCF Smeed,caught,1,4e18e961,WCF Smeed
+1346921,2,55,1,ADS Fletcher,run out,2,1bae756b,ADS Fletcher
+1346921,2,81,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346921,2,104,1,KA Pollard,bowled,0,a757b0d8,KA Pollard
+1346922,1,7,1,K Lewis,caught,1,b0081e62,K Lewis
+1346922,1,15,1,DM de Silva,caught,1,7d608e12,DM de Silva
+1346922,1,50,1,CA Ingram,caught,1,c995d726,CA Ingram
+1346922,1,84,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1346922,1,85,1,AD Russell,caught,1,bbd41817,AD Russell
+1346922,1,94,1,SP Narine,caught,1,9d430b40,SP Narine
+1346922,1,119,1,BA King,bowled,0,7fca84b7,BA King
+1346922,1,124,1,Matiullah Khan,run out,2,083e01d9,Matiullah Khan
+1346922,2,21,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346922,2,27,1,C Munro,caught,1,af2c687b,C Munro
+1346922,2,87,1,AD Hales,bowled,0,92aeac25,AD Hales
+1346923,1,18,1,Rehan Ahmed,caught,1,0ecb4de6,Rehan Ahmed
+1346923,1,73,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1346923,1,83,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1346923,1,90,1,JM Vince,caught,1,a15618fe,JM Vince
+1346923,1,91,1,D Wiese,bowled,0,aa8d28ae,D Wiese
+1346923,1,122,1,LA Dawson,caught and bowled,0,4a461c24,LA Dawson
+1346923,2,6,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346923,2,27,1,Chirag Suri,lbw,0,6176f240,Chirag Suri
+1346923,2,31,1,R Powell,caught and bowled,0,650d5e49,R Powell
+1346923,2,42,1,JE Root,bowled,0,a343262c,JE Root
+1346923,2,58,1,YK Pathan,caught,1,3c6ffae8,YK Pathan
+1346923,2,70,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1346923,2,76,1,FA Allen,bowled,0,b52ffbbd,FA Allen
+1346923,2,84,1,I Udana,caught,1,ac5ae4af,I Udana
+1346923,2,87,1,C Karunaratne,bowled,0,fb3e0d39,C Karunaratne
+1346923,2,89,1,Akif Raja,bowled,0,9d0344f3,Akif Raja
+1346924,1,5,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346924,1,102,1,C Munro,caught,1,af2c687b,C Munro
+1346924,1,113,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1346924,1,122,1,AD Hales,run out,2,92aeac25,AD Hales
+1346924,2,6,1,BA King,bowled,0,7fca84b7,BA King
+1346924,2,17,1,K Lewis,caught,1,b0081e62,K Lewis
+1346924,2,23,1,CA Ingram,caught,1,c995d726,CA Ingram
+1346924,2,28,1,KIC Asalanka,run out,1,732c038e,KIC Asalanka
+1346924,2,43,1,DM de Silva,caught,1,7d608e12,DM de Silva
+1346924,2,45,1,Zawar Farid,caught and bowled,0,d07dbc28,Zawar Farid
+1346924,2,61,1,SP Narine,caught,1,9d430b40,SP Narine
+1346924,2,82,1,AJ Hosein,caught and bowled,0,4d7f517e,AJ Hosein
+1346924,2,92,1,AD Russell,caught,1,bbd41817,AD Russell
+1346924,2,94,1,Matiullah Khan,lbw,0,083e01d9,Matiullah Khan
+1346925,1,12,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346925,1,16,1,Chirag Suri,caught,1,6176f240,Chirag Suri
+1346925,1,77,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1346925,1,123,1,R Powell,caught and bowled,0,650d5e49,R Powell
+1346925,2,23,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346925,2,40,1,DJ Malan,bowled,0,ad9c32a2,DJ Malan
+1346925,2,56,1,MM Ali,caught,1,bb351c23,MM Ali
+1346926,1,3,1,K Lewis,caught,1,b0081e62,K Lewis
+1346926,1,27,1,BA King,caught,1,7fca84b7,BA King
+1346926,1,45,1,RA Reifer,run out,2,d7725664,RA Reifer
+1346926,1,76,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1346926,1,89,1,AD Russell,caught,1,bbd41817,AD Russell
+1346926,1,101,1,DM de Silva,caught,1,7d608e12,DM de Silva
+1346926,1,107,1,Zawar Farid,caught,1,d07dbc28,Zawar Farid
+1346926,2,12,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346926,2,29,1,WCF Smeed,caught,1,4e18e961,WCF Smeed
+1346926,2,69,1,N Pooran,caught,1,3241e3fd,N Pooran
+1346926,2,86,1,ADS Fletcher,lbw,0,1bae756b,ADS Fletcher
+1346926,2,117,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1346927,1,40,1,Rohan Mustafa,stumped,1,d1988788,Rohan Mustafa
+1346927,1,84,1,C Munro,caught,1,af2c687b,C Munro
+1346927,1,102,1,AD Hales,caught,1,92aeac25,AD Hales
+1346927,1,104,1,TK Curran,bowled,0,e86754b2,TK Curran
+1346927,2,4,1,JM Vince,bowled,0,a15618fe,JM Vince
+1346927,2,21,1,T Banton,caught,1,25f7b7d6,T Banton
+1346927,2,25,1,Rehan Ahmed,stumped,1,0ecb4de6,Rehan Ahmed
+1346927,2,85,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346927,2,103,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1346928,1,55,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346928,1,118,1,JE Root,caught,1,a343262c,JE Root
+1346928,1,127,1,R Powell,caught,1,650d5e49,R Powell
+1346928,2,28,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346928,2,34,1,WCF Smeed,caught,1,4e18e961,WCF Smeed
+1346928,2,38,1,N Pooran,bowled,0,3241e3fd,N Pooran
+1346928,2,102,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1346928,2,118,1,Najibullah Zadran,bowled,0,1212cbec,Najibullah Zadran
+1346929,1,14,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346929,1,31,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1346929,1,38,1,DJ Malan,caught,1,ad9c32a2,DJ Malan
+1346929,1,65,1,MM Ali,caught,1,bb351c23,MM Ali
+1346929,1,97,1,Mohammad Nabi,caught,1,62af8546,Mohammad Nabi
+1346929,1,115,1,JL Denly,caught,1,bdadf7da,JL Denly
+1346929,1,119,1,CR Woakes,caught and bowled,0,4c5d73db,CR Woakes
+1346929,2,4,1,Rehan Ahmed,caught,1,0ecb4de6,Rehan Ahmed
+1346929,2,10,1,JM Vince,caught,1,a15618fe,JM Vince
+1346929,2,28,1,T Banton,caught,1,25f7b7d6,T Banton
+1346929,2,34,1,Aayan Afzal Khan,caught,1,d2d15439,Aayan Afzal Khan
+1346929,2,39,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346929,2,49,1,LA Dawson,caught,1,4a461c24,LA Dawson
+1346929,2,82,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1346929,2,109,1,D Wiese,caught,1,aa8d28ae,D Wiese
+1346929,2,128,1,CJ Jordan,caught,1,ffe699c0,CJ Jordan
+1346929,2,129,1,RJ Gleeson,bowled,0,402f8494,RJ Gleeson
+1346930,1,14,1,V Aravind,bowled,0,cddafe26,V Aravind
+1346930,1,15,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346930,1,53,1,ADS Fletcher,run out,1,1bae756b,ADS Fletcher
+1346930,1,128,1,N Pooran,bowled,0,3241e3fd,N Pooran
+1346930,1,129,1,Najibullah Zadran,caught,1,1212cbec,Najibullah Zadran
+1346930,2,3,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346930,2,49,1,C Munro,caught,1,af2c687b,C Munro
+1346930,2,52,1,SW Billings,caught,1,c16d4035,SW Billings
+1346932,1,12,1,Hazratullah,bowled,0,5ea51c25,Hazratullah
+1346932,1,13,1,PBB Rajapaksa,lbw,0,6c882e9a,PBB Rajapaksa
+1346932,1,16,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1346932,1,30,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1346934,1,28,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1346934,1,76,1,DM de Silva,caught,1,7d608e12,DM de Silva
+1346934,1,99,1,PR Stirling,stumped,1,cf494ffe,PR Stirling
+1346934,1,123,1,AD Russell,caught,1,bbd41817,AD Russell
+1346934,2,34,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1346934,2,59,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346934,2,65,1,MP Stoinis,caught,1,d9273ee7,MP Stoinis
+1346934,2,70,1,JL Denly,caught,1,bdadf7da,JL Denly
+1346934,2,85,1,PI Walter,bowled,0,57590dbb,PI Walter
+1346934,2,87,1,AJ Hose,lbw,0,104e88a4,AJ Hose
+1346935,1,6,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346935,1,15,1,AD Hales,bowled,0,92aeac25,AD Hales
+1346935,1,61,1,SW Billings,lbw,0,c16d4035,SW Billings
+1346935,1,73,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1346935,1,84,1,C Munro,caught,1,af2c687b,C Munro
+1346935,1,117,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1346935,1,119,1,TK Curran,caught,1,e86754b2,TK Curran
+1346935,1,124,1,Ali Naseer,caught,1,f5715b48,Ali Naseer
+1346935,1,125,1,AAP Atkinson,run out,1,70d57519,AAP Atkinson
+1346935,2,12,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346935,2,14,1,Hazratullah,caught,1,5ea51c25,Hazratullah
+1346935,2,51,1,MD Shanaka,caught and bowled,0,3ff033bb,MD Shanaka
+1346935,2,62,1,Chirag Suri,caught,1,6176f240,Chirag Suri
+1346935,2,83,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1346936,1,80,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1346936,1,93,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346936,1,95,1,Najibullah Zadran,caught,1,1212cbec,Najibullah Zadran
+1346936,2,7,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1346936,2,16,1,AD Hales,caught,1,92aeac25,AD Hales
+1346936,2,28,1,C Munro,caught,1,af2c687b,C Munro
+1346936,2,30,1,SW Billings,bowled,0,c16d4035,SW Billings
+1346936,2,32,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1346936,2,40,1,BAC Howell,caught,1,0bec3a6c,BAC Howell
+1346936,2,49,1,TK Curran,bowled,0,e86754b2,TK Curran
+1346936,2,60,1,L Wood,bowled,0,65b6943c,L Wood
+1346936,2,70,1,M Pathirana,bowled,0,64839cb3,M Pathirana
+1346936,2,78,1,MRJ Watt,caught,1,1252f71a,MRJ Watt
+1346937,1,9,1,PR Stirling,caught,1,cf494ffe,PR Stirling
+1346937,1,34,1,DM de Silva,caught,1,7d608e12,DM de Silva
+1346937,1,53,1,JM Clarke,lbw,0,2eca67f5,JM Clarke
+1346937,1,62,1,BA King,lbw,0,7fca84b7,BA King
+1346937,1,77,1,Zawar Farid,bowled,0,d07dbc28,Zawar Farid
+1346937,1,84,1,KIC Asalanka,stumped,1,732c038e,KIC Asalanka
+1346937,1,98,1,AJ Hosein,bowled,0,4d7f517e,AJ Hosein
+1346937,1,117,1,AD Russell,caught,1,bbd41817,AD Russell
+1346937,1,120,1,SP Narine,run out,2,9d430b40,SP Narine
+1346937,2,41,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1346937,2,86,1,MD Shanaka,bowled,0,3ff033bb,MD Shanaka
+1346937,2,100,1,HG Munsey,caught,1,ff014c34,HG Munsey
+1346938,1,23,1,AD Hales,bowled,0,92aeac25,AD Hales
+1346938,1,43,1,C Munro,lbw,0,af2c687b,C Munro
+1346938,1,55,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1346938,1,69,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1346938,1,82,1,SE Rutherford,run out,1,d014d5ac,SE Rutherford
+1346938,1,115,1,SW Billings,bowled,0,c16d4035,SW Billings
+1346938,2,10,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346938,2,14,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1346938,2,51,1,MP Stoinis,lbw,0,d9273ee7,MP Stoinis
+1346938,2,59,1,JL Denly,run out,1,bdadf7da,JL Denly
+1346938,2,67,1,AJ Hose,bowled,0,104e88a4,AJ Hose
+1346938,2,75,1,Mohammad Nabi,bowled,0,62af8546,Mohammad Nabi
+1346938,2,98,1,PI Walter,caught,1,57590dbb,PI Walter
+1346938,2,108,1,Noor Ahmad,bowled,0,efc04be7,Noor Ahmad
+1346939,1,2,1,ADS Fletcher,lbw,0,1bae756b,ADS Fletcher
+1346939,1,24,1,Basil Hameed,caught,1,adbf0400,Basil Hameed
+1346939,1,70,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1346939,1,77,1,N Pooran,caught,1,3241e3fd,N Pooran
+1346939,1,90,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1346939,1,97,1,Najibullah Zadran,caught,1,1212cbec,Najibullah Zadran
+1346939,1,104,1,JA Thompson,caught,1,1d2f290a,JA Thompson
+1346939,1,111,1,TA Boult,caught,1,a818c1be,TA Boult
+1346939,1,120,1,DJ Bravo,caught,1,87e562a9,DJ Bravo
+1346939,1,124,1,Fazalhaq Farooqi,run out,2,e9c7f0d0,Fazalhaq Farooqi
+1346939,2,54,1,JM Vince,caught,1,a15618fe,JM Vince
+1346939,2,73,1,T Banton,caught,1,25f7b7d6,T Banton
+1346939,2,104,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1346939,2,111,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1346939,2,116,1,D Wiese,run out,1,aa8d28ae,D Wiese
+1346940,1,6,1,AD Hales,caught,1,92aeac25,AD Hales
+1346940,1,16,1,C Munro,caught and bowled,0,af2c687b,C Munro
+1346940,1,37,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346940,1,65,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1346940,1,108,1,SE Rutherford,run out,1,d014d5ac,SE Rutherford
+1346940,1,113,1,SW Billings,caught,1,c16d4035,SW Billings
+1346940,1,122,1,TK Curran,caught,1,e86754b2,TK Curran
+1346940,2,9,1,HG Munsey,bowled,0,ff014c34,HG Munsey
+1346940,2,32,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346940,2,73,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1346940,2,81,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1346940,2,86,1,YK Pathan,bowled,0,3c6ffae8,YK Pathan
+1346940,2,104,1,C Karunaratne,caught,1,fb3e0d39,C Karunaratne
+1346940,2,120,1,R Powell,bowled,0,650d5e49,R Powell
+1346941,1,41,1,ADS Fletcher,caught and bowled,0,1bae756b,ADS Fletcher
+1346941,1,94,1,L Tucker,retired out,0,3979b5e0,L Tucker
+1346941,1,95,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1346941,1,122,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1346941,2,2,1,PR Stirling,caught,1,cf494ffe,PR Stirling
+1346941,2,19,1,BA King,caught,1,7fca84b7,BA King
+1346941,2,40,1,KIC Asalanka,lbw,0,732c038e,KIC Asalanka
+1346941,2,54,1,JM Clarke,bowled,0,2eca67f5,JM Clarke
+1346941,2,81,1,AD Russell,caught,1,bbd41817,AD Russell
+1346941,2,93,1,SP Narine,caught,1,9d430b40,SP Narine
+1346941,2,100,1,AJ Hosein,caught and bowled,0,4d7f517e,AJ Hosein
+1346941,2,111,1,C Esterhuizen,caught,1,ef9acbcc,C Esterhuizen
+1346941,2,123,1,Matiullah Khan,caught,1,083e01d9,Matiullah Khan
+1346941,2,127,1,M de Lange,bowled,0,d4eef961,M de Lange
+1346942,1,31,1,T Banton,run out,1,25f7b7d6,T Banton
+1346942,1,43,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1346942,1,57,1,JM Vince,caught,1,a15618fe,JM Vince
+1346942,1,93,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1346942,1,116,1,D Wiese,caught,1,aa8d28ae,D Wiese
+1346942,1,129,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346942,2,35,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346942,2,40,1,AD Hales,caught,1,92aeac25,AD Hales
+1346942,2,50,1,C Munro,caught,1,af2c687b,C Munro
+1346942,2,61,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1346942,2,75,1,SW Billings,caught,1,c16d4035,SW Billings
+1346942,2,97,1,BAC Howell,caught and bowled,0,0bec3a6c,BAC Howell
+1346943,1,19,1,DJ Malan,bowled,0,ad9c32a2,DJ Malan
+1346943,1,57,1,E Lewis,caught,1,0ebfb1ad,E Lewis
+1346943,1,69,1,MM Ali,caught,1,bb351c23,MM Ali
+1346943,1,83,1,T Kohler-Cadmore,run out,1,f836b33d,T Kohler-Cadmore
+1346943,1,91,1,MP Stoinis,caught,1,d9273ee7,MP Stoinis
+1346943,1,94,1,Mohammad Nabi,run out,1,62af8546,Mohammad Nabi
+1346943,1,103,1,CR Woakes,bowled,0,4c5d73db,CR Woakes
+1346943,1,106,1,Junaid Siddique,bowled,0,84dc72db,Junaid Siddique
+1346943,1,113,1,Naveen-ul-Haq,run out,2,c0c411cb,Naveen-ul-Haq
+1346943,2,52,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1346943,2,86,1,BA King,caught,1,7fca84b7,BA King
+1346943,2,90,1,AD Russell,caught,1,bbd41817,AD Russell
+1346943,2,95,1,PR Stirling,caught,1,cf494ffe,PR Stirling
+1346943,2,99,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1346944,1,7,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1346944,1,11,1,BFW de Leede,lbw,0,fc4375ef,BFW de Leede
+1346944,1,41,1,L Tucker,bowled,0,3979b5e0,L Tucker
+1346944,1,58,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1346944,1,106,1,N Pooran,caught,1,3241e3fd,N Pooran
+1346944,1,121,1,JA Thompson,caught,1,1d2f290a,JA Thompson
+1346944,1,128,1,C Overton,run out,1,e9987a94,C Overton
+1346944,2,35,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346944,2,39,1,HG Munsey,caught,1,ff014c34,HG Munsey
+1346944,2,41,1,R Powell,caught,1,650d5e49,R Powell
+1346945,1,20,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1346945,1,30,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1346945,1,35,1,MM Ali,caught,1,bb351c23,MM Ali
+1346945,1,49,1,E Lewis,lbw,0,0ebfb1ad,E Lewis
+1346945,1,63,1,JL Denly,bowled,0,bdadf7da,JL Denly
+1346945,1,65,1,MP Stoinis,lbw,0,d9273ee7,MP Stoinis
+1346945,1,67,1,CR Woakes,caught,1,4c5d73db,CR Woakes
+1346945,1,95,1,Noor Ahmad,run out,2,efc04be7,Noor Ahmad
+1346945,1,99,1,Mohammad Nabi,lbw,0,62af8546,Mohammad Nabi
+1346945,1,112,1,Junaid Siddique,caught,1,84dc72db,Junaid Siddique
+1346945,2,29,1,T Banton,bowled,0,25f7b7d6,T Banton
+1346945,2,78,1,C de Grandhomme,caught,1,94d7f855,C de Grandhomme
+1346945,2,83,1,JM Vince,bowled,0,a15618fe,JM Vince
+1346946,1,20,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1346946,1,28,1,AD Hales,bowled,0,92aeac25,AD Hales
+1346946,1,33,1,C Munro,caught,1,af2c687b,C Munro
+1346946,1,73,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1346946,1,91,1,SW Billings,caught,1,c16d4035,SW Billings
+1346946,1,104,1,L Wood,caught,1,65b6943c,L Wood
+1346946,1,124,1,SE Rutherford,retired hurt,0,d014d5ac,SE Rutherford
+1346946,1,125,1,TK Curran,caught,1,e86754b2,TK Curran
+1346946,2,39,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1346946,2,48,1,JM Vince,bowled,0,a15618fe,JM Vince
+1346946,2,65,1,C de Grandhomme,lbw,0,94d7f855,C de Grandhomme
+1346946,2,67,1,D Wiese,lbw,0,aa8d28ae,D Wiese
+1346946,2,92,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346946,2,97,1,T Banton,caught,1,25f7b7d6,T Banton
+1346946,2,107,1,DC Drakes,caught,1,34b332d3,DC Drakes
+1346946,2,117,1,CR Brathwaite,caught,1,e342e5fb,CR Brathwaite
+1346946,2,118,1,SM Sharma,caught,1,cec44e08,SM Sharma
+1346946,2,123,1,Aayan Afzal Khan,run out,3,d2d15439,Aayan Afzal Khan
+1346947,1,12,1,RV Uthappa,caught,1,1c17e270,RV Uthappa
+1346947,1,80,1,HG Munsey,lbw,0,ff014c34,HG Munsey
+1346947,1,102,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1346947,1,111,1,YK Pathan,caught,1,3c6ffae8,YK Pathan
+1346947,1,119,1,R Powell,bowled,0,650d5e49,R Powell
+1346947,2,3,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1346947,2,41,1,L Tucker,lbw,0,3979b5e0,L Tucker
+1346948,1,10,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1346948,1,30,1,L Tucker,caught,1,3979b5e0,L Tucker
+1346948,1,56,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1346948,1,62,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1346948,1,111,1,N Pooran,caught,1,3241e3fd,N Pooran
+1346948,2,38,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1346948,2,50,1,C de Grandhomme,bowled,0,94d7f855,C de Grandhomme
+1346948,2,79,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1346948,2,80,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1346948,2,101,1,D Wiese,caught,1,aa8d28ae,D Wiese
+1346948,2,114,1,CR Brathwaite,bowled,0,e342e5fb,CR Brathwaite
+1346949,1,9,1,AD Hales,caught,1,92aeac25,AD Hales
+1346949,1,13,1,Rohan Mustafa,run out,2,d1988788,Rohan Mustafa
+1346949,1,29,1,A Lyth,caught,1,70b8fd28,A Lyth
+1346949,1,54,1,C Munro,caught and bowled,0,af2c687b,C Munro
+1346949,1,92,1,SW Billings,caught,1,c16d4035,SW Billings
+1346949,1,95,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1346949,1,110,1,L Wood,caught,1,65b6943c,L Wood
+1346949,1,116,1,TK Curran,bowled,0,e86754b2,TK Curran
+1346949,2,25,1,JM Vince,caught,1,a15618fe,JM Vince
+1346949,2,27,1,C de Grandhomme,bowled,0,94d7f855,C de Grandhomme
+1346949,2,90,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1406889,1,34,1,JL Smith,bowled,0,c834c290,JL Smith
+1406889,1,74,1,JM Vince,caught,1,a15618fe,JM Vince
+1406889,1,75,1,SO Hetmyer,lbw,0,48a1d7b7,SO Hetmyer
+1406889,1,87,1,JM Cox,caught,1,ff154ecd,JM Cox
+1406889,1,105,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406889,1,116,1,J Overton,caught,1,59559bc2,J Overton
+1406889,1,125,1,Karim Janat,caught,1,62175638,Karim Janat
+1406889,2,66,1,MJ Guptill,caught,1,2be41edb,MJ Guptill
+1406889,2,78,1,J Charles,caught,1,09a9d073,J Charles
+1406889,2,89,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1406889,2,99,1,DR Sams,bowled,0,caf69bf7,DR Sams
+1406889,2,101,1,L Gregory,bowled,0,06c2de82,L Gregory
+1406889,2,104,1,N Dickwella,bowled,0,45963d9e,N Dickwella
+1406889,2,115,1,Basil Hameed,caught,1,adbf0400,Basil Hameed
+1406890,1,9,1,WCF Smeed,caught,1,4e18e961,WCF Smeed
+1406890,1,45,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1406890,1,61,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406890,1,64,1,AT Rayudu,caught and bowled,0,70d205c9,AT Rayudu
+1406890,1,86,1,N Pooran,bowled,0,3241e3fd,N Pooran
+1406890,1,90,1,CJ Anderson,caught,1,8abdf100,CJ Anderson
+1406890,1,95,1,DJ Bravo,lbw,0,87e562a9,DJ Bravo
+1406890,1,116,1,AJ Hosein,caught,1,4d7f517e,AJ Hosein
+1406890,1,124,1,TH David,caught,1,f1f99156,TH David
+1406890,2,15,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406890,2,67,1,J Fraser-McGurk,caught,1,9b6e1b3f,J Fraser-McGurk
+1406890,2,77,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406891,1,15,1,AD Hales,caught,1,92aeac25,AD Hales
+1406891,1,25,1,C Munro,caught,1,af2c687b,C Munro
+1406891,1,45,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1406891,1,85,1,AJ Hose,caught,1,104e88a4,AJ Hose
+1406891,1,86,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406891,1,91,1,SE Rutherford,caught and bowled,0,d014d5ac,SE Rutherford
+1406891,1,116,1,BFW de Leede,caught,1,fc4375ef,BFW de Leede
+1406891,1,118,1,Mohammad Amir,bowled,0,e174dadd,Mohammad Amir
+1406891,2,9,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406891,2,61,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406891,2,68,1,SR Hain,bowled,0,67b9536c,SR Hain
+1406891,2,111,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1406892,1,9,1,WCF Smeed,caught and bowled,0,4e18e961,WCF Smeed
+1406892,1,45,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1406892,1,79,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1406892,1,112,1,AT Rayudu,bowled,0,70d205c9,AT Rayudu
+1406892,1,115,1,N Pooran,caught,1,3241e3fd,N Pooran
+1406892,2,33,1,JL Smith,caught,1,c834c290,JL Smith
+1406892,2,34,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1406892,2,74,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406892,2,83,1,JM Vince,caught,1,a15618fe,JM Vince
+1406892,2,114,1,J Overton,bowled,0,59559bc2,J Overton
+1406892,2,115,1,SO Hetmyer,run out,1,48a1d7b7,SO Hetmyer
+1406892,2,116,1,CJ Jordan,lbw,0,ffe699c0,CJ Jordan
+1406892,2,120,1,Karim Janat,caught and bowled,0,62175638,Karim Janat
+1406892,2,122,1,Mujeeb Ur Rahman,caught,1,7d92277a,Mujeeb Ur Rahman
+1406893,1,29,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406893,1,49,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406893,1,52,1,J Fraser-McGurk,caught,1,9b6e1b3f,J Fraser-McGurk
+1406893,1,96,1,Sikandar Raza,bowled,0,26d041c4,Sikandar Raza
+1406893,1,104,1,R Powell,caught,1,650d5e49,R Powell
+1406893,1,116,1,SW Billings,caught,1,c16d4035,SW Billings
+1406893,1,120,1,JO Holder,caught,1,0f721006,JO Holder
+1406893,2,7,1,MJ Guptill,run out,1,2be41edb,MJ Guptill
+1406893,2,12,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1406893,2,25,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406893,2,80,1,L Gregory,bowled,0,06c2de82,L Gregory
+1406893,2,102,1,J Charles,caught,1,09a9d073,J Charles
+1406894,1,14,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406894,1,20,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406894,1,24,1,SR Hain,caught,1,67b9536c,SR Hain
+1406894,1,31,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1406894,1,37,1,LJ Evans,bowled,0,1c513d54,LJ Evans
+1406894,1,56,1,Imad Wasim,caught,1,9cb8d7a6,Imad Wasim
+1406894,1,63,1,RS Bopara,bowled,0,7ca5e05d,RS Bopara
+1406894,1,67,1,DJ Willey,caught,1,7f048519,DJ Willey
+1406894,1,75,1,SP Narine,caught,1,9d430b40,SP Narine
+1406894,1,94,1,AD Russell,caught,1,bbd41817,AD Russell
+1406894,2,27,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406895,1,12,1,JM Vince,caught,1,a15618fe,JM Vince
+1406895,1,15,1,JL Smith,bowled,0,c834c290,JL Smith
+1406895,1,78,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406895,1,100,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1406895,1,104,1,JM Cox,caught,1,ff154ecd,JM Cox
+1406895,1,116,1,CJ Jordan,caught,1,ffe699c0,CJ Jordan
+1406895,2,17,1,C Munro,caught,1,af2c687b,C Munro
+1406895,2,44,1,AD Hales,caught,1,92aeac25,AD Hales
+1406895,2,78,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406895,2,98,1,AJ Hose,caught,1,104e88a4,AJ Hose
+1406896,1,10,1,AGS Gous,bowled,0,d1305df0,AGS Gous
+1406896,1,13,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406896,1,40,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406896,1,121,1,SR Hain,caught,1,67b9536c,SR Hain
+1406896,2,2,1,DA Warner,lbw,0,dcce6f09,DA Warner
+1406896,2,23,1,J Fraser-McGurk,caught and bowled,0,9b6e1b3f,J Fraser-McGurk
+1406896,2,30,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406896,2,93,1,SW Billings,caught,1,c16d4035,SW Billings
+1406896,2,98,1,Sikandar Raza,caught and bowled,0,26d041c4,Sikandar Raza
+1406897,1,2,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406897,1,60,1,ADS Fletcher,bowled,0,1bae756b,ADS Fletcher
+1406897,1,61,1,MDKJ Perera,run out,2,f21043a5,MDKJ Perera
+1406897,1,76,1,AT Rayudu,bowled,0,70d205c9,AT Rayudu
+1406897,1,109,1,TH David,caught,1,f1f99156,TH David
+1406897,1,128,1,N Pooran,caught,1,3241e3fd,N Pooran
+1406897,1,129,1,AJ Hosein,bowled,0,4d7f517e,AJ Hosein
+1406897,2,6,1,J Charles,bowled,0,09a9d073,J Charles
+1406897,2,9,1,T Kohler-Cadmore,caught and bowled,0,f836b33d,T Kohler-Cadmore
+1406897,2,26,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406897,2,35,1,MJ Guptill,bowled,0,2be41edb,MJ Guptill
+1406897,2,48,1,JL Denly,caught and bowled,0,bdadf7da,JL Denly
+1406897,2,50,1,Basil Hameed,caught,1,adbf0400,Basil Hameed
+1406897,2,51,1,DR Sams,lbw,0,caf69bf7,DR Sams
+1406897,2,56,1,CR Woakes,bowled,0,4c5d73db,CR Woakes
+1406897,2,70,1,L Gregory,caught,1,06c2de82,L Gregory
+1406897,2,77,1,Muhammad Jawadullah,bowled,0,098a757c,Muhammad Jawadullah
+1406898,1,16,1,AD Hales,caught,1,92aeac25,AD Hales
+1406898,1,29,1,AJ Hose,stumped,1,104e88a4,AJ Hose
+1406898,1,44,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406898,1,64,1,Azam Khan,bowled,0,ee8f1a6d,Azam Khan
+1406898,1,80,1,Shadab Khan,caught,1,9de62878,Shadab Khan
+1406898,1,102,1,C Munro,bowled,0,af2c687b,C Munro
+1406898,1,116,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1406898,1,124,1,Shaheen Shah Afridi,run out,2,45a7e761,Shaheen Shah Afridi
+1406898,2,8,1,JM Clarke,run out,1,2eca67f5,JM Clarke
+1406898,2,22,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1406898,2,34,1,SR Hain,lbw,0,67b9536c,SR Hain
+1406898,2,88,1,Imad Wasim,caught,1,9cb8d7a6,Imad Wasim
+1406899,1,7,1,Rahmanullah Gurbaz,run out,1,0bacade8,Rahmanullah Gurbaz
+1406899,1,15,1,BR Dunk,caught,1,272d796e,BR Dunk
+1406899,1,27,1,SW Billings,caught,1,c16d4035,SW Billings
+1406899,1,46,1,DA Warner,bowled,0,dcce6f09,DA Warner
+1406899,1,73,1,R Chopra,caught,1,a71d0f89,R Chopra
+1406899,1,94,1,R Powell,caught,1,650d5e49,R Powell
+1406899,1,117,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406899,2,5,1,JL Smith,bowled,0,c834c290,JL Smith
+1406899,2,42,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1406899,2,46,1,JM Vince,caught,1,a15618fe,JM Vince
+1406899,2,84,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406899,2,86,1,SO Hetmyer,lbw,0,48a1d7b7,SO Hetmyer
+1406899,2,91,1,CR Brathwaite,bowled,0,e342e5fb,CR Brathwaite
+1406899,2,92,1,CJ Jordan,caught,1,ffe699c0,CJ Jordan
+1406900,1,24,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406900,1,57,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406900,1,85,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406900,1,104,1,SR Hain,caught,1,67b9536c,SR Hain
+1406900,1,106,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1406900,2,60,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406900,2,107,1,N Pooran,caught,1,3241e3fd,N Pooran
+1406901,1,10,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406901,1,13,1,J Charles,caught,1,09a9d073,J Charles
+1406901,1,68,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1406901,1,95,1,MJ Guptill,caught,1,2be41edb,MJ Guptill
+1406901,1,97,1,DR Sams,stumped,1,caf69bf7,DR Sams
+1406901,1,99,1,L Gregory,bowled,0,06c2de82,L Gregory
+1406901,1,100,1,Basil Hameed,lbw,0,adbf0400,Basil Hameed
+1406901,2,2,1,C Munro,caught,1,af2c687b,C Munro
+1406901,2,24,1,AJ Hose,bowled,0,104e88a4,AJ Hose
+1406901,2,34,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406901,2,52,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1406901,2,87,1,AD Hales,caught,1,92aeac25,AD Hales
+1406901,2,99,1,SE Rutherford,lbw,0,d014d5ac,SE Rutherford
+1406901,2,109,1,Azam Khan,run out,1,ee8f1a6d,Azam Khan
+1406902,1,12,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1406902,1,26,1,BR Dunk,caught,1,272d796e,BR Dunk
+1406902,1,42,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406902,1,51,1,SW Billings,caught,1,c16d4035,SW Billings
+1406902,1,53,1,MDE Holden,lbw,0,d34a2268,MDE Holden
+1406902,1,66,1,R Powell,lbw,0,650d5e49,R Powell
+1406902,1,77,1,JO Holder,lbw,0,0f721006,JO Holder
+1406902,1,93,1,RE van der Merwe,caught,1,05c2ca46,RE van der Merwe
+1406902,1,108,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406902,1,112,1,Akif Raja,run out,1,9d0344f3,Akif Raja
+1406902,2,52,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406903,1,2,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406903,1,23,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406903,1,35,1,ADS Fletcher,bowled,0,1bae756b,ADS Fletcher
+1406903,1,47,1,N Pooran,caught,1,3241e3fd,N Pooran
+1406903,1,94,1,AJ Hosein,caught and bowled,0,4d7f517e,AJ Hosein
+1406903,1,100,1,AT Rayudu,caught,1,70d205c9,AT Rayudu
+1406903,1,121,1,TH David,caught,1,f1f99156,TH David
+1406903,1,122,1,TA Boult,caught,1,a818c1be,TA Boult
+1406903,1,124,1,Fazalhaq Farooqi,run out,1,e9c7f0d0,Fazalhaq Farooqi
+1406903,2,20,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1406903,2,25,1,AD Hales,bowled,0,92aeac25,AD Hales
+1406903,2,28,1,AJ Hose,caught,1,104e88a4,AJ Hose
+1406903,2,34,1,C Munro,caught,1,af2c687b,C Munro
+1406903,2,55,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1406903,2,74,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406903,2,91,1,Ali Naseer,caught,1,f5715b48,Ali Naseer
+1406903,2,107,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1406904,1,5,1,JL Smith,bowled,0,c834c290,JL Smith
+1406904,1,21,1,JM Vince,caught,1,a15618fe,JM Vince
+1406904,1,84,1,JM Cox,caught,1,ff154ecd,JM Cox
+1406904,1,110,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1406904,1,114,1,Usman Khan,hit wicket,0,bafb9238,Usman Khan
+1406904,1,126,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1406904,2,45,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406904,2,74,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406904,2,78,1,MS Pepper,bowled,0,270e4c23,MS Pepper
+1406904,2,97,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1406905,1,53,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1406905,1,86,1,AD Hales,caught,1,92aeac25,AD Hales
+1406905,1,94,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1406905,1,95,1,C Munro,caught,1,af2c687b,C Munro
+1406905,1,104,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1406905,1,124,1,PWH de Silva,run out,2,a97c8ec2,PWH de Silva
+1406905,2,4,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406905,2,25,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406905,2,39,1,SW Billings,caught and bowled,0,c16d4035,SW Billings
+1406905,2,57,1,BR Dunk,caught,1,272d796e,BR Dunk
+1406905,2,84,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406905,2,96,1,R Chopra,caught,1,a71d0f89,R Chopra
+1406906,1,28,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406906,1,43,1,M Deyal,lbw,0,7183799b,M Deyal
+1406906,1,47,1,J Charles,lbw,0,09a9d073,J Charles
+1406906,1,48,1,Basil Hameed,lbw,0,adbf0400,Basil Hameed
+1406906,1,80,1,L Gregory,lbw,0,06c2de82,L Gregory
+1406906,1,81,1,DR Sams,bowled,0,caf69bf7,DR Sams
+1406906,1,94,1,JK Fuller,bowled,0,dda5aae5,JK Fuller
+1406906,1,99,1,SC Williams,bowled,0,afe57f7a,SC Williams
+1406906,1,107,1,MRJ Watt,caught,1,1252f71a,MRJ Watt
+1406906,1,121,1,M Theekshana,run out,2,f24c6701,M Theekshana
+1406906,2,34,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406906,2,50,1,MDKJ Perera,bowled,0,f21043a5,MDKJ Perera
+1406907,1,5,1,JM Vince,caught,1,a15618fe,JM Vince
+1406907,1,42,1,JL Smith,caught,1,c834c290,JL Smith
+1406907,1,44,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406907,1,70,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406907,1,85,1,JM Cox,caught,1,ff154ecd,JM Cox
+1406907,1,101,1,MG Erasmus,bowled,0,95a5e066,MG Erasmus
+1406907,1,118,1,J Overton,caught,1,59559bc2,J Overton
+1406907,2,21,1,Rohan Mustafa,caught and bowled,0,d1988788,Rohan Mustafa
+1406907,2,61,1,AD Hales,caught,1,92aeac25,AD Hales
+1406907,2,65,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406907,2,99,1,C Munro,caught,1,af2c687b,C Munro
+1406908,1,27,1,MS Pepper,lbw,0,270e4c23,MS Pepper
+1406908,1,34,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406908,1,44,1,S Kalyan,caught,1,e6ce0f4a,S Kalyan
+1406908,1,47,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406908,1,69,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1406908,1,77,1,Imad Wasim,caught,1,9cb8d7a6,Imad Wasim
+1406908,1,83,1,SR Hain,caught,1,67b9536c,SR Hain
+1406908,1,109,1,AD Russell,caught,1,bbd41817,AD Russell
+1406908,1,126,1,SP Narine,bowled,0,9d430b40,SP Narine
+1406908,1,127,1,J Little,run out,1,9061a703,J Little
+1406908,2,4,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406908,2,14,1,BR Dunk,caught,1,272d796e,BR Dunk
+1406908,2,35,1,SW Billings,caught,1,c16d4035,SW Billings
+1406908,2,50,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406908,2,56,1,R Powell,caught,1,650d5e49,R Powell
+1406908,2,68,1,R Chopra,caught,1,a71d0f89,R Chopra
+1406908,2,76,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406908,2,107,1,JO Holder,caught,1,0f721006,JO Holder
+1406909,1,18,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1406909,1,35,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1406909,1,96,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406909,1,113,1,AT Rayudu,lbw,0,70d205c9,AT Rayudu
+1406909,1,121,1,N Pooran,bowled,0,3241e3fd,N Pooran
+1406909,2,2,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1406909,2,13,1,AD Hales,caught,1,92aeac25,AD Hales
+1406909,2,20,1,AJ Hose,caught,1,104e88a4,AJ Hose
+1406909,2,23,1,C Munro,lbw,0,af2c687b,C Munro
+1406909,2,35,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1406909,2,44,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1406909,2,76,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1406909,2,122,1,L Wood,caught and bowled,0,65b6943c,L Wood
+1406910,1,10,1,JL Smith,bowled,0,c834c290,JL Smith
+1406910,1,59,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406910,1,62,1,JM Vince,caught,1,a15618fe,JM Vince
+1406910,1,73,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1406910,1,95,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1406910,1,124,1,J Overton,caught,1,59559bc2,J Overton
+1406910,2,1,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406910,2,2,1,JL Denly,caught,1,bdadf7da,JL Denly
+1406910,2,23,1,J Charles,caught,1,09a9d073,J Charles
+1406910,2,42,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1406910,2,44,1,SC Williams,caught,1,afe57f7a,SC Williams
+1406910,2,75,1,DR Sams,caught,1,caf69bf7,DR Sams
+1406910,2,83,1,L Gregory,stumped,1,06c2de82,L Gregory
+1406910,2,94,1,CR Woakes,caught,1,4c5d73db,CR Woakes
+1406910,2,97,1,JK Fuller,caught,1,dda5aae5,JK Fuller
+1406910,2,106,1,Nilansh Keswani,caught and bowled,0,424a7994,Nilansh Keswani
+1406911,1,4,1,N Dickwella,caught,1,45963d9e,N Dickwella
+1406911,1,11,1,LS Livingstone,bowled,0,50c6bc2b,LS Livingstone
+1406911,1,14,1,J Charles,caught,1,09a9d073,J Charles
+1406911,1,35,1,SC Williams,caught and bowled,0,afe57f7a,SC Williams
+1406911,1,46,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1406911,1,58,1,JL Denly,caught,1,bdadf7da,JL Denly
+1406911,1,74,1,JK Fuller,caught,1,dda5aae5,JK Fuller
+1406911,1,85,1,DR Sams,bowled,0,caf69bf7,DR Sams
+1406911,1,98,1,M Theekshana,caught,1,f24c6701,M Theekshana
+1406911,1,102,1,AU Rashid,bowled,0,249d60c9,AU Rashid
+1406911,2,34,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406911,2,38,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406911,2,49,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406912,1,9,1,JL Smith,caught,1,c834c290,JL Smith
+1406912,1,15,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406912,1,16,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1406912,1,22,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1406912,1,65,1,JM Vince,caught and bowled,0,a15618fe,JM Vince
+1406912,1,93,1,Aayan Afzal Khan,retired out,0,d2d15439,Aayan Afzal Khan
+1406912,1,95,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1406912,1,107,1,CJ Jordan,caught,1,ffe699c0,CJ Jordan
+1406912,1,112,1,J Overton,bowled,0,59559bc2,J Overton
+1406912,2,17,1,DA Warner,caught,1,dcce6f09,DA Warner
+1406912,2,24,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1406912,2,35,1,SW Billings,bowled,0,c16d4035,SW Billings
+1406912,2,44,1,MDE Holden,bowled,0,d34a2268,MDE Holden
+1406912,2,68,1,BR Dunk,run out,1,272d796e,BR Dunk
+1406912,2,70,1,Sikandar Raza,bowled,0,26d041c4,Sikandar Raza
+1406912,2,80,1,SC Kuggeleijn,run out,2,fef92afc,SC Kuggeleijn
+1406912,2,89,1,OP Stone,bowled,0,3f659464,OP Stone
+1406912,2,97,1,Akif Raja,caught,1,9d0344f3,Akif Raja
+1406912,2,115,1,Haider Ali,run out,2,dd572696,Haider Ali
+1406913,1,3,1,JM Clarke,bowled,0,2eca67f5,JM Clarke
+1406913,1,52,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406913,1,55,1,MS Pepper,bowled,0,270e4c23,MS Pepper
+1406913,1,72,1,Imad Wasim,lbw,0,9cb8d7a6,Imad Wasim
+1406913,1,76,1,SR Hain,caught,1,67b9536c,SR Hain
+1406913,1,77,1,RS Bopara,caught,1,7ca5e05d,RS Bopara
+1406913,1,87,1,LJ Evans,run out,1,1c513d54,LJ Evans
+1406913,1,100,1,S Kalyan,caught,1,e6ce0f4a,S Kalyan
+1406913,1,101,1,SP Narine,lbw,0,9d430b40,SP Narine
+1406913,1,106,1,DJ Willey,caught,1,7f048519,DJ Willey
+1406913,2,7,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1406913,2,33,1,LS Livingstone,stumped,1,50c6bc2b,LS Livingstone
+1406913,2,59,1,N Dickwella,stumped,1,45963d9e,N Dickwella
+1406914,1,27,1,JM Cox,lbw,0,ff154ecd,JM Cox
+1406914,1,54,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1406914,1,64,1,SO Hetmyer,bowled,0,48a1d7b7,SO Hetmyer
+1406914,1,71,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1406914,1,77,1,JM Vince,caught,1,a15618fe,JM Vince
+1406914,1,99,1,J Overton,caught,1,59559bc2,J Overton
+1406914,1,108,1,DC Drakes,run out,2,34b332d3,DC Drakes
+1406914,2,19,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406914,2,33,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1406914,2,43,1,AT Rayudu,caught,1,70d205c9,AT Rayudu
+1406914,2,64,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406914,2,67,1,DR Mousley,run out,1,876dbe2d,DR Mousley
+1406914,2,110,1,OF Smith,caught,1,23cca426,OF Smith
+1406914,2,115,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1406915,1,26,1,PD Salt,caught,1,3d284ca3,PD Salt
+1406915,1,49,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1406915,1,59,1,C Munro,bowled,0,af2c687b,C Munro
+1406915,1,69,1,AD Hales,caught,1,92aeac25,AD Hales
+1406915,1,86,1,AJ Hose,lbw,0,104e88a4,AJ Hose
+1406915,1,96,1,SM Curran,lbw,0,e94915e6,SM Curran
+1406915,1,117,1,MA Jones,caught,1,05f96194,MA Jones
+1406915,2,10,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1406915,2,15,1,BR Dunk,bowled,0,272d796e,BR Dunk
+1406915,2,32,1,T Banton,caught,1,25f7b7d6,T Banton
+1406915,2,87,1,SW Billings,lbw,0,c16d4035,SW Billings
+1406915,2,113,1,MD Shanaka,bowled,0,3ff033bb,MD Shanaka
+1406916,1,70,1,JM Vince,caught,1,a15618fe,JM Vince
+1406916,1,80,1,JM Cox,caught,1,ff154ecd,JM Cox
+1406916,1,92,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406916,2,4,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406916,2,30,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406916,2,68,1,JJ Roy,bowled,0,d1c36f5c,JJ Roy
+1406916,2,72,1,A Sharafu,stumped,1,06cad4f0,A Sharafu
+1406916,2,91,1,Imad Wasim,caught,1,9cb8d7a6,Imad Wasim
+1406916,2,101,1,FA Allen,bowled,0,b52ffbbd,FA Allen
+1406916,2,114,1,DJ Willey,run out,2,7f048519,DJ Willey
+1406916,2,115,1,S Kalyan,bowled,0,e6ce0f4a,S Kalyan
+1406916,2,122,1,SP Narine,run out,2,9d430b40,SP Narine
+1406917,1,56,1,MDE Holden,lbw,0,d34a2268,MDE Holden
+1406917,1,63,1,T Banton,caught,1,25f7b7d6,T Banton
+1406917,1,80,1,JL du Plooy,bowled,0,6e6fb538,JL du Plooy
+1406917,1,85,1,Sikandar Raza,bowled,0,26d041c4,Sikandar Raza
+1406917,1,90,1,SW Billings,caught,1,c16d4035,SW Billings
+1406917,1,96,1,BR Dunk,caught,1,272d796e,BR Dunk
+1406917,1,116,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1406917,1,122,1,OP Stone,caught,1,3f659464,OP Stone
+1406917,1,123,1,SC Kuggeleijn,run out,1,fef92afc,SC Kuggeleijn
+1406917,2,16,1,MDKJ Perera,bowled,0,f21043a5,MDKJ Perera
+1406917,2,32,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1406917,2,49,1,CG Benjamin,lbw,0,95a15317,CG Benjamin
+1406917,2,57,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1406917,2,63,1,KA Pollard,caught and bowled,0,a757b0d8,KA Pollard
+1406917,2,100,1,ADS Fletcher,lbw,0,1bae756b,ADS Fletcher
+1406917,2,103,1,JA Thompson,lbw,0,1d2f290a,JA Thompson
+1406917,2,124,1,DJ Bravo,bowled,0,87e562a9,DJ Bravo
+1406918,1,25,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1406918,1,26,1,N Dickwella,bowled,0,45963d9e,N Dickwella
+1406918,1,54,1,MJ Guptill,bowled,0,2be41edb,MJ Guptill
+1406918,1,64,1,JL Denly,caught,1,bdadf7da,JL Denly
+1406918,1,84,1,LWP Wells,caught and bowled,0,1957c6b7,LWP Wells
+1406918,1,97,1,SC Williams,caught,1,afe57f7a,SC Williams
+1406918,1,104,1,DR Sams,caught,1,caf69bf7,DR Sams
+1406918,1,112,1,MRJ Watt,bowled,0,1252f71a,MRJ Watt
+1406918,1,113,1,AU Rashid,bowled,0,249d60c9,AU Rashid
+1406918,2,24,1,PD Salt,bowled,0,3d284ca3,PD Salt
+1406918,2,34,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1406918,2,37,1,AD Hales,bowled,0,92aeac25,AD Hales
+1406918,2,76,1,C Munro,run out,2,af2c687b,C Munro
+1406919,1,25,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1406919,1,26,1,ADS Fletcher,bowled,0,1bae756b,ADS Fletcher
+1406919,1,40,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406919,1,76,1,N Pooran,caught,1,3241e3fd,N Pooran
+1406919,1,93,1,DJ Bravo,caught,1,87e562a9,DJ Bravo
+1406919,1,119,1,TH David,caught,1,f1f99156,TH David
+1406919,1,122,1,AJ Hosein,run out,2,4d7f517e,AJ Hosein
+1406919,2,1,1,JM Vince,bowled,0,a15618fe,JM Vince
+1406919,2,22,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1406919,2,29,1,CA Lynn,caught,1,45eda7c8,CA Lynn
+1406919,2,53,1,JL Smith,caught,1,c834c290,JL Smith
+1406919,2,62,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1406919,2,75,1,J Overton,run out,2,59559bc2,J Overton
+1406919,2,76,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406919,2,90,1,LA Dawson,lbw,0,4a461c24,LA Dawson
+1406919,2,102,1,CJ Jordan,caught,1,ffe699c0,CJ Jordan
+1406919,2,114,1,DJ Worrall,caught,1,208f22ea,DJ Worrall
+1406920,1,13,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1406920,1,23,1,JL du Plooy,bowled,0,6e6fb538,JL du Plooy
+1406920,1,67,1,T Banton,bowled,0,25f7b7d6,T Banton
+1406920,1,88,1,TB Abell,bowled,0,ba9258a7,TB Abell
+1406920,1,120,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406920,2,3,1,JJ Roy,lbw,0,d1c36f5c,JJ Roy
+1406920,2,12,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1406920,2,28,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1406920,2,31,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1406920,2,45,1,LJ Evans,bowled,0,1c513d54,LJ Evans
+1406920,2,76,1,SR Hain,bowled,0,67b9536c,SR Hain
+1406920,2,82,1,FA Allen,caught,1,b52ffbbd,FA Allen
+1406920,2,93,1,DJ Willey,bowled,0,7f048519,DJ Willey
+1406920,2,103,1,SP Narine,caught,1,9d430b40,SP Narine
+1406920,2,106,1,Sabir Ali,run out,1,2a04400b,Sabir Ali
+1406921,1,18,1,Usman Khan,caught,1,bafb9238,Usman Khan
+1406921,1,29,1,CA Lynn,bowled,0,45eda7c8,CA Lynn
+1406921,1,44,1,JM Cox,run out,2,ff154ecd,JM Cox
+1406921,1,46,1,JL Smith,caught,1,c834c290,JL Smith
+1406921,1,65,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1406921,1,113,1,JM Vince,caught,1,a15618fe,JM Vince
+1406921,2,73,1,T Banton,caught,1,25f7b7d6,T Banton
+1406922,1,41,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1406922,1,70,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1406922,1,103,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1406922,2,2,1,JL du Plooy,lbw,0,6e6fb538,JL du Plooy
+1406922,2,30,1,TB Abell,caught,1,ba9258a7,TB Abell
+1406922,2,52,1,T Banton,stumped,1,25f7b7d6,T Banton
+1406922,2,80,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1406922,2,86,1,SW Billings,stumped,1,c16d4035,SW Billings
+1406922,2,105,1,R Powell,caught,1,650d5e49,R Powell
+1406922,2,114,1,JO Holder,bowled,0,0f721006,JO Holder
+1462173,1,25,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462173,1,43,1,AM Rossington,bowled,0,7bcde3fe,AM Rossington
+1462173,1,62,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1462173,1,100,1,BJ McMullen,caught,1,436c763a,BJ McMullen
+1462173,1,110,1,R Powell,bowled,0,650d5e49,R Powell
+1462173,1,114,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1462173,1,115,1,OP Stone,bowled,0,3f659464,OP Stone
+1462173,1,119,1,Gulbadin Naib,run out,1,9f77963a,Gulbadin Naib
+1462173,2,2,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1462173,2,14,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1462173,2,24,1,T Banton,caught,1,25f7b7d6,T Banton
+1462173,2,28,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462173,2,92,1,AJ Hosein,caught,1,4d7f517e,AJ Hosein
+1462173,2,106,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462173,2,108,1,AS Joseph,caught,1,b0946605,AS Joseph
+1462174,1,18,1,KR Mayers,caught,1,73c18486,KR Mayers
+1462174,1,25,1,JM Clarke,bowled,0,2eca67f5,JM Clarke
+1462174,1,42,1,MS Pepper,run out,1,270e4c23,MS Pepper
+1462174,1,103,1,A Sharafu,retired out,0,06cad4f0,A Sharafu
+1462174,1,122,1,AD Russell,run out,2,bbd41817,AD Russell
+1462174,2,29,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1462174,2,47,1,AD Hales,caught,1,92aeac25,AD Hales
+1462174,2,110,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462175,1,5,1,JM Vince,caught,1,a15618fe,JM Vince
+1462175,1,27,1,A Lyth,caught,1,70b8fd28,A Lyth
+1462175,1,66,1,Rehan Ahmed,caught,1,0ecb4de6,Rehan Ahmed
+1462175,1,82,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462175,1,101,1,OG Robinson,bowled,0,60f4c586,OG Robinson
+1462175,1,110,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462175,1,118,1,Saghir Khan,run out,2,730d2283,Saghir Khan
+1462175,2,6,1,J Charles,caught,1,09a9d073,J Charles
+1462175,2,10,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462175,2,80,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1462175,2,86,1,PBB Rajapaksa,caught,1,6c882e9a,PBB Rajapaksa
+1462175,2,91,1,Karim Janat,bowled,0,62175638,Karim Janat
+1462175,2,102,1,KMA Paul,caught,1,75224f22,KMA Paul
+1462175,2,108,1,Harmeet Singh,caught and bowled,0,0bf15e52,Harmeet Singh
+1462176,1,7,1,MDKJ Perera,bowled,0,f21043a5,MDKJ Perera
+1462176,1,29,1,Waseem Muhammad,run out,1,6f02fe2a,Waseem Muhammad
+1462176,1,91,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462176,1,110,1,T Banton,caught,1,25f7b7d6,T Banton
+1462176,1,119,1,R Shepherd,caught,1,c5aef772,R Shepherd
+1462176,1,121,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1462176,1,122,1,AS Joseph,caught,1,b0946605,AS Joseph
+1462176,2,37,1,BR Dunk,bowled,0,272d796e,BR Dunk
+1462176,2,84,1,BJ McMullen,stumped,1,436c763a,BJ McMullen
+1462176,2,97,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462176,2,100,1,Sikandar Raza,bowled,0,26d041c4,Sikandar Raza
+1462176,2,101,1,MD Shanaka,bowled,0,3ff033bb,MD Shanaka
+1462176,2,110,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462177,1,3,1,A Lyth,lbw,0,70b8fd28,A Lyth
+1462177,1,27,1,Rehan Ahmed,caught,1,0ecb4de6,Rehan Ahmed
+1462177,1,35,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462177,1,43,1,OG Robinson,bowled,0,60f4c586,OG Robinson
+1462177,1,60,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462177,1,62,1,MR Adair,caught,1,fc55ec67,MR Adair
+1462177,1,93,1,Aayan Afzal Khan,caught,1,d2d15439,Aayan Afzal Khan
+1462177,1,98,1,Saghir Khan,caught,1,730d2283,Saghir Khan
+1462177,1,124,1,TS Mills,run out,2,245c97cb,TS Mills
+1462177,2,7,1,Fakhar Zaman,bowled,0,1777c020,Fakhar Zaman
+1462177,2,9,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462177,2,66,1,AD Hales,caught,1,92aeac25,AD Hales
+1462177,2,75,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1462178,1,15,1,PD Salt,bowled,0,3d284ca3,PD Salt
+1462178,1,18,1,KR Mayers,bowled,0,73c18486,KR Mayers
+1462178,1,48,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1462178,1,71,1,JM Clarke,lbw,0,2eca67f5,JM Clarke
+1462178,1,96,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1462178,2,3,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1462178,2,16,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462178,2,37,1,J Charles,caught,1,09a9d073,J Charles
+1462178,2,52,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1462178,2,70,1,Karim Janat,caught,1,62175638,Karim Janat
+1462178,2,79,1,PBB Rajapaksa,caught,1,6c882e9a,PBB Rajapaksa
+1462178,2,94,1,Harmeet Singh,caught,1,0bf15e52,Harmeet Singh
+1462178,2,110,1,KMA Paul,caught,1,75224f22,KMA Paul
+1462178,2,113,1,AU Rashid,caught,1,249d60c9,AU Rashid
+1462178,2,125,1,TG Southee,caught,1,13c35c9e,TG Southee
+1462179,1,40,1,Waseem Muhammad,lbw,0,6f02fe2a,Waseem Muhammad
+1462179,1,60,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462179,1,78,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462179,1,79,1,T Banton,run out,1,25f7b7d6,T Banton
+1462179,1,108,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1462179,1,118,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1462179,2,45,1,AD Hales,bowled,0,92aeac25,AD Hales
+1462179,2,53,1,DW Lawrence,caught and bowled,0,4b685e2d,DW Lawrence
+1462179,2,63,1,Azam Khan,caught and bowled,0,ee8f1a6d,Azam Khan
+1462179,2,104,1,Fakhar Zaman,bowled,0,1777c020,Fakhar Zaman
+1462179,2,111,1,SM Curran,caught,1,e94915e6,SM Curran
+1462180,1,29,1,BR Dunk,caught,1,272d796e,BR Dunk
+1462180,1,56,1,BJ McMullen,bowled,0,436c763a,BJ McMullen
+1462180,1,93,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1462180,1,121,1,R Powell,caught,1,650d5e49,R Powell
+1462180,1,123,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1462180,2,34,1,J Charles,caught,1,09a9d073,J Charles
+1462180,2,48,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462180,2,77,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1462180,2,99,1,WIA Fernando,caught,1,9550470d,WIA Fernando
+1462180,2,105,1,Karim Janat,caught,1,62175638,Karim Janat
+1462181,1,25,1,Fakhar Zaman,caught and bowled,0,1777c020,Fakhar Zaman
+1462181,1,69,1,AD Hales,caught,1,92aeac25,AD Hales
+1462181,1,97,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462181,1,119,1,SM Curran,caught,1,e94915e6,SM Curran
+1462181,1,124,1,Azam Khan,run out,2,ee8f1a6d,Azam Khan
+1462181,2,4,1,PD Salt,caught,1,3d284ca3,PD Salt
+1462181,2,48,1,KR Mayers,caught,1,73c18486,KR Mayers
+1462181,2,63,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1462181,2,65,1,JM Clarke,run out,1,2eca67f5,JM Clarke
+1462181,2,69,1,SP Narine,caught,1,9d430b40,SP Narine
+1462181,2,73,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1462181,2,76,1,AD Russell,caught,1,bbd41817,AD Russell
+1462181,2,81,1,DJ Willey,bowled,0,7f048519,DJ Willey
+1462181,2,90,1,JO Holder,run out,1,0f721006,JO Holder
+1462181,2,106,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1462182,1,21,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462182,1,33,1,BR Dunk,caught,1,272d796e,BR Dunk
+1462182,1,50,1,BJ McMullen,stumped,1,436c763a,BJ McMullen
+1462182,1,84,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1462182,1,96,1,R Powell,caught,1,650d5e49,R Powell
+1462182,1,117,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462182,1,119,1,SC Kuggeleijn,caught,1,fef92afc,SC Kuggeleijn
+1462182,2,19,1,JM Vince,caught,1,a15618fe,JM Vince
+1462182,2,27,1,Ibrahim Zadran,caught,1,d4550956,Ibrahim Zadran
+1462182,2,44,1,A Lyth,caught,1,70b8fd28,A Lyth
+1462182,2,66,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462183,1,9,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462183,1,38,1,WIA Fernando,caught,1,9550470d,WIA Fernando
+1462183,1,54,1,Rohan Mustafa,lbw,0,d1988788,Rohan Mustafa
+1462183,1,77,1,LWP Wells,caught,1,1957c6b7,LWP Wells
+1462183,1,97,1,J Charles,caught,1,09a9d073,J Charles
+1462183,1,109,1,KMA Paul,caught,1,75224f22,KMA Paul
+1462183,1,112,1,TG Southee,caught,1,13c35c9e,TG Southee
+1462183,1,119,1,Karim Janat,caught,1,62175638,Karim Janat
+1462183,1,125,1,Ethan D'Souza,run out,1,31ca7a9c,Ethan D'Souza
+1462183,2,16,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1462184,1,25,1,KR Mayers,bowled,0,73c18486,KR Mayers
+1462184,1,31,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462184,1,68,1,JM Clarke,bowled,0,2eca67f5,JM Clarke
+1462184,1,79,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1462184,1,89,1,AD Russell,caught,1,bbd41817,AD Russell
+1462184,1,92,1,SP Narine,bowled,0,9d430b40,SP Narine
+1462184,1,101,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1462184,1,112,1,JO Holder,caught,1,0f721006,JO Holder
+1462184,1,115,1,LJ Evans,caught,1,1c513d54,LJ Evans
+1462184,2,7,1,A Lyth,caught,1,70b8fd28,A Lyth
+1462184,2,24,1,JM Vince,caught,1,a15618fe,JM Vince
+1462184,2,41,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1462184,2,58,1,Ibrahim Zadran,bowled,0,d4550956,Ibrahim Zadran
+1462184,2,85,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462184,2,87,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1462184,2,116,1,Aayan Afzal Khan,caught,1,d2d15439,Aayan Afzal Khan
+1462184,2,118,1,MR Adair,caught,1,fc55ec67,MR Adair
+1462185,1,11,1,Fakhar Zaman,bowled,0,1777c020,Fakhar Zaman
+1462185,1,59,1,AD Hales,caught,1,92aeac25,AD Hales
+1462185,1,65,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462185,1,71,1,SM Curran,stumped,1,e94915e6,SM Curran
+1462185,1,91,1,Azam Khan,bowled,0,ee8f1a6d,Azam Khan
+1462185,1,100,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1462185,1,102,1,T Suri,lbw,0,a76d4082,T Suri
+1462185,1,112,1,Ali Naseer,caught,1,f5715b48,Ali Naseer
+1462185,1,117,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1462185,1,121,1,LH Ferguson,bowled,0,2f9d0389,LH Ferguson
+1462185,2,8,1,BR Dunk,caught,1,272d796e,BR Dunk
+1462185,2,11,1,Khalid Shah,bowled,0,9e432a38,Khalid Shah
+1462185,2,34,1,SD Hope,run out,2,1fc6ef83,SD Hope
+1462185,2,86,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1462186,1,34,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462186,1,66,1,T Banton,run out,1,25f7b7d6,T Banton
+1462186,1,70,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1462186,1,88,1,KA Pollard,bowled,0,a757b0d8,KA Pollard
+1462186,1,103,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1462186,1,122,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462186,2,23,1,KR Mayers,run out,1,73c18486,KR Mayers
+1462186,2,28,1,JM Clarke,lbw,0,2eca67f5,JM Clarke
+1462186,2,34,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1462186,2,37,1,A Sharafu,bowled,0,06cad4f0,A Sharafu
+1462186,2,76,1,LJ Evans,bowled,0,1c513d54,LJ Evans
+1462186,2,83,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462186,2,115,1,SP Narine,caught,1,9d430b40,SP Narine
+1462186,2,119,1,DJ Willey,bowled,0,7f048519,DJ Willey
+1462186,2,127,1,JO Holder,caught,1,0f721006,JO Holder
+1462187,1,4,1,J Charles,caught,1,09a9d073,J Charles
+1462187,1,6,1,WIA Fernando,caught,1,9550470d,WIA Fernando
+1462187,1,18,1,Rohan Mustafa,caught,1,d1988788,Rohan Mustafa
+1462187,1,22,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1462187,1,39,1,LWP Wells,bowled,0,1957c6b7,LWP Wells
+1462187,1,63,1,TL Seifert,lbw,0,4663bd23,TL Seifert
+1462187,1,66,1,AC Agar,stumped,1,a2421394,AC Agar
+1462187,1,82,1,Harmeet Singh,caught and bowled,0,0bf15e52,Harmeet Singh
+1462187,1,110,1,TG Southee,caught,1,13c35c9e,TG Southee
+1462187,1,118,1,AF Milne,caught,1,350bb1b1,AF Milne
+1462188,1,17,1,Ibrahim Zadran,caught,1,d4550956,Ibrahim Zadran
+1462188,1,34,1,JM Vince,caught,1,a15618fe,JM Vince
+1462188,1,38,1,TP Alsop,bowled,0,961b8ff1,TP Alsop
+1462188,1,90,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1462188,1,120,1,JM Cox,run out,1,ff154ecd,JM Cox
+1462188,2,28,1,BR Dunk,caught,1,272d796e,BR Dunk
+1462188,2,42,1,Khalid Shah,caught,1,9e432a38,Khalid Shah
+1462188,2,61,1,Gulbadin Naib,lbw,0,9f77963a,Gulbadin Naib
+1462188,2,75,1,Najibullah Zadran,caught,1,1212cbec,Najibullah Zadran
+1462188,2,98,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462189,1,19,1,KR Mayers,bowled,0,73c18486,KR Mayers
+1462189,1,20,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1462189,1,48,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462189,1,69,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1462189,1,108,1,RL Chase,retired out,0,3feda4fa,RL Chase
+1462189,1,111,1,AD Russell,caught,1,bbd41817,AD Russell
+1462189,1,118,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1462189,2,9,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462189,2,13,1,T Banton,caught,1,25f7b7d6,T Banton
+1462189,2,20,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462189,2,33,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1462189,2,69,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1462189,2,114,1,R Shepherd,caught,1,c5aef772,R Shepherd
+1462190,1,8,1,J Charles,caught,1,09a9d073,J Charles
+1462190,1,25,1,WIA Fernando,caught,1,9550470d,WIA Fernando
+1462190,1,61,1,T Kohler-Cadmore,stumped,1,f836b33d,T Kohler-Cadmore
+1462190,1,96,1,TL Seifert,bowled,0,4663bd23,TL Seifert
+1462190,1,100,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1462190,1,105,1,JJ Roy,bowled,0,d1c36f5c,JJ Roy
+1462190,1,111,1,LWP Wells,caught,1,1957c6b7,LWP Wells
+1462190,1,112,1,TG Southee,bowled,0,13c35c9e,TG Southee
+1462190,2,25,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1462190,2,27,1,DW Lawrence,lbw,0,4b685e2d,DW Lawrence
+1462191,1,20,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462191,1,31,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1462191,1,46,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462191,1,63,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1462191,1,103,1,T Banton,run out,1,25f7b7d6,T Banton
+1462191,1,105,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1462191,2,7,1,JM Vince,bowled,0,a15618fe,JM Vince
+1462191,2,20,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462191,2,69,1,TP Alsop,caught,1,961b8ff1,TP Alsop
+1462191,2,78,1,MG Erasmus,bowled,0,95a5e066,MG Erasmus
+1462191,2,92,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462191,2,103,1,Ibrahim Zadran,bowled,0,d4550956,Ibrahim Zadran
+1462191,2,112,1,MR Adair,caught,1,fc55ec67,MR Adair
+1462191,2,124,1,TK Curran,bowled,0,e86754b2,TK Curran
+1462192,1,34,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462192,1,40,1,KR Mayers,caught,1,73c18486,KR Mayers
+1462192,1,51,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1462192,1,104,1,A Sharafu,retired hurt,0,06cad4f0,A Sharafu
+1462192,1,109,1,KIC Asalanka,caught,1,732c038e,KIC Asalanka
+1462192,2,27,1,AM Rossington,caught,1,7bcde3fe,AM Rossington
+1462192,2,113,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462193,1,39,1,J Charles,caught,1,09a9d073,J Charles
+1462193,1,50,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1462193,1,55,1,WIA Fernando,bowled,0,9550470d,WIA Fernando
+1462193,1,85,1,TL Seifert,caught,1,4663bd23,TL Seifert
+1462193,1,112,1,Ethan D'Souza,caught,1,31ca7a9c,Ethan D'Souza
+1462193,1,116,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462193,2,25,1,JM Vince,caught,1,a15618fe,JM Vince
+1462193,2,45,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462193,2,75,1,MG Erasmus,bowled,0,95a5e066,MG Erasmus
+1462193,2,86,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462194,1,19,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1462194,1,125,1,T Banton,run out,2,25f7b7d6,T Banton
+1462194,2,11,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1462194,2,17,1,AD Hales,caught,1,92aeac25,AD Hales
+1462194,2,24,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462194,2,28,1,SM Curran,caught,1,e94915e6,SM Curran
+1462194,2,35,1,AJ Hose,caught,1,104e88a4,AJ Hose
+1462194,2,54,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1462194,2,58,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1462194,2,61,1,D Parashar,caught,1,395179e8,D Parashar
+1462194,2,74,1,DA Payne,caught,1,6c79c098,DA Payne
+1462194,2,78,1,Khuzaima Tanveer,caught,1,a3690f55,Khuzaima Tanveer
+1462195,1,42,1,AM Rossington,caught,1,7bcde3fe,AM Rossington
+1462195,1,51,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462195,1,76,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1462195,1,78,1,Najibullah Zadran,run out,2,1212cbec,Najibullah Zadran
+1462195,1,83,1,Khalid Shah,caught,1,9e432a38,Khalid Shah
+1462195,1,98,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1462195,1,105,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462195,1,116,1,PVD Chameera,bowled,0,327b58d3,PVD Chameera
+1462195,1,119,1,Haider Ali,run out,2,dd572696,Haider Ali
+1462195,2,63,1,J Charles,caught,1,09a9d073,J Charles
+1462196,1,28,1,JM Vince,caught,1,a15618fe,JM Vince
+1462196,1,44,1,TP Alsop,bowled,0,961b8ff1,TP Alsop
+1462196,1,53,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462196,1,61,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462196,1,65,1,MG Erasmus,caught and bowled,0,95a5e066,MG Erasmus
+1462196,1,76,1,TH David,caught,1,f1f99156,TH David
+1462196,1,81,1,CJ Jordan,lbw,0,ffe699c0,CJ Jordan
+1462196,1,86,1,MR Adair,caught,1,fc55ec67,MR Adair
+1462196,2,17,1,AD Hales,caught,1,92aeac25,AD Hales
+1462196,2,22,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1462196,2,43,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462196,2,85,1,SM Curran,caught,1,e94915e6,SM Curran
+1462196,2,94,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1462197,1,4,1,AGS Gous,bowled,0,d1305df0,AGS Gous
+1462197,1,17,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1462197,1,53,1,RL Chase,lbw,0,3feda4fa,RL Chase
+1462197,1,82,1,KR Mayers,caught,1,73c18486,KR Mayers
+1462197,1,86,1,SP Narine,caught,1,9d430b40,SP Narine
+1462197,1,94,1,AD Russell,caught,1,bbd41817,AD Russell
+1462197,1,98,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1462197,1,119,1,JO Holder,caught,1,0f721006,JO Holder
+1462197,2,33,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1462197,2,50,1,Rohan Mustafa,bowled,0,d1988788,Rohan Mustafa
+1462197,2,86,1,J Charles,caught,1,09a9d073,J Charles
+1462197,2,98,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1462197,2,105,1,TL Seifert,caught,1,4663bd23,TL Seifert
+1462197,2,110,1,Ethan D'Souza,caught,1,31ca7a9c,Ethan D'Souza
+1462198,1,16,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1462198,1,56,1,JM Cox,caught,1,ff154ecd,JM Cox
+1462198,1,75,1,TK Curran,caught,1,e86754b2,TK Curran
+1462198,1,108,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1462198,1,111,1,JM Vince,caught,1,a15618fe,JM Vince
+1462198,1,123,1,TH David,caught,1,f1f99156,TH David
+1462198,2,23,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1462198,2,44,1,T Banton,caught,1,25f7b7d6,T Banton
+1462198,2,47,1,MDKJ Perera,run out,1,f21043a5,MDKJ Perera
+1462198,2,65,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1462198,2,99,1,BJ Jacobs,caught,1,972f217b,BJ Jacobs
+1462199,1,10,1,KR Mayers,caught,1,73c18486,KR Mayers
+1462199,1,15,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462199,1,43,1,RL Chase,caught,1,3feda4fa,RL Chase
+1462199,1,76,1,JM Clarke,caught,1,2eca67f5,JM Clarke
+1462199,1,91,1,AD Russell,caught,1,bbd41817,AD Russell
+1462199,1,98,1,DJ Willey,caught,1,7f048519,DJ Willey
+1462199,1,102,1,JO Holder,bowled,0,0f721006,JO Holder
+1462199,2,28,1,JM Vince,bowled,0,a15618fe,JM Vince
+1462199,2,29,1,JM Cox,lbw,0,ff154ecd,JM Cox
+1462199,2,92,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1462200,1,34,1,ADS Fletcher,run out,1,1bae756b,ADS Fletcher
+1462200,1,35,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1462200,1,90,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462200,1,111,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462200,1,121,1,R Shepherd,run out,1,c5aef772,R Shepherd
+1462200,2,26,1,J Charles,caught,1,09a9d073,J Charles
+1462200,2,50,1,JJ Roy,run out,2,d1c36f5c,JJ Roy
+1462201,1,53,1,SD Hope,bowled,0,1fc6ef83,SD Hope
+1462201,1,102,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462201,1,111,1,R Powell,bowled,0,650d5e49,R Powell
+1462201,1,126,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1462201,2,63,1,KR Mayers,bowled,0,73c18486,KR Mayers
+1462201,2,98,1,JM Clarke,retired out,0,2eca67f5,JM Clarke
+1462201,2,99,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1462201,2,101,1,AD Russell,caught,1,bbd41817,AD Russell
+1462201,2,106,1,DJ Willey,caught,1,7f048519,DJ Willey
+1462202,1,8,1,Azam Khan,caught,1,ee8f1a6d,Azam Khan
+1462202,1,31,1,AD Hales,caught,1,92aeac25,AD Hales
+1462202,1,63,1,SM Curran,caught,1,e94915e6,SM Curran
+1462202,1,76,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462202,1,79,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1462202,1,85,1,AJ Hose,bowled,0,104e88a4,AJ Hose
+1462202,1,87,1,MA Jones,lbw,0,05f96194,MA Jones
+1462202,1,100,1,Ali Naseer,caught,1,f5715b48,Ali Naseer
+1462202,1,116,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1462202,1,122,1,Khuzaima Tanveer,caught,1,a3690f55,Khuzaima Tanveer
+1462202,2,28,1,AM Rossington,caught,1,7bcde3fe,AM Rossington
+1462203,1,3,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1462203,1,55,1,AD Hales,caught and bowled,0,92aeac25,AD Hales
+1462203,1,62,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1462203,1,97,1,SM Curran,caught,1,e94915e6,SM Curran
+1462203,1,107,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1462203,1,110,1,PWH de Silva,caught,1,a97c8ec2,PWH de Silva
+1462203,1,116,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462203,2,40,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462203,2,55,1,AM Rossington,bowled,0,7bcde3fe,AM Rossington
+1462203,2,78,1,SW Billings,run out,3,c16d4035,SW Billings
+1462203,2,106,1,R Powell,caught,1,650d5e49,R Powell
+1462203,2,121,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1462204,1,3,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1462204,1,33,1,WG Jacks,bowled,0,9caf69a1,WG Jacks
+1462204,1,56,1,T Banton,caught and bowled,0,25f7b7d6,T Banton
+1462204,1,76,1,N Pooran,caught,1,3241e3fd,N Pooran
+1462204,1,82,1,BJ Jacobs,caught,1,972f217b,BJ Jacobs
+1462204,1,98,1,MDKJ Perera,caught,1,f21043a5,MDKJ Perera
+1462204,1,110,1,R Shepherd,caught,1,c5aef772,R Shepherd
+1462204,1,119,1,AJ Hosein,run out,2,4d7f517e,AJ Hosein
+1462204,2,31,1,J Charles,caught,1,09a9d073,J Charles
+1462204,2,77,1,JJ Roy,bowled,0,d1c36f5c,JJ Roy
+1462204,2,79,1,MS Wade,caught,1,afa7e784,MS Wade
+1462204,2,99,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1462205,1,7,1,T Kohler-Cadmore,caught and bowled,0,f836b33d,T Kohler-Cadmore
+1462205,1,20,1,J Charles,caught,1,09a9d073,J Charles
+1462205,1,55,1,TL Seifert,caught,1,4663bd23,TL Seifert
+1462205,1,67,1,MS Wade,caught and bowled,0,afa7e784,MS Wade
+1462205,1,99,1,MM Ali,caught,1,bb351c23,MM Ali
+1462205,1,121,1,Karim Janat,caught,1,62175638,Karim Janat
+1462205,1,124,1,JJ Roy,bowled,0,d1c36f5c,JJ Roy
+1462205,2,7,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1462205,2,50,1,AD Hales,caught,1,92aeac25,AD Hales
+1462205,2,75,1,MDE Holden,bowled,0,d34a2268,MDE Holden
+1462206,1,7,1,AD Hales,caught,1,92aeac25,AD Hales
+1462206,1,28,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1462206,1,58,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1462206,1,93,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1462206,1,122,1,Azam Khan,run out,2,ee8f1a6d,Azam Khan
+1462206,2,12,1,DA Warner,bowled,0,dcce6f09,DA Warner
+1462206,2,15,1,Gulbadin Naib,lbw,0,9f77963a,Gulbadin Naib
+1462206,2,33,1,SW Billings,caught,1,c16d4035,SW Billings
+1462206,2,89,1,SD Hope,caught,1,1fc6ef83,SD Hope
+1462206,2,111,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1462206,2,118,1,R Powell,caught,1,650d5e49,R Powell
+1501318,1,19,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501318,1,21,1,Gulbadin Naib,caught and bowled,0,9f77963a,Gulbadin Naib
+1501318,1,33,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501318,1,42,1,Shayan Jahangir,caught,1,571e1d2a,Shayan Jahangir
+1501318,1,71,1,DJ Willey,bowled,0,7f048519,DJ Willey
+1501318,1,93,1,R Powell,bowled,0,650d5e49,R Powell
+1501318,1,114,1,Mohammad Nabi,bowled,0,62af8546,Mohammad Nabi
+1501318,1,124,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1501318,2,28,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501318,2,58,1,MDE Holden,bowled,0,d34a2268,MDE Holden
+1501318,2,76,1,SM Curran,caught,1,e94915e6,SM Curran
+1501318,2,78,1,AGS Gous,bowled,0,d1305df0,AGS Gous
+1501318,2,91,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1501318,2,103,1,Hassan Nawaz,bowled,0,26a8b2fe,Hassan Nawaz
+1501319,1,16,1,MS Pepper,bowled,0,270e4c23,MS Pepper
+1501319,1,49,1,AD Hales,bowled,0,92aeac25,AD Hales
+1501319,1,60,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501319,1,117,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501319,2,23,1,J Charles,caught,1,09a9d073,J Charles
+1501319,2,33,1,TB Abell,lbw,0,ba9258a7,TB Abell
+1501319,2,42,1,T Kohler-Cadmore,stumped,1,f836b33d,T Kohler-Cadmore
+1501319,2,67,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501319,2,72,1,KD Karthik,bowled,0,c03f1114,KD Karthik
+1501319,2,79,1,TH David,caught,1,f1f99156,TH David
+1501319,2,104,1,Raees Ahmed,caught,1,a4a93b67,Raees Ahmed
+1501319,2,111,1,D Pretorius,bowled,0,11614d87,D Pretorius
+1501319,2,124,1,AU Rashid,caught,1,249d60c9,AU Rashid
+1501320,1,4,1,Waseem Muhammad,caught and bowled,0,6f02fe2a,Waseem Muhammad
+1501320,1,19,1,T Banton,bowled,0,25f7b7d6,T Banton
+1501320,1,33,1,JM Bairstow,caught and bowled,0,abb83e27,JM Bairstow
+1501320,1,62,1,Tajinder Singh,stumped,1,f9d99806,Tajinder Singh
+1501320,1,113,1,N Pooran,caught,1,3241e3fd,N Pooran
+1501320,1,126,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501320,2,6,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501320,2,15,1,MG Erasmus,bowled,0,95a5e066,MG Erasmus
+1501320,2,48,1,MM Ali,run out,1,bb351c23,MM Ali
+1501320,2,90,1,P Nissanka,caught and bowled,0,8ee36b18,P Nissanka
+1501321,1,31,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501321,1,70,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501321,1,80,1,AD Hales,caught,1,92aeac25,AD Hales
+1501321,1,87,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501321,1,94,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501321,1,121,1,UBT Chand,caught,1,0c94f480,UBT Chand
+1501321,2,15,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1501321,2,24,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501321,2,26,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1501321,2,57,1,SM Curran,caught,1,e94915e6,SM Curran
+1501321,2,96,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501321,2,98,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501321,2,102,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1501321,2,107,1,Qais Ahmad,caught,1,8d5d991e,Qais Ahmad
+1501322,1,13,1,Shayan Jahangir,bowled,0,571e1d2a,Shayan Jahangir
+1501322,1,58,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501322,1,79,1,DJ Willey,caught,1,7f048519,DJ Willey
+1501322,1,86,1,Gulbadin Naib,bowled,0,9f77963a,Gulbadin Naib
+1501322,1,109,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501322,1,111,1,R Powell,bowled,0,650d5e49,R Powell
+1501322,2,7,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501322,2,67,1,P Nissanka,caught,1,8ee36b18,P Nissanka
+1501322,2,76,1,MM Ali,caught,1,bb351c23,MM Ali
+1501322,2,90,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501322,2,100,1,TJ Moores,caught,1,85dcb721,TJ Moores
+1501322,2,110,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1501323,1,41,1,JM Bairstow,bowled,0,abb83e27,JM Bairstow
+1501323,1,66,1,N Pooran,caught,1,3241e3fd,N Pooran
+1501323,1,68,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1501323,1,98,1,Shakib Al Hasan,retired out,0,7dc35884,Shakib Al Hasan
+1501323,1,100,1,T Banton,caught,1,25f7b7d6,T Banton
+1501323,1,106,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501323,1,113,1,Tajinder Singh,caught,1,f9d99806,Tajinder Singh
+1501323,1,121,1,AM Ghazanfar,run out,2,9ca68676,AM Ghazanfar
+1501323,2,16,1,J Charles,caught,1,09a9d073,J Charles
+1501323,2,28,1,Shubham Ranjane,caught,1,6c7a68d0,Shubham Ranjane
+1501323,2,35,1,TH David,bowled,0,f1f99156,TH David
+1501323,2,96,1,Sikandar Raza,lbw,0,26d041c4,Sikandar Raza
+1501323,2,97,1,D Pretorius,bowled,0,11614d87,D Pretorius
+1501323,2,115,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1501323,2,125,1,KD Karthik,caught,1,c03f1114,KD Karthik
+1501324,1,12,1,TE Albert,caught,1,a6c17509,TE Albert
+1501324,1,26,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501324,1,38,1,Shayan Jahangir,caught and bowled,0,571e1d2a,Shayan Jahangir
+1501324,1,116,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501324,2,2,1,AD Hales,bowled,0,92aeac25,AD Hales
+1501324,2,6,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501324,2,11,1,UBT Chand,caught,1,0c94f480,UBT Chand
+1501324,2,36,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501324,2,55,1,LS Livingstone,lbw,0,50c6bc2b,LS Livingstone
+1501324,2,62,1,AD Russell,caught,1,bbd41817,AD Russell
+1501324,2,73,1,JO Holder,bowled,0,0f721006,JO Holder
+1501324,2,81,1,SP Narine,bowled,0,9d430b40,SP Narine
+1501324,2,85,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501324,2,96,1,OP Stone,caught,1,3f659464,OP Stone
+1501325,1,43,1,P Nissanka,bowled,0,8ee36b18,P Nissanka
+1501325,1,83,1,JM Vince,caught,1,a15618fe,JM Vince
+1501325,1,85,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501325,1,106,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501325,1,115,1,MM Ali,caught,1,bb351c23,MM Ali
+1501325,2,14,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501325,2,20,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1501325,2,56,1,MDE Holden,bowled,0,d34a2268,MDE Holden
+1501325,2,95,1,SM Curran,caught,1,e94915e6,SM Curran
+1501325,2,108,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1501325,2,112,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501325,2,116,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501325,2,122,1,Khuzaima Tanveer,caught,1,a3690f55,Khuzaima Tanveer
+1501325,2,126,1,Naseem Shah,run out,2,9c9af282,Naseem Shah
+1501325,3,6,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501326,1,31,1,AGS Gous,retired hurt,0,d1305df0,AGS Gous
+1501326,1,70,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501326,1,100,1,MDE Holden,retired out,0,d34a2268,MDE Holden
+1501326,1,111,1,SM Curran,caught,1,e94915e6,SM Curran
+1501326,1,124,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1501326,2,12,1,JM Bairstow,caught,1,abb83e27,JM Bairstow
+1501326,2,44,1,Waseem Muhammad,bowled,0,6f02fe2a,Waseem Muhammad
+1501326,2,84,1,N Pooran,caught,1,3241e3fd,N Pooran
+1501326,2,91,1,T Banton,caught,1,25f7b7d6,T Banton
+1501326,2,109,1,Tajinder Singh,caught,1,f9d99806,Tajinder Singh
+1501326,2,113,1,R Shepherd,caught,1,c5aef772,R Shepherd
+1501326,2,116,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501326,2,118,1,CR Woakes,bowled,0,4c5d73db,CR Woakes
+1501326,2,126,1,AM Ghazanfar,run out,1,9ca68676,AM Ghazanfar
+1501327,1,20,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1501327,1,48,1,BKG Mendis,caught,1,5d1e7582,BKG Mendis
+1501327,1,57,1,J Charles,caught,1,09a9d073,J Charles
+1501327,1,81,1,TH David,caught,1,f1f99156,TH David
+1501327,1,90,1,Sikandar Raza,lbw,0,26d041c4,Sikandar Raza
+1501327,1,104,1,Shubham Ranjane,caught,1,6c7a68d0,Shubham Ranjane
+1501327,2,50,1,JM Vince,caught,1,a15618fe,JM Vince
+1501327,2,77,1,MM Ali,bowled,0,bb351c23,MM Ali
+1501327,2,85,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501327,2,122,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501328,1,15,1,PD Salt,bowled,0,3d284ca3,PD Salt
+1501328,1,20,1,AD Hales,bowled,0,92aeac25,AD Hales
+1501328,1,49,1,BJ McMullen,stumped,1,436c763a,BJ McMullen
+1501328,1,59,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501328,1,73,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501328,1,96,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501328,1,108,1,JO Holder,caught,1,0f721006,JO Holder
+1501328,1,117,1,SP Narine,caught,1,9d430b40,SP Narine
+1501328,1,120,1,K Pierre,caught and bowled,0,a61bcb94,K Pierre
+1501328,1,122,1,Ajay Kumar,bowled,0,c80b4969,Ajay Kumar
+1501328,2,22,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501328,2,32,1,N Pooran,caught,1,3241e3fd,N Pooran
+1501328,2,77,1,T Banton,caught,1,25f7b7d6,T Banton
+1501329,1,10,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1501329,1,12,1,JM Vince,caught,1,a15618fe,JM Vince
+1501329,1,22,1,P Nissanka,caught,1,8ee36b18,P Nissanka
+1501329,1,36,1,MG Erasmus,caught,1,95a5e066,MG Erasmus
+1501329,1,63,1,KR Mayers,lbw,0,73c18486,KR Mayers
+1501329,1,106,1,Azmatullah Omarzai,bowled,0,8f6dd463,Azmatullah Omarzai
+1501329,1,108,1,MR Adair,caught,1,fc55ec67,MR Adair
+1501329,2,11,1,Fakhar Zaman,bowled,0,1777c020,Fakhar Zaman
+1501329,2,26,1,Hassan Nawaz,run out,2,26a8b2fe,Hassan Nawaz
+1501330,1,8,1,JL du Plooy,caught,1,6e6fb538,JL du Plooy
+1501330,1,13,1,TE Albert,caught,1,a6c17509,TE Albert
+1501330,1,86,1,JM Cox,lbw,0,ff154ecd,JM Cox
+1501330,1,125,1,Shayan Jahangir,bowled,0,571e1d2a,Shayan Jahangir
+1501330,1,130,1,MD Shanaka,lbw,0,3ff033bb,MD Shanaka
+1501330,2,18,1,AD Hales,caught,1,92aeac25,AD Hales
+1501330,2,29,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501330,2,37,1,LS Livingstone,run out,2,50c6bc2b,LS Livingstone
+1501330,2,58,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501330,2,74,1,BJ McMullen,caught,1,436c763a,BJ McMullen
+1501330,2,77,1,SP Narine,bowled,0,9d430b40,SP Narine
+1501330,2,91,1,A Sharafu,bowled,0,06cad4f0,A Sharafu
+1501330,2,112,1,JO Holder,caught,1,0f721006,JO Holder
+1501331,1,87,1,J Charles,caught,1,09a9d073,J Charles
+1501331,1,98,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1501331,1,128,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501331,2,46,1,JM Bairstow,caught,1,abb83e27,JM Bairstow
+1501331,2,60,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501331,2,80,1,T Banton,caught,1,25f7b7d6,T Banton
+1501331,2,87,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501331,2,91,1,R Shepherd,caught and bowled,0,c5aef772,R Shepherd
+1501331,2,117,1,Tajinder Singh,retired hurt,0,f9d99806,Tajinder Singh
+1501332,1,16,1,Shayan Jahangir,caught,1,571e1d2a,Shayan Jahangir
+1501332,1,55,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1501332,1,81,1,JL du Plooy,caught,1,6e6fb538,JL du Plooy
+1501332,1,82,1,R Powell,caught,1,650d5e49,R Powell
+1501332,2,28,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501332,2,41,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1501332,2,57,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501332,2,81,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501332,2,116,1,SO Hetmyer,caught,1,48a1d7b7,SO Hetmyer
+1501333,1,13,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1501333,1,33,1,J Charles,caught,1,09a9d073,J Charles
+1501333,1,87,1,TB Abell,caught,1,ba9258a7,TB Abell
+1501333,1,103,1,JEK Rew,bowled,0,521595e7,JEK Rew
+1501333,1,111,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501333,1,123,1,D Pretorius,run out,2,11614d87,D Pretorius
+1501333,2,11,1,P Nissanka,caught,1,8ee36b18,P Nissanka
+1501333,2,21,1,JM Vince,caught,1,a15618fe,JM Vince
+1501333,2,29,1,KR Mayers,caught,1,73c18486,KR Mayers
+1501333,2,32,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1501333,2,93,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501333,2,98,1,MW Forde,caught,1,83d17bbc,MW Forde
+1501333,2,107,1,Asif Khan,caught,1,074acfb4,Asif Khan
+1501333,2,116,1,MM Ali,caught,1,bb351c23,MM Ali
+1501333,2,124,1,LA Dawson,caught,1,4a461c24,LA Dawson
+1501334,1,1,1,PD Salt,lbw,0,3d284ca3,PD Salt
+1501334,1,12,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1501334,1,33,1,AD Hales,caught,1,92aeac25,AD Hales
+1501334,1,94,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501334,1,126,1,LS Livingstone,bowled,0,50c6bc2b,LS Livingstone
+1501334,2,72,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1501334,2,86,1,Fakhar Zaman,lbw,0,1777c020,Fakhar Zaman
+1501334,2,97,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501334,2,105,1,SM Curran,caught,1,e94915e6,SM Curran
+1501334,2,110,1,SO Hetmyer,bowled,0,48a1d7b7,SO Hetmyer
+1501334,2,124,1,Khuzaima Tanveer,caught,1,a3690f55,Khuzaima Tanveer
+1501335,1,38,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501335,1,67,1,N Pooran,caught,1,3241e3fd,N Pooran
+1501335,1,81,1,JM Bairstow,bowled,0,abb83e27,JM Bairstow
+1501335,1,86,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501335,1,101,1,PHKD Mendis,lbw,0,08548b13,PHKD Mendis
+1501335,1,105,1,Rashid Khan,caught,1,5f547c8b,Rashid Khan
+1501335,1,107,1,T Banton,caught,1,25f7b7d6,T Banton
+1501335,1,109,1,AM Ghazanfar,caught,1,9ca68676,AM Ghazanfar
+1501335,2,27,1,JL du Plooy,caught,1,6e6fb538,JL du Plooy
+1501335,2,54,1,Shayan Jahangir,stumped,1,571e1d2a,Shayan Jahangir
+1501335,2,79,1,R Powell,bowled,0,650d5e49,R Powell
+1501335,2,86,1,MD Shanaka,bowled,0,3ff033bb,MD Shanaka
+1501335,2,90,1,JDS Neesham,run out,2,9219eff0,JDS Neesham
+1501335,2,112,1,Mohammad Nabi,caught,1,62af8546,Mohammad Nabi
+1501335,2,114,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501335,2,118,1,Haider Ali,caught,1,dd572696,Haider Ali
+1501335,2,121,1,Mustafizur Rahman,run out,2,0a8fce53,Mustafizur Rahman
+1501335,2,123,1,DJ Willey,caught,1,7f048519,DJ Willey
+1501336,1,25,1,P Nissanka,caught,1,8ee36b18,P Nissanka
+1501336,1,44,1,JM Vince,caught,1,a15618fe,JM Vince
+1501336,1,79,1,MM Ali,caught,1,bb351c23,MM Ali
+1501336,1,91,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501336,1,97,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501336,1,98,1,MW Forde,bowled,0,83d17bbc,MW Forde
+1501336,1,105,1,SR Dickson,caught,1,2344bdd1,SR Dickson
+1501336,2,44,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501336,2,59,1,LS Livingstone,stumped,1,50c6bc2b,LS Livingstone
+1501336,2,89,1,AD Hales,caught,1,92aeac25,AD Hales
+1501336,2,94,1,A Sharafu,bowled,0,06cad4f0,A Sharafu
+1501336,2,101,1,SE Rutherford,bowled,0,d014d5ac,SE Rutherford
+1501336,2,115,1,JO Holder,caught,1,0f721006,JO Holder
+1501337,1,5,1,Shayan Jahangir,lbw,0,571e1d2a,Shayan Jahangir
+1501337,1,36,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501337,1,58,1,JL du Plooy,caught,1,6e6fb538,JL du Plooy
+1501337,1,82,1,R Powell,caught,1,650d5e49,R Powell
+1501337,1,108,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501337,1,120,1,MD Shanaka,caught,1,3ff033bb,MD Shanaka
+1501337,2,8,1,J Charles,caught,1,09a9d073,J Charles
+1501337,2,21,1,T Kohler-Cadmore,caught,1,f836b33d,T Kohler-Cadmore
+1501337,2,35,1,TB Abell,bowled,0,ba9258a7,TB Abell
+1501337,2,62,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501337,2,81,1,Ethan D'Souza,caught,1,31ca7a9c,Ethan D'Souza
+1501337,2,87,1,D Pretorius,lbw,0,11614d87,D Pretorius
+1501337,2,92,1,Harmeet Singh,caught,1,0bf15e52,Harmeet Singh
+1501337,2,98,1,AU Rashid,caught,1,249d60c9,AU Rashid
+1501337,2,101,1,Wasim Akram,bowled,0,2ea2a138,Wasim Akram
+1501337,2,105,1,JEK Rew,bowled,0,521595e7,JEK Rew
+1501338,1,27,1,JM Bairstow,lbw,0,abb83e27,JM Bairstow
+1501338,1,70,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501338,1,85,1,T Banton,caught,1,25f7b7d6,T Banton
+1501338,1,119,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501338,2,8,1,PD Salt,bowled,0,3d284ca3,PD Salt
+1501338,2,66,1,AD Hales,caught,1,92aeac25,AD Hales
+1501338,2,80,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501338,2,84,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501338,2,88,1,AD Russell,bowled,0,bbd41817,AD Russell
+1501338,2,106,1,SP Narine,bowled,0,9d430b40,SP Narine
+1501338,2,114,1,JO Holder,caught,1,0f721006,JO Holder
+1501339,1,15,1,J Charles,caught,1,09a9d073,J Charles
+1501339,1,30,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1501339,1,42,1,JEK Rew,caught,1,521595e7,JEK Rew
+1501339,1,78,1,Ethan D'Souza,stumped,1,31ca7a9c,Ethan D'Souza
+1501339,1,84,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501339,1,89,1,KD Karthik,lbw,0,c03f1114,KD Karthik
+1501339,1,94,1,D Pretorius,caught,1,11614d87,D Pretorius
+1501339,1,104,1,Harmeet Singh,lbw,0,0bf15e52,Harmeet Singh
+1501339,1,111,1,AU Rashid,caught,1,249d60c9,AU Rashid
+1501339,1,115,1,Taskin Ahmed,caught,1,ef18b66e,Taskin Ahmed
+1501339,2,8,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501339,2,22,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501339,2,31,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1501339,2,66,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501339,2,73,1,SM Curran,caught,1,e94915e6,SM Curran
+1501339,2,82,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1501340,1,19,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501340,1,27,1,MM Ali,caught,1,bb351c23,MM Ali
+1501340,1,34,1,L Tucker,bowled,0,3979b5e0,L Tucker
+1501340,1,81,1,JM Vince,caught,1,a15618fe,JM Vince
+1501340,1,83,1,Azmatullah Omarzai,bowled,0,8f6dd463,Azmatullah Omarzai
+1501340,1,84,1,SR Dickson,bowled,0,2344bdd1,SR Dickson
+1501340,1,112,1,KR Mayers,caught,1,73c18486,KR Mayers
+1501340,1,119,1,Aayan Afzal Khan,run out,2,d2d15439,Aayan Afzal Khan
+1501340,1,120,1,Haider Razzaq,run out,2,695b4273,Haider Razzaq
+1501340,1,121,1,MR Adair,run out,2,fc55ec67,MR Adair
+1501340,2,30,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501340,2,33,1,JM Cox,bowled,0,ff154ecd,JM Cox
+1501340,2,60,1,JL du Plooy,bowled,0,6e6fb538,JL du Plooy
+1501340,2,94,1,Shayan Jahangir,caught,1,571e1d2a,Shayan Jahangir
+1501341,1,27,1,MDE Holden,bowled,0,d34a2268,MDE Holden
+1501341,1,42,1,Fakhar Zaman,stumped,1,1777c020,Fakhar Zaman
+1501341,1,50,1,SM Curran,caught and bowled,0,e94915e6,SM Curran
+1501341,1,57,1,Hassan Nawaz,caught,1,26a8b2fe,Hassan Nawaz
+1501341,1,98,1,JJ Roy,run out,1,d1c36f5c,JJ Roy
+1501341,1,119,1,TC Bruce,caught,1,f92c9151,TC Bruce
+1501341,1,121,1,S Pahal,bowled,0,2cb7d600,S Pahal
+1501341,2,14,1,JM Bairstow,caught,1,abb83e27,JM Bairstow
+1501341,2,24,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501341,2,44,1,T Banton,bowled,0,25f7b7d6,T Banton
+1501341,2,49,1,N Pooran,lbw,0,3241e3fd,N Pooran
+1501341,2,79,1,SP Krishnamurthi,caught,1,3b8e7647,SP Krishnamurthi
+1501341,2,102,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501342,1,6,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501342,1,13,1,BJ McMullen,lbw,0,436c763a,BJ McMullen
+1501342,1,15,1,AD Hales,caught,1,92aeac25,AD Hales
+1501342,1,24,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501342,1,60,1,A Sharafu,caught,1,06cad4f0,A Sharafu
+1501342,1,105,1,SE Rutherford,caught,1,d014d5ac,SE Rutherford
+1501342,1,108,1,UBT Chand,caught,1,0c94f480,UBT Chand
+1501342,1,123,1,JO Holder,caught,1,0f721006,JO Holder
+1501342,1,125,1,AD Russell,caught,1,bbd41817,AD Russell
+1501342,2,12,1,J Charles,bowled,0,09a9d073,J Charles
+1501342,2,14,1,MD Patel,caught,1,25d7f1ac,MD Patel
+1501342,2,47,1,TB Abell,caught,1,ba9258a7,TB Abell
+1501342,2,75,1,T Kohler-Cadmore,lbw,0,f836b33d,T Kohler-Cadmore
+1501342,2,111,1,Sikandar Raza,caught,1,26d041c4,Sikandar Raza
+1501342,2,117,1,D Pretorius,caught,1,11614d87,D Pretorius
+1501343,1,9,1,JM Vince,bowled,0,a15618fe,JM Vince
+1501343,1,17,1,Rahmanullah Gurbaz,bowled,0,0bacade8,Rahmanullah Gurbaz
+1501343,1,24,1,Asif Khan,caught,1,074acfb4,Asif Khan
+1501343,1,53,1,L Tucker,lbw,0,3979b5e0,L Tucker
+1501343,1,91,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501343,1,126,1,MM Ali,caught,1,bb351c23,MM Ali
+1501343,2,4,1,JM Bairstow,lbw,0,abb83e27,JM Bairstow
+1501343,2,10,1,T Banton,caught,1,25f7b7d6,T Banton
+1501344,1,28,1,MD Patel,run out,1,25d7f1ac,MD Patel
+1501344,1,49,1,TB Abell,bowled,0,ba9258a7,TB Abell
+1501344,1,59,1,T Kohler-Cadmore,stumped,1,f836b33d,T Kohler-Cadmore
+1501344,1,81,1,Sikandar Raza,caught and bowled,0,26d041c4,Sikandar Raza
+1501344,1,94,1,J Charles,caught,1,09a9d073,J Charles
+1501344,1,97,1,Ethan D'Souza,bowled,0,31ca7a9c,Ethan D'Souza
+1501344,1,99,1,JEK Rew,caught,1,521595e7,JEK Rew
+1501344,1,118,1,Harmeet Singh (2),caught,1,0bf15e52,Harmeet Singh
+1501344,2,24,1,Sediqullah Atal,bowled,0,3c28853f,Sediqullah Atal
+1501344,2,89,1,Shayan Jahangir,caught,1,571e1d2a,Shayan Jahangir
+1501344,2,93,1,Mohammad Nabi,caught,1,62af8546,Mohammad Nabi
+1501344,2,109,1,JL du Plooy,bowled,0,6e6fb538,JL du Plooy
+1501345,1,5,1,MD Patel,lbw,0,25d7f1ac,MD Patel
+1501345,1,10,1,TB Abell,caught,1,ba9258a7,TB Abell
+1501345,1,59,1,T Kohler-Cadmore,bowled,0,f836b33d,T Kohler-Cadmore
+1501345,1,73,1,J Charles,caught,1,09a9d073,J Charles
+1501345,1,74,1,Sikandar Raza,bowled,0,26d041c4,Sikandar Raza
+1501345,1,110,1,JEK Rew,bowled,0,521595e7,JEK Rew
+1501345,1,122,1,Harmeet Singh,caught,1,0bf15e52,Harmeet Singh
+1501345,2,12,1,AGS Gous,caught,1,d1305df0,AGS Gous
+1501345,2,15,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501345,2,71,1,SM Curran,lbw,0,e94915e6,SM Curran
+1501345,2,83,1,DW Lawrence,caught,1,4b685e2d,DW Lawrence
+1501345,2,95,1,JJ Roy,caught and bowled,0,d1c36f5c,JJ Roy
+1501346,1,26,1,Shayan Jahangir,caught,1,571e1d2a,Shayan Jahangir
+1501346,1,36,1,Sediqullah Atal,caught,1,3c28853f,Sediqullah Atal
+1501346,1,45,1,JL du Plooy,run out,2,6e6fb538,JL du Plooy
+1501346,1,49,1,R Powell,caught,1,650d5e49,R Powell
+1501346,1,59,1,JM Cox,lbw,0,ff154ecd,JM Cox
+1501346,1,81,1,JDS Neesham,caught and bowled,0,9219eff0,JDS Neesham
+1501346,1,84,1,DJ Willey,bowled,0,7f048519,DJ Willey
+1501346,1,112,1,SW Currie,lbw,0,c5f40e35,SW Currie
+1501346,2,40,1,Waseem Muhammad,lbw,0,6f02fe2a,Waseem Muhammad
+1501346,2,58,1,ADS Fletcher,run out,2,1bae756b,ADS Fletcher
+1501347,1,94,1,MS Pepper,caught,1,270e4c23,MS Pepper
+1501347,2,6,1,Rahmanullah Gurbaz,caught,1,0bacade8,Rahmanullah Gurbaz
+1501347,2,19,1,JM Vince,caught,1,a15618fe,JM Vince
+1501347,2,27,1,BI Kellaway,caught,1,eafe8a94,BI Kellaway
+1501347,2,56,1,Azmatullah Omarzai,caught,1,8f6dd463,Azmatullah Omarzai
+1501347,2,89,1,KR Mayers,caught,1,73c18486,KR Mayers
+1501347,2,91,1,SR Dickson,caught,1,2344bdd1,SR Dickson
+1501347,2,110,1,MM Ali,caught,1,bb351c23,MM Ali
+1501347,2,111,1,Aayan Afzal Khan,caught,1,d2d15439,Aayan Afzal Khan
+1501347,2,121,1,Ali Khan,bowled,0,b0eaaac6,Ali Khan
+1501348,1,99,1,Fakhar Zaman,caught,1,1777c020,Fakhar Zaman
+1501348,2,21,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1501348,2,65,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501348,2,71,1,T Banton,caught,1,25f7b7d6,T Banton
+1501348,2,72,1,SP Krishnamurthi,lbw,0,3b8e7647,SP Krishnamurthi
+1501348,2,83,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501348,2,95,1,DR Mousley,caught,1,876dbe2d,DR Mousley
+1501348,2,112,1,Shakib Al Hasan,caught,1,7dc35884,Shakib Al Hasan
+1501349,1,84,1,PD Salt,caught,1,3d284ca3,PD Salt
+1501349,1,88,1,MS Pepper,run out,2,270e4c23,MS Pepper
+1501349,1,90,1,AD Russell,bowled,0,bbd41817,AD Russell
+1501349,1,94,1,A Sharafu,stumped,1,06cad4f0,A Sharafu
+1501349,1,100,1,AD Hales,caught,1,92aeac25,AD Hales
+1501349,1,109,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501349,1,123,1,BJ McMullen,run out,2,436c763a,BJ McMullen
+1501349,2,8,1,TE Albert,caught,1,a6c17509,TE Albert
+1501349,2,18,1,JM Cox,caught,1,ff154ecd,JM Cox
+1501349,2,23,1,Shayan Jahangir,lbw,0,571e1d2a,Shayan Jahangir
+1501349,2,35,1,N Bidaisee,bowled,0,af5b6464,N Bidaisee
+1501349,2,47,1,Gulbadin Naib,caught,1,9f77963a,Gulbadin Naib
+1501349,2,60,1,R Powell,caught,1,650d5e49,R Powell
+1501349,2,71,1,JDS Neesham,caught,1,9219eff0,JDS Neesham
+1501349,2,82,1,DJ Willey,lbw,0,7f048519,DJ Willey
+1501349,2,100,1,Mohammad Nabi,caught,1,62af8546,Mohammad Nabi
+1501349,2,101,1,Muhammad Jawadullah,caught,1,098a757c,Muhammad Jawadullah
+1501350,1,7,1,MS Pepper,run out,1,270e4c23,MS Pepper
+1501350,1,19,1,BJ McMullen,lbw,0,436c763a,BJ McMullen
+1501350,1,41,1,LS Livingstone,caught,1,50c6bc2b,LS Livingstone
+1501350,1,86,1,AD Hales,caught,1,92aeac25,AD Hales
+1501350,1,103,1,AD Russell,caught,1,bbd41817,AD Russell
+1501350,1,105,1,JO Holder,caught,1,0f721006,JO Holder
+1501350,1,108,1,SP Narine,caught,1,9d430b40,SP Narine
+1501350,1,114,1,UBT Chand,caught,1,0c94f480,UBT Chand
+1501350,2,8,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1501350,2,44,1,Waseem Muhammad,lbw,0,6f02fe2a,Waseem Muhammad
+1501350,2,99,1,Shakib Al Hasan,caught,1,7dc35884,Shakib Al Hasan
+1501351,1,23,1,JJ Roy,caught,1,d1c36f5c,JJ Roy
+1501351,1,26,1,Fakhar Zaman,bowled,0,1777c020,Fakhar Zaman
+1501351,1,93,1,MDE Holden,caught,1,d34a2268,MDE Holden
+1501351,1,127,1,DW Lawrence,run out,2,4b685e2d,DW Lawrence
+1501351,2,19,1,ADS Fletcher,caught,1,1bae756b,ADS Fletcher
+1501351,2,28,1,T Banton,caught,1,25f7b7d6,T Banton
+1501351,2,34,1,Waseem Muhammad,caught,1,6f02fe2a,Waseem Muhammad
+1501351,2,47,1,SP Krishnamurthi,caught,1,3b8e7647,SP Krishnamurthi
+1501351,2,93,1,Shakib Al Hasan,caught,1,7dc35884,Shakib Al Hasan
+1501351,2,99,1,KA Pollard,caught,1,a757b0d8,KA Pollard
+1501351,2,105,1,Tajinder Singh,caught and bowled,0,f9d99806,Tajinder Singh
+1501351,2,106,1,AM Ghazanfar,caught,1,9ca68676,AM Ghazanfar
+1501351,2,108,1,R Shepherd,caught,1,c5aef772,R Shepherd
+1501351,2,113,1,Muhammad Rohid,bowled,0,9103ecdb,Muhammad Rohid
