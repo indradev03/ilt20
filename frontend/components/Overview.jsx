@@ -165,14 +165,15 @@ function Accuracy({ a, go }) {
       <div>
         {bar('Random Forest, retrained', a.model_mae, { background: MODEL_COLOR.random_forest })}
         {bar('Player\'s own average', a.baseline_mae, { border: `2px dashed ${BASELINE_COLOR}`, background: 'transparent' })}
-        <p className="note">Average miss per innings (lower is better), on the same {a.innings} innings.</p>
+        <p className="note">Average miss per innings (lower is better), on the same {a.innings} innings: genuine and back-test predictions combined.</p>
       </div>
       <div className="prose">
         <p style={{ marginTop: 0 }}>Across {a.innings} innings in {a.matches} matches, the model misses by <b>{n1(a.model_mae)} runs</b> on average,
           against {n1(a.baseline_mae)} for simply using the player's own average. It is closer in {Math.round(a.model_better_share * 100)}% of innings
           and within 10 runs {Math.round(a.within_10 * 100)}% of the time.</p>
         <p>T20 batting is volatile: most innings end under 20 and one ball can end a big one, so no single prediction is a promise.
-          The gain over the simple average is small but measured honestly, on matches the model had not seen.</p>
+          The gain over the simple average is small, and on the genuine predictions alone it is not statistically clear; it is measured
+          on matches the model had not seen.</p>
         <p className="muted" style={{ fontSize: 13 }}>{a.genuine_innings} of these innings were predicted before the match was played; the rest are
           back-tests, replayed afterwards with only earlier data.</p>
         <button className="btn" onClick={() => go('accuracy')}>See accuracy in detail</button>

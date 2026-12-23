@@ -225,8 +225,8 @@ export default function Methodology() {
         </div>
 
         <div className="meth-card" style={{ marginTop: 18 }}>
-          <h3>Before the season: held-out test</h3>
-          <p className="muted">Models were first tested on the latest 25% of Seasons 1–4 matches by date ({fmt(vrows[0]?.n)} innings), never on a random split. Lower average miss is better.</p>
+          <h3>Held-out test on Seasons 1–4</h3>
+          <p className="muted">Models were first tested on the latest 25% of Seasons 1–4 matches by date ({fmt(vrows[0]?.n)} innings), never on a random split. No Season 5 data was used, but the test was run on 10 Dec 2026, during Season 5 (see the timeline below). Lower average miss is better.</p>
           <div className="meth-bars">
             {vrows.map(r => (
               <div key={r.k} className="meth-bar">
@@ -244,7 +244,7 @@ export default function Methodology() {
 
       <Section n={6} id="fair" title="Keeping the test fair">
         <ul className="meth-checks">
-          <li><b>No peeking.</b> Inputs for a match never include that match, or any match played on the same day.</li>
+          <li><b>No peeking.</b> Inputs for a match never include that match, only matches that started before it. No genuine prediction used an earlier match from the same day; the back-test replays of six double-header second games (matches 3, 10, 12, 16, 21 and 29) did include that day's first game.</li>
           <li><b>Tested on the future.</b> Models are tested on later matches than they learned from, never a random mix.</li>
           <li><b>Finished matches only.</b> A live match is ignored until its final scorecard is in.</li>
           <li><b>Never edited.</b> A prediction is saved once. A corrected model adds a new version beside the old one.</li>
@@ -254,6 +254,15 @@ export default function Methodology() {
         {Object.keys(L.raw.pipelines || {}).length > 0 && (
           <p className="note">Versions: {Object.entries(L.raw.pipelines).map(([k, p]) => `${p.name} (${k}): ${p.description}`).join(' ')}</p>
         )}
+        <div className="meth-card" style={{ marginTop: 18 }}>
+          <h3>Timeline: built during Season 5</h3>
+          <p className="muted">Season 5 began on 21 Nov 2026. The first pipeline (v1) was built on 2 Dec 2026, after 14 matches. It had
+            within-match leakage in its training rows: second-innings batters saw that match's first-innings total in the team, opposition and
+            venue averages. The current pipeline (v2) was built on 10 Dec 2026, after 24 matches, and removed it. Both were trained and tested on
+            Seasons 1–4 only, but they were designed while Season 5 was under way, so the model and its selection rule were not fixed in advance.
+            Genuine pre-match predictions start at match 25; matches 1–24 are covered by back-test replays, and so is match 29
+            (added on 23 Dec 2026: it started before match 28 was final, so it had no genuine prediction).</p>
+        </div>
       </Section>
 
       <Section n={7} id="limits" title="Limitations">

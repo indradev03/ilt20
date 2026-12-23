@@ -85,7 +85,7 @@ function Versions({ registered, L, current }) {
     <Panel title="How the models were trained" kind="Model versions">
       <ol className="mdl-steps">
         {card(1, 'Choose the algorithm', val,
-          'All three were trained on the earlier 75% of Seasons 1–4 and tested on the latest 25%. The rule, lowest big-miss error (RMSE), was fixed before Season 5.',
+          'All three were trained on the earlier 75% of Seasons 1–4 and tested on the latest 25%; no Season 5 data was used. The rule, lowest big-miss error (RMSE), was set when this pipeline was built on 10 Dec 2026, during Season 5.',
           val ? [['Training innings', num(val.training_rows)], ['Best on test', val.best_model_label || L.model(val.best_model)]] : [])}
         {card(2, L.experiment('static'), fixed,
           'Then retrained once on all of Seasons 1–4 and frozen. Player form inputs still update after every match.',
@@ -140,7 +140,7 @@ export default function Models({ go }) {
   return (
     <div className="mdl">
       <h1>Models</h1>
-      <p className="sub">Three machine-learning models predict each batter's runs. This page shows how they were chosen and tested before Season 5,
+      <p className="sub">Three machine-learning models predict each batter's runs. This page shows how they were chosen and tested on Seasons 1–4 data,
         what they rely on, and every saved version. How they are doing in Season 5 is on the Accuracy page.</p>
 
       {!data && <Skeleton variant="stats" text="Loading models…" />}
@@ -150,7 +150,7 @@ export default function Models({ go }) {
             <span className="mdl-eyebrow"><Key r={head} />Headline model</span>
             <h2>{head.model}</h2>
             <p>Its expected runs are the numbers shown on match and player pages. It was chosen because it had the
-              {/RMSE/.test(d?.selection_rule || '') ? ' lowest big-miss error (RMSE)' : ' lowest error'} on matches it had never seen, a rule fixed before Season 5.
+              {/RMSE/.test(d?.selection_rule || '') ? ' lowest big-miss error (RMSE)' : ' lowest error'} on Seasons 1–4 matches it had never seen. The rule was set on 10 Dec 2026, during Season 5 (see Method).
               Linear Regression and XGBoost run alongside it on every match, so all three can be compared.</p>
           </div>
           <dl className="mdl-hero-figs">

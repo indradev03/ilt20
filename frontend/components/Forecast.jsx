@@ -127,12 +127,16 @@ export default function Forecast({ f, match, go }) {
 }
 
 // ---------- accuracy of the probabilities (Accuracy page) ----------
-export function BandAccuracy() {
+// scope: 'genuine' | 'backtest' | 'all', set by the Accuracy page's
+// "Which predictions" switch so genuine and back-test are never mixed silently.
+const BAND_SCOPE = { genuine: 'Genuine pre-match forecasts', backtest: 'Back-test replays', all: 'Genuine + back-test combined' };
+export function BandAccuracy({ scope = 'genuine' }) {
   const [s, setS] = React.useState(null);
-  const [withBt, setWithBt] = React.useState(true);
   React.useEffect(() => {
-    import('../lib/api').then(({ api }) => api(`/bands/summary?include_backtest=${withBt}`).then(setS).catch(() => setS({ n: 0 })));
-  }, [withBt]);
+    setS(null);
+    import('../lib/api').then(({ api }) => api(`/bands/summary?scope=${scope}`).then(setS).catch(() => setS({ n: 0 })));
+  }, [scope]);
+  const scopeName = BAND_SCOPE[scope] || scope;
   if (!s) return <section style={{ marginTop: 26 }}><Skeleton variant="panel" text="Loading score-band accuracy…" /></section>;
   const val = s.validation;
   const cal = (s.calibration || []).map(c => ({ band: `${Math.round(c.lo * 100)}–${Math.round(Math.min(c.hi, 1) * 100)}%`, predicted: +(c.predicted * 100).toFixed(1), actual: +(c.actual * 100).toFixed(1), n: c.n }));
@@ -140,9 +144,9 @@ export function BandAccuracy() {
     <section style={{ marginTop: 26 }}>
       <h2>Scoring chances</h2>
       <p className="sub">How good the 50+ / 20+ probabilities are. Log loss and Brier score reward confident forecasts that turn out right and punish confident misses; lower is better. A model only earns its place if it beats the baselines.</p>
-      <div className="controls"><label className="toggle"><input type="checkbox" checked={withBt} onChange={e => setWithBt(e.target.checked)} />Include back-test matches</label></div>
+      <p className="muted" style={{ fontSize: 13 }}>Showing: <b>{scopeName}</b> (follows "Which predictions" at the top of the page).</p>
       <div className="grid c2">
-        <Panel title="Season 5 so far" kind="Table · log loss & Brier" csv={() => s.approaches || []} csvName="band_accuracy">
+        <Panel title={`Season 5 so far · ${scopeName}`} kind="Table · log loss & Brier" csv={() => s.approaches || []} csvName={`band_accuracy_${scope}`}>
           {!s.n ? <div className="empty">No scored forecasts yet.</div> : (
             <>
               <table className="data">
@@ -156,11 +160,11 @@ export function BandAccuracy() {
             </>
           )}
           {val && (
-            <p className="note">Held-out test before the season ({val.test_rows} innings): {Object.entries(val.metrics).sort((a, b) => a[1].log_loss - b[1].log_loss)
+            <p className="note">Held-out test on Seasons 1–4 ({val.test_rows} innings, no Season 5 data): {Object.entries(val.metrics).sort((a, b) => a[1].log_loss - b[1].log_loss)
               .map(([k, v]) => `${{ forest: 'Random Forest Classifier', logistic: 'Logistic Regression', player: 'Player history', overall: 'League average' }[k] || k} ${v.log_loss.toFixed(3)}`).join(', ')}.</p>
           )}
         </Panel>
-        <Panel title="Is a 15% fifty chance really 15%?" kind="Calibration table" png csv={() => cal} csvName="band_calibration">
+        <Panel title={`Is a 15% fifty chance really 15%? · ${scopeName}`} kind="Calibration table" png csv={() => cal} csvName={`band_calibration_${scope}`}>
           <table className="data">
             <thead><tr><th>Predicted 50+ chance</th><th className="n">Average forecast</th><th className="n">Actually scored 50+</th><th className="n">Batters</th></tr></thead>
             <tbody>{cal.map(c => (

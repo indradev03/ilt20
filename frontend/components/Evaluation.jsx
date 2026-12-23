@@ -301,7 +301,7 @@ export default function Evaluation() {
         </ResponsiveContainer></div>
       </Panel>
 
-      <BandAccuracy />
+      <BandAccuracy scope={scope} />
       <p className="note" style={{ marginTop: 18 }}>
         Only predictions made one match at a time are scored here. Predictions saved days ahead on 2 Dec, before that rule
         (marked &ldquo;Early&rdquo; in History), are kept for the record but left out.

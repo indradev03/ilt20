@@ -142,7 +142,7 @@ export function ModelSettings({ d, L, source }) {
         </tbody>
       </table>
       <p className="note">
-        Selection rule: {d.selection_rule}, fixed before Season 5. Split: {d.split} ({d.training_rows} training innings,
+        Selection rule: {d.selection_rule}, set on 10 Dec 2026 (during Season 5) using Seasons 1–4 data only. Split: {d.split} ({d.training_rows} training innings,
         {' '}{d.test_rows} test innings, {d.test_from} to {d.test_to}). All models use random seed {d.settings.random_forest?.params.random_state ?? 42}.
       </p>
     </Panel>
