@@ -903,6 +903,7 @@ def export_csv(name):
         df = pd.DataFrame(rows)
     elif name == "batting_cards":
         df = history.get_all_cards()
+        df["source"] = df["source"].map(lbl.source_label)   # display name, not the stored code
     elif name == "calibration":
         rows = []
         for model, bands in (_validation_reg().get("calibration") or {}).items():

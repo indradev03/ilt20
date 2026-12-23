@@ -103,6 +103,15 @@ FEATURES = {
     "dismissals": "Dismissed",
 }
 
+# Stored `source` codes on batting cards / wagon shots / matches (internal;
+# the Seasons 1-4 code is a legacy name and is not a statement of origin -
+# see docs/data.md, Data sources). Exports show these display names instead.
+SOURCES = {
+    "kaggle_s1_4": "Seasons 1-4 records (Cricsheet-verified)",
+    "ilt20_feed": "Official ILT20 feed",
+    "ilt20_feed_balls": "Official ILT20 feed (from ball-by-ball)",
+}
+
 _EXP_RE = re.compile(r"^s5_exp_(?:(v\d+)_)?(\d+)$")
 
 
@@ -112,6 +121,10 @@ def model_label(code):
 
 def experiment_label(code):
     return EXPERIMENTS.get(code, {}).get("name", code)
+
+
+def source_label(code):
+    return SOURCES.get(code, code)
 
 
 def feature_label(code):
