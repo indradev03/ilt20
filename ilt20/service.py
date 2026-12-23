@@ -3,6 +3,7 @@
 Run:  uvicorn ilt20.service:app --host 127.0.0.1 --port 8000
 """
 import os
+from typing import Optional
 
 import pandas as pd
 
@@ -313,11 +314,14 @@ def player_accuracy(player_key: str,
 
 
 @app.get("/bands/summary")
-def bands_summary(include_backtest: bool = True):
+def bands_summary(include_backtest: bool = True, scope: Optional[str] = None):
     """How good the 50+/20+ probabilities have been (log loss, Brier,
-    calibration) against league-average and player-history baselines."""
+    calibration) against league-average and player-history baselines.
+    scope: genuine | backtest | all (default: from include_backtest)."""
     from . import bands
-    out = bands.summary(include_backtest)
+    if scope is not None and scope not in bands.SUMMARY_SCOPES:
+        raise HTTPException(400, f"scope must be one of {', '.join(bands.SUMMARY_SCOPES)}")
+    out = bands.summary(include_backtest, scope=scope)
     reg = db.get_db().model_registry.find_one(
         {"version": f"bands_val_{config.FEATURE_VERSION}"}, {"_id": 0})
     out["validation"] = reg
@@ -344,7 +348,7 @@ def methodology():
     database = db.get_db()
     cards = history.get_all_cards()
     s14 = cards[cards["source"] == config.S14_SOURCE]
-    s5 = cards[cards["source"] == "ilt20_feed"]
+    s5 = cards[cards["source"].isin(config.S5_CARD_SOURCES)]
     reg = analysis._validation_reg()
     early = evaluate.early_versions()
     genuine = database.predictions.aggregate([

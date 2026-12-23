@@ -40,6 +40,9 @@ HISTORICAL_SEASONS = ["2022/23", "2023/24", "2024/25", "2025/26"]
 # historical_innings, wagon_shots, matches). Renamed from a legacy code on
 # 2026-12-23.
 S14_SOURCE = "historical_s1_4"
+# Season 5 batting cards: the official card, plus cards rebuilt from
+# ball-by-ball where the feed left a card empty (Eliminator 55505, inn 2).
+S5_CARD_SOURCES = ("ilt20_feed", "ilt20_feed_balls")
 
 # --- HTTP ---
 HTTP_TIMEOUT = 30
